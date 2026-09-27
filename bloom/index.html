@@ -538,6 +538,9 @@ BLOOM_CHECK_IDENTITIES='[{"label":"a","email":"a@x.test","password":"…"},{"lab
         <tr><td><code>RLS_NOT_CHECKED</code></td><td>The database check could not run (no <code>DATABASE_URL</code> or no Prisma client)</td></tr>
         <tr><td><code>MANIFEST_STALE</code></td><td><code>bloom.manifest.json</code> or the generated <code>AGENTS.md</code> section no longer matches the code</td></tr>
         <tr><td><code>VERSIONS_OUT_OF_STEP</code></td><td>appkit, uikit and bloom are not on one version</td></tr>
+        <tr><td><code>TENANT_CROSS_TENANT_READ</code></td><td>With <code>--probe</code>: one tenant read another tenant's row on the running app</td></tr>
+        <tr><td><code>TENANT_CROSS_TENANT_WRITE</code></td><td>With <code>--probe</code>: one tenant changed another tenant's row on the running app</td></tr>
+        <tr><td><code>TENANT_CROSS_TENANT_DELETE</code></td><td>With <code>--probe --destructive</code>: one tenant deleted another tenant's row on the running app</td></tr>
         <tr><td><code>PROBE_INCONCLUSIVE</code></td><td>With <code>--probe</code>: the probe could not log in or found nothing to probe. Not a pass</td></tr>
       </tbody>
     </table>
