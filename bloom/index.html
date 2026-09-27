@@ -3,33 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bloom — The agentic full-stack framework (React + Node, web · desktop · mobile)</title>
-  <meta name="description" content="Bloom is the full-stack framework built for agentic coding. UIKit (React components) + AppKit (Node backend) + a scaffolding CLI — web, desktop (Electron) and mobile (Capacitor). Every package ships llms.txt + AGENTS.md so AI coding agents generate correct code the first time." />
+  <title>Bloom CLI — route contracts, bloom check and the Bloomneo 6 starter</title>
+  <meta name="description" content="@bloomneo/bloom is the Bloomneo CLI and contract library. Route contracts that do not compile without an auth decision, bloom check for auth, row-level security and version drift, bloom upgrade for 5 to 6, and one starter built on appkit and uikit." />
   <meta name="author" content="Bloomneo" />
   <link rel="canonical" href="https://dev.bloomneo.com/bloom/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bloom Developer" />
-  <meta property="og:title" content="Bloom — The agentic full-stack framework" />
-  <meta property="og:description" content="Full-stack framework for the AI era. React (UIKit) + Node (AppKit) + scaffolding CLI. Web, desktop and mobile from one codebase. llms.txt + AGENTS.md in every package." />
+  <meta property="og:title" content="Bloom CLI — safe, consistent, maintainable business apps" />
+  <meta property="og:description" content="Route contracts, bloom check, bloom manifest and bloom upgrade. One starter on @bloomneo/appkit and @bloomneo/uikit, released in lockstep on 6.x." />
   <meta property="og:url" content="https://dev.bloomneo.com/bloom/" />
   <meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="@bloomneo/bloom — Fullstack scaffolder for web, desktop and mobile" />
+  <meta property="og:image:alt" content="@bloomneo/bloom — route contracts, bloom check and the Bloomneo starter" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bloom — The agentic full-stack framework" />
-  <meta name="twitter:description" content="React + Node + CLI. Web, desktop, mobile, extensions. Built for the age of AI coding agents. llms.txt + AGENTS.md in every package." />
+  <meta name="twitter:title" content="Bloom CLI — safe, consistent, maintainable business apps" />
+  <meta name="twitter:description" content="Route contracts that need an auth decision to compile. bloom check for auth, row-level security and drift. One starter on appkit and uikit 6." />
   <meta name="twitter:image" content="https://dev.bloomneo.com/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="@bloomneo/bloom — Fullstack scaffolder for web, desktop and mobile" />
+  <meta name="twitter:image:alt" content="@bloomneo/bloom — route contracts, bloom check and the Bloomneo starter" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "@bloomneo/bloom",
-    "description": "CLI scaffolder that combines @bloomneo/appkit (Express backend) and @bloomneo/uikit (React frontend) into fullstack web, desktop (Electron) and mobile (Capacitor) apps via Feature-Based Component Architecture (FBCA).",
+    "description": "The Bloomneo CLI and route-contract library. Scaffolds one starter built on @bloomneo/appkit (Express backend) and @bloomneo/uikit (React frontend), declares API routes as typed contracts, and verifies apps with bloom check.",
     "url": "https://dev.bloomneo.com/bloom/",
     "codeRepository": "https://github.com/bloomneo/bloom",
     "programmingLanguage": "TypeScript",
@@ -49,31 +49,31 @@
         "name": "What is Bloom?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Bloom is a TypeScript full-stack framework built for agentic coding. It ships three packages that compose: AppKit (Node backend toolkit, 14 modules), UIKit (React component library, 30 components), and a scaffolding CLI that wires them together via Feature-Based Component Architecture. One base plus composable layers — auth, admin, desktop (Electron) and mobile (Capacitor) — reach browser, desktop and phone from a single source tree. Generated route types and a shared API client turn the most common agent mistakes into compile errors rather than runtime bugs."
+          "text": "@bloomneo/bloom is the CLI and contract library of Bloomneo. It scaffolds one starter built on @bloomneo/appkit and @bloomneo/uikit, provides route contracts (defineRoute, createClient) shared by the API and the web, and verifies an app with bloom check. appkit, uikit and bloom release together on one version."
         }
       },
       {
         "@type": "Question",
-        "name": "How is Bloom different from create-next-app, Remix CLI, T3 stack, or Expo CLI?",
+        "name": "What is a route contract?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Bloom is narrower and more opinionated about one thing: keeping AI agents, humans, and the installed library versions in sync. Every scaffold ships a postinstall hook that copies llms.txt + AGENTS.md + Claude Code skills from node_modules into the project on every npm install — so docs never drift from installed versions. The CLI itself is tiny: bloom create and bloom start, nothing else."
+          "text": "A contract declares an API route once: method, path, input and response schemas, and who may call it. The server serves it with route() from @bloomneo/appkit/server, which applies the auth decision, the tenant context and validation. The web calls it with a client typed from the same contract. A contract without auth does not compile; a public route says auth: 'public'."
         }
       },
       {
         "@type": "Question",
-        "name": "What is FBCA (Feature-Based Component Architecture)?",
+        "name": "What does bloom check verify?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "FBCA is a convention where every feature lives in its own folder with a canonical shape. Backend: src/api/features/<name>/*.route.ts auto-mounts at /api/<name>. Frontend: src/web/features/<name>/pages/*.tsx auto-routes via import.meta.glob. Add a feature = create a folder. No manual route registration, no router config to edit. Dynamic segments use [param], catch-all uses [...path]."
+          "text": "Every route has an auth decision, every declared contract is served, every table with a tenant column has row-level security enabled, forced and a policy (with BLOOM_DB_TENANT=rls), the manifest matches the code, and appkit, uikit and bloom are on one version. With --probe it replays one tenant's ids as another tenant against a running local app. Every finding has a code, a location, the rule and the fix."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I use Bloom with Claude Code, Cursor, or GitHub Copilot?",
+        "name": "How do I move a Bloom 5 app to 6?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "After bloom create, run npm install. The postinstall hook copies appkit + uikit llms.txt + AGENTS.md into docs/, and every Claude Code skill into .claude/skills/. Point your agent at the project root; it will find AGENTS.md, then docs/appkit-agents.md + docs/uikit-agents.md for library-specific rules. No extra configuration required."
+          "text": "Run npx @bloomneo/bloom@6 upgrade in the app root for a dry run, then add --write to apply (it needs a clean git tree). It pins appkit, uikit and bloom to one 6.x version, moves server.ts onto createApiRouter from @bloomneo/appkit/server, adds a bloom check workflow, and lists everything left to do by hand with the file, the count and the fix."
         }
       },
       {
@@ -81,7 +81,7 @@
         "name": "Can I build desktop and mobile apps with Bloom?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. desktop-basicapp and desktop-userapp wrap the same web build and API in Electron (desktop-userapp adds auth). mobile-basicapp wraps the same web build with Capacitor 6 for iOS + Android; the API runs on a server the phone can reach. Same UIKit components and the same API across surfaces."
+          "text": "Yes. The desktop layer wraps the same web build and API in Electron. The mobile layer wraps the same web build with Capacitor 6 for iOS and Android; the API runs on a server the phone can reach. Both layers still ship and compile in 6.0. The 6.0 work went into the web starter."
         }
       },
       {
@@ -89,23 +89,15 @@
         "name": "Does Bloom require a database?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Only the *userapp and desktop-userapp templates require a database (Prisma with Postgres or SQLite). basicapp, desktop-basicapp, and mobile-basicapp run without one."
+          "text": "The base app runs without one. The auth layer uses Prisma with SQLite as the zero-setup default (DATABASE_URL=file:./dev.db). For production, and for every multi-tenant app, use Postgres with BLOOM_DB_TENANT=rls so appkit scopes every query to the caller's tenant with row-level security."
         }
       },
       {
         "@type": "Question",
-        "name": "Is Bloom production-ready?",
+        "name": "Which versions go together?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Bloom v5.3.1 is stable. Its scaffolded apps use production-ready appkit 5.x + uikit 4.x components. A CI drift-check enforces that docs, template pins and the installed bloom version stay in sync with package.json — so agents never read stale guidance."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I add a feature to an existing Bloom project?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes — by creating a folder. For a backend endpoint, add src/api/features/<name>/<name>.route.ts. For a page, add src/web/features/<name>/pages/index.tsx. FBCA auto-discovers both. There is no bloom add feature command; features are just folders."
+          "text": "appkit, uikit and bloom release in lockstep on one version (6.x). A new app pins all three to the same caret range, and bloom check reports VERSIONS_OUT_OF_STEP when they drift."
         }
       },
       {
@@ -113,7 +105,7 @@
         "name": "What license is Bloom under?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MIT. Use Bloom itself and any scaffolded templates in commercial projects, fork them, vendor them — no attribution required. The source lives on GitHub at github.com/bloomneo/bloom."
+          "text": "MIT. The source lives on GitHub at github.com/bloomneo/bloom."
         }
       }
     ]
@@ -184,10 +176,10 @@
   <div class="page-header">
     <div class="hero-package">
       <span class="pkg-name">Bloom</span>
-      <span class="pkg-version">v5.3.1</span>
+      <span class="pkg-version">v6.0</span>
     </div>
-    <h1>The full-stack framework<br/>built for agentic coding</h1>
-    <p>Bloom is a TypeScript full-stack framework designed for the era where developers and AI coding agents ship software together. <strong>UIKit</strong> (React components) + <strong>AppKit</strong> (Node backend) + a tiny scaffolding CLI — cover web, desktop (Electron) and mobile (Capacitor) from one codebase. Every package ships <code>llms.txt</code> + <code>AGENTS.md</code> machine-readable specs so AI agents generate correct code, and developers review work they actually understand.</p>
+    <h1>Business apps you can trust,<br/>however much of the code AI writes</h1>
+    <p><code>@bloomneo/bloom</code> is the CLI and contract library of Bloomneo. It scaffolds one starter on <strong>AppKit</strong> (Node backend) and <strong>UIKit</strong> (React frontend), declares every API route as a typed <strong>contract</strong>, and verifies the app with <code>bloom check</code>. The rules that matter are enforced by the compiler, the database and the check — not left in a document for someone to read.</p>
     <div class="btn-row" style="justify-content:flex-start; margin-top:1.5rem;">
       <a href="https://www.npmjs.com/package/@bloomneo/bloom" target="_blank" class="btn btn-primary">npm ↗</a>
       <a href="https://github.com/bloomneo/bloom" target="_blank" class="btn btn-outline">GitHub ↗</a>
@@ -198,24 +190,20 @@
   <!-- QUICK START -->
   <div class="section" id="quickstart">
     <div class="section-label">Install and create</div>
-    <h2>From zero to running in under a minute</h2>
+    <h2>One starter. Pick the layers you need.</h2>
     <pre class="hljs-block"><code class="language-bash">npm install -g @bloomneo/bloom
 
-# Web app (React + Express, FBCA routing)
-bloom create my-app
+bloom create my-app                    # basicapp: web + API, pages, route contracts
+bloom create my-app userapp            # + sign-in, users, dashboard
+bloom create my-app adminapp           # + admin console: users, audit log, settings
 
-# Auth + user management + admin panel
-bloom create my-app userapp
+bloom create my-app desktop-basicapp   # wrapped as an Electron desktop app
+bloom create my-app mobile-basicapp    # wrapped for iOS + Android with Capacitor
 
-# Admin console (userapp + audit log, settings dashboard, 3-tier roles)
-bloom create my-app adminapp
+bloom create my-app --auth --mobile    # any preset plus any layers
 
-# Desktop app (Electron, SQLite, cross-platform)
-bloom create my-app desktop-basicapp
-bloom create my-app desktop-userapp
-
-# Mobile app (iOS + Android via Capacitor 6)
-bloom create my-app mobile-basicapp</code></pre>
+cd my-app
+npx bloom check                        # verify the app</code></pre>
   </div>
 
   <!-- AI AGENT CALLOUT -->
@@ -231,7 +219,7 @@ bloom create my-app mobile-basicapp</code></pre>
       </div>
       <div class="ai-callout-body">
         <h3>For AI coding agents (Claude, Cursor, Copilot, Windsurf)</h3>
-        <p>This page is written for humans. Agents should fetch <code>/bloom/llms.txt</code> and <code>/bloom/AGENTS.md</code> for the authoritative CLI + template reference. Inside a scaffolded project, read the project's root <code>AGENTS.md</code> first, then <code>docs/appkit-agents.md</code> + <code>docs/uikit-agents.md</code> (auto-populated by <code>npm install</code>) for library-specific rules.</p>
+        <p>This page is written for humans. Agents should fetch <code>/bloom/llms.txt</code> and <code>/bloom/AGENTS.md</code> for the CLI, contract and check reference. Inside a scaffolded app, read the root <code>AGENTS.md</code> first — its generated API section lists every contract — then <code>docs/</code>, copied from the installed packages on <code>npm install</code>. Run <code>npx bloom check --json</code> after every change.</p>
         <div class="ai-callout-links">
           <a href="llms.txt">Read llms.txt →</a>
           <a href="AGENTS.md">Read AGENTS.md →</a>
@@ -240,21 +228,21 @@ bloom create my-app mobile-basicapp</code></pre>
     </div>
   </div>
 
-  <!-- THREE PILLARS -->
+  <!-- THREE FACETS -->
   <div class="section" id="pillars">
-    <div class="section-label">What ships in Bloom</div>
-    <h2>Three packages. One framework.</h2>
-    <p style="margin-bottom:1.5rem;">Bloom isn't monolithic. Install the full stack with <code>bloom create</code>, or pull any pillar into an existing project. They're designed to compose but work standalone.</p>
+    <div class="section-label">What Bloomneo is for</div>
+    <h2>Safe. Consistent. Maintainable.</h2>
+    <p style="margin-bottom:1.5rem;">Agents write more code than anyone can read. In a business app the costly bugs are silent: a missing permission check, one customer seeing another customer's data. Bloomneo is built so those bugs fail a build or a check instead of reaching production.</p>
     <div class="card-grid card-grid-3">
       <div class="card">
         <div class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="2"/>
-            <path d="M3 10h18M7 15h2M11 15h6"/>
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
           </svg>
         </div>
-        <h3><a href="../appkit/">AppKit</a> · backend</h3>
-        <p>Node.js toolkit with 12 typed modules — JWT auth, Prisma multi-tenancy, Redis cache &amp; queue, S3 storage, SMTP/Resend email, structured logging, CSRF &amp; rate limiting, semantic HTTP errors, typed config. Auto-scales memory → Redis → cloud without a rewrite.</p>
+        <h3>Safe</h3>
+        <p>Rules are enforced by the compiler, the database and <code>bloom check</code>, not by documentation. A route without an auth decision does not compile. A tenant table without row-level security fails the check.</p>
       </div>
       <div class="card">
         <div class="card-icon">
@@ -265,139 +253,51 @@ bloom create my-app mobile-basicapp</code></pre>
             <rect x="14" y="14" width="7" height="7" rx="1"/>
           </svg>
         </div>
-        <h3><a href="../uikit/">UIKit</a> · frontend</h3>
-        <p>45+ typed React components, 5 OKLCH themes, 6 production layouts. Forms, tables, dialogs, toasts, confirms, permission gates, responsive hooks — all wired on Radix + Tailwind. Web, Electron desktop, Capacitor mobile, browser-extension popups.</p>
+        <h3>Consistent</h3>
+        <p>One way to do each thing. Routes are contracts, pages are files, the signed-in area is <code>AppShell</code>. People and agents find the same shape in every app.</p>
       </div>
       <div class="card">
         <div class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6h16M4 12h16M4 18h10"/>
-            <path d="M20 18l-3-3 3-3"/>
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
           </svg>
         </div>
-        <h3>Bloom CLI · scaffolder</h3>
-        <p>5 templates (web / auth+users / desktop / desktop+auth / mobile). Feature-Based Component Architecture — add a route by adding a folder. Every scaffold ships <code>docs/</code> + <code>.claude/skills/</code> auto-populated from installed packages, kept version-matched on every <code>npm install</code>.</p>
+        <h3>Maintainable</h3>
+        <p>Features sit behind contracts. Fixes reach existing apps through packages, not copied templates: the routers now live in <code>@bloomneo/appkit/server</code> and <code>@bloomneo/uikit/router</code> instead of being copied into each app.</p>
       </div>
     </div>
   </div>
 
-  <!-- UNIVERSAL PATTERN — FBCA -->
-  <div class="section" id="pattern">
-    <div class="section-label">The universal pattern — FBCA</div>
-    <h2>Add a folder. Get a route.</h2>
-    <p style="margin-bottom:1rem;">Bloom has one load-bearing convention across every template: <strong>Feature-Based Component Architecture</strong>. Backend endpoints and frontend pages are auto-discovered by scanning feature folders. No router config to edit, no import list to maintain, no manual registration. Adding functionality = creating files.</p>
-    <pre class="hljs-block"><code class="language-bash"># Backend — drop a folder → auto-mounted API route
-src/api/features/
-└── invoice/
-    ├── invoice.route.ts     → /api/invoice
-    ├── invoice.service.ts   (business logic; uses appkit)
-    └── invoice.types.ts     (shared with frontend)
-
-# Frontend — drop a folder → auto-routed page
-src/web/features/
-└── invoice/
-    ├── pages/
-    │   ├── index.tsx        → /invoice
-    │   ├── [id].tsx         → /invoice/:id   (dynamic segment)
-    │   └── [...path].tsx    → /invoice/*     (catch-all)
-    ├── components/          (local to this feature)
-    └── services/            (API calls; uses uikit useApi)</code></pre>
-    <p style="margin-top:1rem; margin-bottom:0.75rem;"><strong>Route pattern rules</strong> — how file paths become URLs:</p>
+  <!-- WHAT BLOOM PROVIDES -->
+  <div class="section" id="provides">
+    <div class="section-label">What bloom provides</div>
+    <h2>Four commands and one import</h2>
     <table>
-      <thead><tr><th>File path</th><th>Becomes route</th></tr></thead>
+      <thead><tr><th>Piece</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><code>features/main/pages/index.tsx</code></td><td><code>/</code> (root)</td></tr>
-        <tr><td><code>features/blog/pages/index.tsx</code></td><td><code>/blog</code></td></tr>
-        <tr><td><code>features/blog/pages/[slug].tsx</code></td><td><code>/blog/:slug</code></td></tr>
-        <tr><td><code>features/docs/pages/[...path].tsx</code></td><td><code>/docs/*</code> (catch-all)</td></tr>
-        <tr><td><code>features/invoice/invoice.route.ts</code></td><td><code>/api/invoice</code></td></tr>
+        <tr><td><code>defineRoute</code>, <code>createClient</code></td><td>Route contracts, imported from <code>@bloomneo/bloom</code>. Declare a route once; the server enforces it and the web client is typed from it. <code>auth</code> is required.</td></tr>
+        <tr><td><code>bloom create</code></td><td>Scaffolds the <code>app</code> base plus the layers you ask for, writes <code>.env</code> with secrets unique to the app, and prints each layer's next steps.</td></tr>
+        <tr><td><code>bloom check</code></td><td>Verifies route auth decisions, served contracts, row-level security, manifest drift and lockstep versions. Exit code 1 means something must change.</td></tr>
+        <tr><td><code>bloom manifest</code></td><td>Writes <code>bloom.manifest.json</code> and the generated API section of the app's <code>AGENTS.md</code>, so agents read the API from one place.</td></tr>
+        <tr><td><code>bloom upgrade</code></td><td>Moves a Bloom 5 app to 6. Dry run by default.</td></tr>
+        <tr><td>GitHub Action</td><td>Runs <code>bloom check</code> on every push and pull request. Findings become PR annotations and a job summary.</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:0.75rem;">Under the hood: the web router uses <code>import.meta.glob('../features/*/pages/**/*.tsx')</code>; the API router scans <code>src/api/features/</code> at boot. Both are re-discovered on hot reload — no server restart required when you add a feature.</p>
-  </div>
-
-  <!-- AGENTIC BY DEFAULT -->
-  <div class="section" id="agentic">
-    <div class="section-label">Agentic by default</div>
-    <h2>Built for the moment an agent is confidently wrong</h2>
-    <p style="margin-bottom:1.25rem;">Most frameworks were built for humans and retro-fitted with an LLM integration after ChatGPT. Bloom starts from a different observation: agents rarely fail while <em>researching</em> — they fail mid-sentence, writing something plausible without stopping to check. No document intercepts that. A type does. The defences below are ordered by what actually catches a mistake, not by what reads well in a README.</p>
-    <table>
-      <thead><tr><th>What Bloom ships</th><th>What it catches</th></tr></thead>
-      <tbody>
-        <tr><td>Generated <code>ApiRoute</code> union</td><td>Every path the API serves, derived from the route files and regenerated on install, dev and build. <code>api.get('/api/user')</code> becomes a compile error when the real route is <code>/api/user/admin/users</code> — the most expensive class of mistake, caught before the app runs.</td></tr>
-        <tr><td>One typed API client</td><td><code>shared/api.ts</code> owns the base URL, the auth token and the error shape. No feature hand-rolls fetch, so none can hand-roll it wrong.</td></tr>
-        <tr><td>Gates on the router, not the handler</td><td><code>router.use(auth.requireLoginToken())</code> once per feature. A handler added next month inherits it instead of having to remember it.</td></tr>
-        <tr><td>Errors that name the cause</td><td>A misconfigured API base says so, rather than <code>Unexpected token '&lt;'</code> from a JSON parse three frames away. A route file the router will never mount warns at startup instead of quietly 404ing.</td></tr>
-        <tr><td>Palette lockdown</td><td>Raw hex and stock Tailwind colour classes are absent from the build, so an agent cannot drift the design system — the wrong class does not exist.</td></tr>
-        <tr><td>Typed errors with <code>module</code> + <code>code</code> + <code>docsUrl</code></td><td>An error that carries the page explaining it, so the next step is a link rather than a guess.</td></tr>
-        <tr><td>Single canonical API pattern</td><td><code>xxxClass.get()</code> across every AppKit module. One shape to learn, one shape to get right.</td></tr>
-        <tr><td><code>llms.txt</code> and <code>AGENTS.md</code> in every package</td><td>The reference and the rules, re-synced from <code>node_modules</code> on every install so they cannot drift from the installed API. Genuinely useful — but read during research, which is not when mistakes happen. The rows above are what catch them.</td></tr>
-        <tr><td>Drift-checked public surface (CI)</td><td>Every package fails CI if docs, types or template pins disagree with <code>package.json</code>.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- HOW IT COMPARES -->
-  <div class="section" id="compare">
-    <div class="section-label">How Bloom compares</div>
-    <h2>Where Bloom stands vs established frameworks</h2>
-    <p style="margin-bottom:1.25rem;">Closest in scope to <strong>T3 Stack</strong> or <strong>RedwoodJS</strong> — not Laravel or NestJS directly. Bloom's differentiator is agentic-first design + cross-platform coverage; its weakness is ecosystem age.</p>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead><tr><th>Dimension</th><th>Bloom</th><th>Laravel</th><th>NestJS</th><th>T3 Stack</th><th>Next.js</th></tr></thead>
-        <tbody>
-          <tr><td>Backend</td><td>✓ AppKit</td><td>✓ (PHP)</td><td>✓ core</td><td>Next API</td><td>Partial</td></tr>
-          <tr><td>Frontend</td><td>✓ UIKit</td><td>Blade</td><td>—</td><td>✓ Next</td><td>✓</td></tr>
-          <tr><td>Desktop (Electron)</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>Mobile native (Capacitor)</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>Auth built-in</td><td>✓ JWT + roles</td><td>✓</td><td>via Passport</td><td>NextAuth</td><td>—</td></tr>
-          <tr><td>Queue / background jobs</td><td>✓ memory→Redis</td><td>✓ Horizon</td><td>✓ Bull</td><td>—</td><td>—</td></tr>
-          <tr><td>Ships <code>llms.txt</code></td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>Ships <code>AGENTS.md</code></td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>Agent skills</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>Drift-checked docs (CI)</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>Postinstall doc hydration</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>Ecosystem maturity</td><td>New</td><td>14 yrs</td><td>7 yrs</td><td>3 yrs</td><td>8 yrs</td></tr>
-          <tr><td>LLM training-data familiarity</td><td>Low</td><td>High</td><td>High</td><td>Medium</td><td>Very high</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:1rem;">Bloom's bet: runtime <code>llms.txt</code> fetching closes the training-data gap. Agents don't need to have seen Bloom before — the docs ship with the code, version-matched, ready to load into context.</p>
-    <p style="margin-top:0.5rem;"><strong>Best fit today:</strong> solo developers and small teams (≤10) shipping SaaS with heavy Claude Code / Cursor / Copilot usage, and anyone building cross-platform products (web + desktop + mobile) who doesn't want to stitch three stacks.</p>
-    <p style="margin-top:0.5rem;"><strong>Not yet the right fit:</strong> 100-engineer enterprise teams where hiring pool and 10-year ecosystem matter more than agentic ergonomics. Use Laravel or NestJS for those.</p>
-  </div>
-
-  <!-- WHAT YOU CAN BUILD -->
-  <div class="section" id="use-cases">
-    <div class="section-label">What you can build</div>
-    <h2>One framework. Every shippable surface.</h2>
-    <p style="margin-bottom:1.5rem;">Bloom is the scaffolder teams reach for when they need a working stack — not an evening evaluating starters.</p>
-    <ul class="use-case-grid">
-      <li><strong>B2B SaaS products</strong><span>Auth + role-based admin + Prisma in one command. Scaffold with <code>userapp</code> and ship MVP in a weekend.</span></li>
-      <li><strong>Internal admin consoles</strong><span>Audit log, settings editor, dashboard, 3-tier roles — all wired in <code>adminapp</code> out of the box. Add a feature folder and ship.</span></li>
-      <li><strong>Multi-tenant SaaS backends</strong><span>AppKit's row-level tenant filtering + per-org databases are wired into the <code>userapp</code> template.</span></li>
-      <li><strong>Cross-platform desktop apps</strong><span><code>desktop-basicapp</code> / <code>desktop-userapp</code> ship Electron + embedded Express + SQLite. Packages to Windows, macOS, Linux.</span></li>
-      <li><strong>Native mobile (iOS + Android)</strong><span><code>mobile-basicapp</code> via Capacitor 6. Same React codebase, same UIKit components, native builds on both stores.</span></li>
-      <li><strong>Marketing / content sites</strong><span>FBCA file-based routing + UIKit <code>PageLayout</code> + themes. Swap the default template's pages for yours.</span></li>
-      <li><strong>AI agent platforms &amp; LLM apps</strong><span>Every scaffold is AI-ready — <code>docs/</code> and <code>.claude/skills/</code> are populated on install so agents extend your app correctly.</span></li>
-      <li><strong>Internal developer portals</strong><span>Docs site, API explorer, internal status page — FBCA feature folders keep domain boundaries clean.</span></li>
-      <li><strong>CRUD-heavy ops dashboards</strong><span>Inventory, invoicing, ticketing — <code>userapp</code> + a few feature folders, no router config to manage.</span></li>
-      <li><strong>Prototypes that survive</strong><span>Bloom scaffolds production defaults from day one — the prototype doesn't get rewritten when it grows.</span></li>
-    </ul>
   </div>
 
   <!-- WHAT NOT TO DO -->
   <div class="section" id="mistakes">
     <div class="section-label">What NOT to do (for you and your agent)</div>
-    <h2>The six mistakes worth knowing before your agent makes them</h2>
-    <p style="margin-bottom:1.25rem;">Most ways to break a Bloom project now fail loudly. These are the ones that do not — the residue worth knowing. Point your AI agent at <code>AGENTS.md</code> where they're spelled out line by line.</p>
+    <h2>Rules worth knowing before your agent breaks them</h2>
+    <p style="margin-bottom:1.25rem;">Most of these fail a build or <code>bloom check</code>. They are listed so nobody has to find out that way. The project's <code>AGENTS.md</code> spells them out for agents.</p>
     <ul class="dont-list">
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never mount a feature router without a gate.</strong> <code>router.use(auth.requireLoginToken())</code> belongs at the top of every route file that touches user data. Since 5.2.1 the router warns at startup if one is missing, naming the file — declare a genuinely public surface with <code>export const isPublic = true</code> to silence it.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never <code>import { ... } from '@bloomneo/bloom'</code>.</strong> Bloom is a CLI, not a runtime library. Nothing ships in <code>node_modules</code> for your app to import. If you're writing that import, you're off the canonical path.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never hand-edit the page-router in a scaffolded project.</strong> The router auto-discovers features. Add a route = create <code>features/&lt;name&gt;/pages/index.tsx</code>. Don't touch the router file.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never overwrite <code>docs/appkit.md</code> / <code>docs/uikit.md</code>.</strong> They're regenerated from <code>node_modules</code> on every <code>npm install</code>. Edit the upstream package's <code>llms.txt</code>, not the copy.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never <code>bloom create</code> into a non-empty directory.</strong> Exits 1 with a conflict error. Use <code>.</code> for the current directory only if it's empty (other than dotfiles).</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never pin appkit or uikit to <code>latest</code>.</strong> Templates pin <code>@bloomneo/appkit@^4.0.0</code> and <code>@bloomneo/uikit@^2.0.1</code> for a reason — coordinated majors need a new bloom release.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never write an API route without an auth decision.</strong> A contract needs <code>auth</code> to compile. A plain Express router needs an <code>auth.requireLoginToken()</code> / <code>requireUserRoles()</code> guard or <code>export const isPublic = true</code>; <code>bloom check</code> reports <code>ROUTE_NO_AUTH_DECISION</code> otherwise.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never copy a page router or an API router into an app.</strong> They live in <code>@bloomneo/uikit/router</code> and <code>@bloomneo/appkit/server</code>. Add a page by creating <code>features/&lt;name&gt;/pages/index.tsx</code>; add an API feature with <code>src/api/features/&lt;name&gt;/&lt;name&gt;.route.ts</code>.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never import anything from <code>@bloomneo/bloom</code> except the contract API.</strong> <code>defineRoute</code>, <code>createClient</code>, <code>ApiError</code>, <code>validate</code>, <code>buildPath</code>, <code>isContract</code>, <code>isTenantScoped</code> and the contract types. A contract file imports only zod and <code>@bloomneo/bloom</code>, because both builds compile it.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never let appkit, uikit and bloom drift apart.</strong> They release on one version. Pin all three to the same caret range, never to <code>latest</code>; <code>bloom check</code> reports <code>VERSIONS_OUT_OF_STEP</code>.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never overwrite <code>docs/appkit.md</code> / <code>docs/uikit.md</code>.</strong> They are copied from <code>node_modules</code> on every <code>npm install</code>. Text outside the <code>bloom:manifest</code> markers in <code>AGENTS.md</code> is yours; text inside them is regenerated.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never <code>bloom create</code> into a non-empty directory.</strong> It refuses and exits 1. Use <code>.</code> only for an empty current directory.</span></li>
     </ul>
   </div>
 
@@ -409,15 +309,19 @@ src/web/features/
   <div class="section" id="after-create">
     <div class="section-label">After create</div>
     <h2>Run the app</h2>
-    <pre class="hljs-block"><code class="language-bash">cd my-app
-npm install        # installs dependencies AND copies appkit/uikit docs into docs/
-npm run dev        # starts frontend + backend concurrently</code></pre>
+    <pre class="hljs-block"><code class="language-bash">bloom create my-app userapp
+cd my-app
+npx prisma db push      # create the database (SQLite by default)
+npm run db:seed         # one user per role
+npm run dev             # API on :3000, web on :5173</code></pre>
+    <p style="margin-top:1rem;"><code>bloom create</code> runs <code>npm install</code> (skip it with <code>--skip-install</code>) and prints the next steps for the layers it applied. The base app needs no database.</p>
     <table style="margin-top:1rem;">
-      <thead><tr><th>App type</th><th>Frontend</th><th>Backend</th></tr></thead>
+      <thead><tr><th>Script</th><th>What it runs</th></tr></thead>
       <tbody>
-        <tr><td>Web app</td><td><code>http://localhost:5173</code> (Vite + React)</td><td><code>http://localhost:3000</code> (Express + AppKit)</td></tr>
-        <tr><td>Desktop app</td><td>Electron window at <code>http://localhost:5183</code></td><td><code>http://localhost:3000</code> (Express + AppKit)</td></tr>
-        <tr><td>Mobile app</td><td>Capacitor native shell</td><td>External API (configure <code>VITE_API_URL</code>)</td></tr>
+        <tr><td><code>npm run dev</code></td><td>API (<code>http://localhost:3000</code>) and web (<code>http://localhost:5173</code>)</td></tr>
+        <tr><td><code>npm run typecheck</code></td><td>Web and API</td></tr>
+        <tr><td><code>npm run build</code></td><td>Web and API into <code>dist/</code></td></tr>
+        <tr><td><code>npm start</code></td><td>Production server; serves the web build too</td></tr>
       </tbody>
     </table>
   </div>
@@ -426,13 +330,13 @@ npm run dev        # starts frontend + backend concurrently</code></pre>
   <div class="section" id="templates">
     <div class="section-label">Templates</div>
     <h2>One base. Layers on top.</h2>
-    <p style="margin-bottom:1.5rem;">Each layer adds features across the whole stack — API routes, pages, Prisma models, dependencies — and composes with the others. The preset names below are shorthand for a set of layers, and <strong>every one still works</strong>.</p>
+    <p style="margin-bottom:1.5rem;">Every preset is the <code>app</code> base plus layers. Each layer adds API features, pages, Prisma models, dependencies, scripts and <code>.env</code> entries. Flags add layers to any preset.</p>
     <div class="template-list">
       <div class="template-row">
         <div class="template-meta">
           <span class="badge badge-green">app</span>
           <span class="template-name">The base</span>
-          <span class="template-desc">React + Express, FBCA routing, TypeScript, Vite, a themeable component system, and public pages (about, contact, privacy, terms)</span>
+          <span class="template-desc">React + Express, file-based pages, feature-discovered API, the welcome contract, public pages (about, contact, privacy, terms) and browser crash reports to the server log</span>
         </div>
         <code class="template-cmd">bloom create my-app</code>
       </div>
@@ -440,7 +344,7 @@ npm run dev        # starts frontend + backend concurrently</code></pre>
         <div class="template-meta">
           <span class="badge badge-yellow">--auth</span>
           <span class="template-name">Accounts</span>
-          <span class="template-desc">Register, login, password reset, email verification, AuthGuard, the Prisma User model, and a guarded dashboard shell</span>
+          <span class="template-desc">Login, register, password reset, email verification, <code>AuthGuard</code>, the Prisma User model, and a dashboard in uikit's <code>AppShell</code></span>
         </div>
         <code class="template-cmd">bloom create my-app --auth</code>
       </div>
@@ -448,7 +352,7 @@ npm run dev        # starts frontend + backend concurrently</code></pre>
         <div class="template-meta">
           <span class="badge badge-yellow">--admin</span>
           <span class="template-name">Admin console</span>
-          <span class="template-desc">User management with full CRUD, an append-only audit trail, editable app settings — all behind a role gate. Implies --auth</span>
+          <span class="template-desc">User management, an append-only audit trail, and editable app settings (email settings stored encrypted, no <code>.env</code> rewriting) — all behind a role gate. Implies <code>--auth</code></span>
         </div>
         <code class="template-cmd">bloom create my-app --admin</code>
       </div>
@@ -456,7 +360,7 @@ npm run dev        # starts frontend + backend concurrently</code></pre>
         <div class="template-meta">
           <span class="badge badge-yellow">--desktop</span>
           <span class="template-name">Desktop</span>
-          <span class="template-desc">Electron wrapper. Packages the same web build and the same API — not a second source tree. Ships to Windows / macOS / Linux</span>
+          <span class="template-desc">Electron wrapper around the same web build and API. <code>npm run build:desktop</code> packages it with electron-builder</span>
         </div>
         <code class="template-cmd">bloom create my-app --desktop</code>
       </div>
@@ -464,7 +368,7 @@ npm run dev        # starts frontend + backend concurrently</code></pre>
         <div class="template-meta">
           <span class="badge badge-green">--mobile</span>
           <span class="template-name">iOS + Android</span>
-          <span class="template-desc">Capacitor wrapper over the same web build. Safe-area handling, status bar, Android back button. <code>npx cap add ios</code> generates the native project</span>
+          <span class="template-desc">Capacitor 6 wrapper around the same web build. The API runs on a server the phone can reach</span>
         </div>
         <code class="template-cmd">bloom create my-app --mobile</code>
       </div>
@@ -476,7 +380,7 @@ npm run dev        # starts frontend + backend concurrently</code></pre>
         <div class="template-meta">
           <span class="badge badge-green">basicapp</span>
           <span class="template-name">= app</span>
-          <span class="template-desc">The base, no layers</span>
+          <span class="template-desc">The base, no layers (default)</span>
         </div>
         <code class="template-cmd">bloom create my-app basicapp</code>
       </div>
@@ -492,271 +396,212 @@ npm run dev        # starts frontend + backend concurrently</code></pre>
         <div class="template-meta">
           <span class="badge badge-yellow">adminapp</span>
           <span class="template-name">= app + auth + admin</span>
-          <span class="template-desc">Everything, including the console</span>
+          <span class="template-desc">Accounts plus the admin console</span>
         </div>
         <code class="template-cmd">bloom create my-app adminapp</code>
       </div>
-    </div>
-
-    <p style="margin:2.5rem 0 1.5rem;">Because they compose, combinations that never existed as separate templates now do — an admin console that also ships as a desktop app and a phone app, from a single <code>src/web</code>:</p>
-    <div class="template-list">
       <div class="template-row">
         <div class="template-meta">
-          <span class="badge badge-green">compose</span>
-          <span class="template-name">Everything, everywhere</span>
-          <span class="template-desc">Web + Electron + iOS + Android, one <code>src/web</code></span>
+          <span class="badge badge-yellow">desktop-basicapp</span>
+          <span class="template-name">= app + desktop</span>
+          <span class="template-desc">basicapp as an Electron app</span>
         </div>
-        <code class="template-cmd">bloom create my-app adminapp --desktop --mobile</code>
+        <code class="template-cmd">bloom create my-app desktop-basicapp</code>
+      </div>
+      <div class="template-row">
+        <div class="template-meta">
+          <span class="badge badge-yellow">desktop-userapp</span>
+          <span class="template-name">= app + auth + desktop</span>
+          <span class="template-desc">userapp as an Electron app</span>
+        </div>
+        <code class="template-cmd">bloom create my-app desktop-userapp</code>
+      </div>
+      <div class="template-row">
+        <div class="template-meta">
+          <span class="badge badge-green">mobile-basicapp</span>
+          <span class="template-name">= app + mobile</span>
+          <span class="template-desc">basicapp for iOS and Android</span>
+        </div>
+        <code class="template-cmd">bloom create my-app mobile-basicapp</code>
       </div>
     </div>
+    <p style="margin-top:1.5rem;">The desktop and mobile layers still ship and compile in 6.0; the 6.0 work went into the web starter. The pre-5.1 template directories and <code>--legacy</code> were removed. For an exact Bloom 5 tree, use <code>npx @bloomneo/bloom@5 create</code>.</p>
   </div>
 
-  <!-- WEB PROJECT STRUCTURE -->
-  <div class="section" id="web-structure">
-    <div class="section-label">Project structure — web app (basicapp)</div>
-    <h2>What a web scaffold looks like</h2>
+  <!-- PROJECT STRUCTURE -->
+  <div class="section" id="structure">
+    <div class="section-label">Project structure</div>
+    <h2>What the starter looks like</h2>
     <pre class="hljs-block"><code class="language-bash">my-app/
 ├── src/
-│   ├── api/                      # Express backend (AppKit)
+│   ├── contracts/
+│   │   └── welcome.contract.ts      # routes declared once, shared by web and API
+│   ├── api/                         # Express + @bloomneo/appkit
 │   │   ├── features/
-│   │   │   └── welcome/
-│   │   │       ├── welcome.route.ts   # Auto-mounts at /api/welcome
-│   │   │       └── welcome.service.ts
-│   │   ├── lib/
-│   │   │   └── api-router.ts          # FBCA auto-discovery for routes
-│   │   └── server.ts
-│   └── web/                      # React frontend (UIKit)
-│       ├── features/
-│       │   ├── main/pages/index.tsx   # → /
-│       │   ├── gallery/pages/index.tsx
-│       │   └── welcome/pages/index.tsx
+│   │   │   ├── welcome/
+│   │   │   │   ├── welcome.route.ts     # contractRouter([route(getWelcome, …)])
+│   │   │   │   └── welcome.service.ts
+│   │   │   └── client-error/            # browser crash reports → server log
+│   │   └── server.ts                # createApiRouter from @bloomneo/appkit/server
+│   └── web/                         # React + @bloomneo/uikit
+│       ├── features/main/pages/     # index.tsx → /, about.tsx → /about …
+│       ├── pages.ts                 # the page glob &lt;PageRouter&gt; routes from
 │       ├── shared/
-│       │   └── components/
-│       └── main.tsx
-├── docs/                         # Auto-populated after npm install
-│   ├── appkit.md                 # ← node_modules/@bloomneo/appkit/llms.txt
-│   ├── appkit-agents.md          # ← node_modules/@bloomneo/appkit/AGENTS.md
-│   └── uikit.md                  # ← node_modules/@bloomneo/uikit/llms.txt
-├── AGENTS.md                     # Project-level AI agent conventions
-├── .env.example                  # Environment variable template
-├── package.json
-└── tsconfig.json</code></pre>
-  </div>
-
-  <!-- USERAPP EXTRAS -->
-  <div class="section" id="userapp-structure">
-    <div class="section-label">Project structure — userapp (with auth)</div>
-    <h2>What an auth-enabled scaffold adds</h2>
-    <pre class="hljs-block"><code class="language-bash">my-app/
-├── src/
-│   ├── api/features/
-│   │   ├── auth/                 # Registration, login, email verify, password reset
-│   │   │   ├── auth.route.ts
-│   │   │   └── auth.service.ts
-│   │   ├── users/                # User CRUD, profile, role management
-│   │   │   ├── users.route.ts
-│   │   │   └── users.service.ts
-│   │   └── admin/                # Admin panel APIs
-│   │       ├── admin.route.ts
-│   │       └── admin.service.ts
-│   └── web/features/
-│       ├── auth/pages/           # Login, register, forgot-password pages
-│       ├── dashboard/pages/      # Main dashboard
-│       └── admin/pages/          # Admin user management UI
-├── prisma/
-│   ├── schema.prisma             # User, Role, Session models
-│   └── seed.ts                   # Default admin user
-└── .env.example                  # DATABASE_URL, BLOOM_AUTH_SECRET, etc.</code></pre>
+│       │   ├── client.ts            # typed contract client (createClient)
+│       │   ├── api.ts               # path-based client for plain routers
+│       │   └── layouts.tsx          # layout registry
+│       └── main.tsx                 # &lt;PageRouter&gt; from @bloomneo/uikit/router
+├── .github/workflows/bloom-check.yml
+├── AGENTS.md                        # rules for agents + the generated API section
+├── bloom.manifest.json              # written by bloom manifest
+├── docs/                            # framework docs, copied on npm install
+└── .env                             # generated, with secrets unique to the app</code></pre>
+    <p style="margin-top:1rem;">The app keeps one line of routing: the glob in <code>src/web/pages.ts</code>. The routers themselves come from the packages, so a fix to either reaches every app on the next <code>npm install</code>.</p>
 
     <div style="margin-top:1.25rem;">
-      <div class="section-label">Setup for userapp</div>
-      <pre class="hljs-block"><code class="language-bash">bloom create my-app userapp
-cd my-app
-npm install
-
-# Configure your .env (copy from .env.example)
-# Set DATABASE_URL, BLOOM_AUTH_SECRET, etc.
-
-npx prisma db push     # create tables
-npm run db:seed        # create default admin user
-npm run dev            # start frontend + backend</code></pre>
+      <div class="section-label">Pages — the file is the route</div>
+      <table>
+        <thead><tr><th>File path</th><th>Becomes route</th></tr></thead>
+        <tbody>
+          <tr><td><code>features/main/pages/index.tsx</code></td><td><code>/</code></td></tr>
+          <tr><td><code>features/blog/pages/index.tsx</code></td><td><code>/blog</code></td></tr>
+          <tr><td><code>features/blog/pages/[slug].tsx</code></td><td><code>/blog/:slug</code></td></tr>
+          <tr><td><code>features/docs/pages/[...path].tsx</code></td><td><code>/docs/*</code> (catch-all)</td></tr>
+          <tr><td><code>features/blog/pages/_card.tsx</code></td><td>Not a route (co-located helper)</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.75rem;">A new page is routable without a restart. Every page is lazy-loaded inside a Suspense and an error boundary, and unknown paths get a 404.</p>
     </div>
   </div>
 
-  <!-- DESKTOP -->
-  <div class="section" id="desktop-structure">
-    <div class="section-label">Project structure — desktop app (Electron)</div>
-    <h2>Electron with an embedded backend</h2>
-    <pre class="hljs-block"><code class="language-bash">my-desktop-app/
-├── src/
-│   └── desktop/
-│       ├── main/                 # Electron main process (AppKit + Express backend)
-│       │   ├── features/
-│       │   │   └── welcome/
-│       │   │       ├── welcome.route.ts
-│       │   │       └── welcome.service.ts
-│       │   ├── lib/
-│       │   └── server.ts
-│       └── renderer/             # React frontend (UIKit)
-│           ├── features/
-│           ├── shared/
-│           └── main.tsx
-├── electron/
-│   └── main.js                   # Electron main process entry
-└── package.json</code></pre>
+  <!-- CONTRACTS -->
+  <div class="section" id="contracts">
+    <div class="section-label">Route contracts</div>
+    <h2>Declare a route once</h2>
+    <p style="margin-bottom:1rem;">A contract is the single description of a route: method, path, input and response schemas, and who may call it. <code>auth</code> is required — a contract without it does not compile. Write <code>auth: 'public'</code> when a route is public on purpose.</p>
+    <pre class="hljs-block"><code class="language-typescript">// src/contracts/products.contract.ts
+import { z } from 'zod';
+import { defineRoute } from '@bloomneo/bloom';
+
+export const Product = z.object({ id: z.string(), name: z.string() });
+
+export const listProducts = defineRoute({
+  method: 'GET',
+  path: '/api/products',
+  query: z.object({ page: z.coerce.number().default(1) }),
+  response: z.array(Product),
+  auth: 'user',            // required: 'public' | 'user' | 'apiToken' | { roles: [...] }
+});</code></pre>
 
     <div style="margin-top:1.25rem;">
-      <div class="section-label">Desktop — develop and package</div>
-      <pre class="hljs-block"><code class="language-bash">npm run dev          # Electron window + Vite hot reload + Express backend
-npm run build        # production build
-npm run preview      # preview production build in Electron
+      <div class="section-label">Serve it</div>
+      <pre class="hljs-block"><code class="language-typescript">// src/api/features/products/products.route.ts
+import { route, contractRouter } from '@bloomneo/appkit/server';
+import { listProducts } from '../../../contracts/products.contract.js';
+import { productService } from './products.service.js';
 
-# electron-builder packages for your platform automatically:
-# macOS → .dmg, Windows → .exe installer, Linux → .AppImage</code></pre>
+export default await contractRouter([
+  route(listProducts, ({ query, user }) =&gt; productService.list(user, query.page)),
+]);</code></pre>
+      <p style="margin-top:0.75rem;"><code>route()</code> applies the auth decision, the tenant context and validation from the contract, in that order. The handler returns the body. Non-public routes run inside the caller's tenant unless the contract says <code>tenant: false</code>.</p>
     </div>
-  </div>
-
-  <!-- MOBILE -->
-  <div class="section" id="mobile-structure">
-    <div class="section-label">Project structure — mobile app (Capacitor)</div>
-    <h2>iOS + Android from one React codebase</h2>
-    <pre class="hljs-block"><code class="language-bash">my-mobile-app/
-├── src/
-│   └── web/                      # React frontend (UIKit)
-│       ├── features/
-│       │   ├── home/pages/index.tsx
-│       │   └── profile/pages/profile.tsx
-│       ├── shared/
-│       │   └── components/
-│       │       └── MobileNav.tsx  # Uses UIKit TabBar + MobileLayout
-│       └── main.tsx
-├── ios/                          # Generated Xcode project
-├── android/                      # Generated Android Studio project
-└── capacitor.config.ts</code></pre>
 
     <div style="margin-top:1.25rem;">
-      <div class="section-label">Mobile — run on device / emulator</div>
-      <pre class="hljs-block"><code class="language-bash">cd my-mobile-app
-npm install
+      <div class="section-label">Call it from the web</div>
+      <pre class="hljs-block"><code class="language-typescript">import { client } from '@/shared/client';
+import { listProducts } from '@contracts/products.contract';
 
-npm run dev                    # Vite dev server (browser preview)
-
-# iOS
-npm run mobile:run:ios         # iOS Simulator
-npm run mobile:build:ios       # Build for Xcode
-
-# Android
-npm run mobile:run:android     # Android Emulator
-npm run android:build          # Build APK</code></pre>
+const products = await client.call(listProducts, { query: { page: 2 } }); // typed</code></pre>
+      <p style="margin-top:0.75rem;">A wrong path or a missing parameter is a compile error, not a 404. Schemas can be any Standard Schema: Zod 3.24+, Valibot or ArkType. Plain Express routers keep working next to contracts, so an existing app adopts them one feature at a time.</p>
     </div>
   </div>
 
-  <!-- CREATING A FEATURE -->
-  <div class="section" id="add-feature">
-    <div class="section-label">Adding a feature — the FBCA way</div>
-    <h2>New feature = new folder</h2>
-    <p style="margin-bottom:1rem;">Every new feature lives in its own folder. No imports to add, no routing files to edit.</p>
-    <pre class="hljs-block"><code class="language-bash"># 1. Create the backend feature
-mkdir -p src/api/features/invoice
-# Add invoice.route.ts (auto-mounts at /api/invoice)
-# Add invoice.service.ts (business logic)
+  <!-- BLOOM CHECK -->
+  <div class="section" id="check">
+    <div class="section-label">bloom check</div>
+    <h2>Verify the app, not the intentions</h2>
+    <pre class="hljs-block"><code class="language-bash">npx bloom check            # human-readable
+npx bloom check --json     # for CI and agents
+npx bloom check --strict   # warnings fail too
+npx bloom check --no-db    # skip the row-level security check
 
-# 2. Create the frontend feature
-mkdir -p src/web/features/invoice/pages
-# Add index.tsx → routes to /invoice
-# Add [id].tsx → routes to /invoice/:id
-
-# That's it. Restart the server — no config needed.</code></pre>
-
-    <div style="margin-top:1.25rem;">
-      <div class="section-label">Example backend feature</div>
-      <pre class="hljs-block"><code class="language-typescript">// src/api/features/invoice/invoice.route.ts
-import { Router } from 'express';
-import { authClass, errorClass } from '@bloomneo/appkit';
-import { InvoiceService } from './invoice.service';
-
-const router = Router();
-const auth  = authClass.get();
-const error = errorClass.get();
-
-router.get('/', auth.requireLoginToken(), error.asyncRoute(async (req, res) => {
-  const invoices = await InvoiceService.list(req.user!.userId);
-  res.json({ invoices });
-}));
-
-router.post('/', auth.requireLoginToken(), error.asyncRoute(async (req, res) => {
-  const invoice = await InvoiceService.create(req.user!.userId, req.body);
-  res.status(201).json({ invoice });
-}));
-
-export default router;</code></pre>
-    </div>
+# Try to read tenant A's rows as tenant B on a running local app
+BLOOM_CHECK_IDENTITIES='[{"label":"a","email":"a@x.test","password":"…"},{"label":"b","email":"b@x.test","password":"…"}]' \
+  npx bloom check --probe http://localhost:3000</code></pre>
+    <p style="margin-top:1rem; margin-bottom:0.75rem;">Every finding has a code, a location, the rule it breaks and the fix. Exit code 1 means something must change.</p>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>ROUTE_NO_AUTH_DECISION</code></td><td>A route file has no auth guard and does not declare <code>export const isPublic = true</code></td></tr>
+        <tr><td><code>CONTRACT_NOT_SERVED</code></td><td>A contract in <code>src/**/*.contract.ts</code> has no <code>route(contract, handler)</code> in <code>src/api</code></td></tr>
+        <tr><td><code>RLS_TABLE_UNPROTECTED</code></td><td>With <code>BLOOM_DB_TENANT=rls</code>: a table with the tenant column lacks enabled and forced row-level security and a policy</td></tr>
+        <tr><td><code>RLS_NOT_CHECKED</code></td><td>The database check could not run (no <code>DATABASE_URL</code> or no Prisma client)</td></tr>
+        <tr><td><code>MANIFEST_STALE</code></td><td><code>bloom.manifest.json</code> or the generated <code>AGENTS.md</code> section no longer matches the code</td></tr>
+        <tr><td><code>VERSIONS_OUT_OF_STEP</code></td><td>appkit, uikit and bloom are not on one version</td></tr>
+        <tr><td><code>PROBE_INCONCLUSIVE</code></td><td>With <code>--probe</code>: the probe could not log in or found nothing to probe. Not a pass</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.75rem;"><code>--probe</code> logs in as each identity in <code>BLOOM_CHECK_IDENTITIES</code> (two users in different tenants) and replays every id one tenant sees as the other: a GET, and a PATCH that carries only a marker field. <code>--destructive</code> also replays DELETE. Use a disposable database.</p>
   </div>
 
-  <!-- AI READY -->
-  <div class="section" id="ai-ready">
-    <div class="section-label">AI-ready by default</div>
-    <h2>Every project ships with AI context built in</h2>
-    <div class="card-grid card-grid-3">
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-          </svg>
-        </div>
-        <h3><code>docs/</code> folder</h3>
-        <p><code>npm install</code> automatically copies the latest <code>llms.txt</code> and <code>AGENTS.md</code> from installed packages into <code>docs/appkit.md</code>, <code>docs/uikit.md</code>.</p>
-      </div>
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polyline points="9 12 11 14 15 10"/>
-          </svg>
-        </div>
-        <h3><code>AGENTS.md</code></h3>
-        <p>Project-level AI instructions at the root: feature structure, env vars, always/never rules, and where to look for APIs.</p>
-      </div>
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
-            <path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/>
-          </svg>
-        </div>
-        <h3>Mistakes that fail fast</h3>
-        <p>Agents guess — every model does. The generated <code>ApiRoute</code> union, the typed component props and the shared API client turn those guesses into compile errors instead of runtime bugs.</p>
-      </div>
-    </div>
+  <!-- MANIFEST -->
+  <div class="section" id="manifest">
+    <div class="section-label">bloom manifest</div>
+    <h2>One place to read the API</h2>
+    <pre class="hljs-block"><code class="language-bash">npx bloom manifest           # write bloom.manifest.json + the AGENTS.md API section
+npx bloom manifest --check   # exit 1 if either is out of date; writes nothing</code></pre>
+    <p style="margin-top:1rem;">The manifest lists every contract (method, path, auth, tenant scope, input and response types), every feature and how it decides auth, and the Prisma models with a tenant column. The same data becomes an API section in the app's <code>AGENTS.md</code> (and <code>llms.txt</code>, if present) between <code>bloom:manifest</code> markers. Text outside the markers is kept. Output is sorted with no timestamps, so it changes only when the API does. <code>bloom create</code> writes it after install; from then on <code>bloom check</code> fails when it is stale.</p>
+  </div>
+
+  <!-- CI -->
+  <div class="section" id="ci">
+    <div class="section-label">In CI</div>
+    <h2>bloom check on every pull request</h2>
+    <p style="margin-bottom:1rem;">New apps ship <code>.github/workflows/bloom-check.yml</code>, which runs the bloom GitHub Action:</p>
+    <pre class="hljs-block"><code class="language-yaml">- uses: actions/checkout@v4
+- uses: bloomneo/bloom@v6
+  with:
+    strict: true</code></pre>
+    <p style="margin-top:1rem;">Inputs: <code>strict</code>, <code>database</code> (run the row-level security check; needs <code>DATABASE_URL</code>), <code>working-directory</code>, <code>install</code> and <code>node-version</code>. It runs the app's own installed bloom, so the check matches the app's version. Findings become PR annotations and a job summary.</p>
+  </div>
+
+  <!-- UPGRADE -->
+  <div class="section" id="upgrade">
+    <div class="section-label">bloom upgrade</div>
+    <h2>Move a Bloom 5 app to 6</h2>
+    <pre class="hljs-block"><code class="language-bash">npx @bloomneo/bloom@6 upgrade           # dry run: what it would change, what is left to you
+npx @bloomneo/bloom@6 upgrade --write   # apply (needs a clean git tree; --force overrides)
+npx @bloomneo/bloom@6 upgrade --json    # the plan as JSON, for agents</code></pre>
+    <p style="margin-top:1rem;">It pins appkit, uikit and bloom to one 6.x version (adding <code>zod</code>, <code>tsx</code> and <code>@types/express</code>), moves <code>server.ts</code> onto <code>createApiRouter</code> from <code>@bloomneo/appkit/server</code>, and adds a <code>bloom check</code> workflow. <code>--to &lt;version&gt;</code> picks the target version. Everything it cannot decide is listed with the file, the count and the fix: removed appkit and uikit APIs, <code>(req as any).user</code> casts, the old router copies and removed env vars. Rerunning after <code>--write</code> plans no edits. Bloom 5 apps do not depend on bloom at runtime, so nothing breaks until you choose to upgrade.</p>
   </div>
 
   <!-- ENV -->
   <div class="section" id="env">
-    <div class="section-label">Environment variables by template</div>
-    <h2>What each template needs in <code>.env</code></h2>
+    <div class="section-label">Environment</div>
+    <h2>What <code>bloom create</code> writes to <code>.env</code></h2>
+    <p style="margin-bottom:1rem;">Secrets are generated per app. Each layer adds its own entries.</p>
     <table>
-      <thead><tr><th>Template</th><th>Required env vars</th></tr></thead>
+      <thead><tr><th>Layer</th><th>Env vars</th></tr></thead>
       <tbody>
         <tr>
-          <td><code>basicapp</code></td>
-          <td><code>BLOOM_AUTH_SECRET</code></td>
+          <td>base</td>
+          <td><code>VITE_API_URL</code>, <code>BLOOM_SERVICE_NAME</code>, <code>BLOOM_FRONTEND_KEY</code> and <code>VITE_FRONTEND_KEY</code> (keep the two equal; production rejects <code>/api</code> calls without it)</td>
         </tr>
         <tr>
-          <td><code>userapp</code></td>
-          <td><code>BLOOM_AUTH_SECRET</code>, <code>DATABASE_URL</code>, <code>BLOOM_SECURITY_CSRF_SECRET</code>, optionally <code>RESEND_API_KEY</code> for email</td>
+          <td>auth</td>
+          <td><code>DATABASE_URL=file:./dev.db</code>, <code>BLOOM_AUTH_SECRET</code> (signs every JWT), <code>DEFAULT_USER_PASSWORD</code> (for the seed users)</td>
         </tr>
         <tr>
-          <td><code>desktop-basicapp</code> / <code>desktop-userapp</code></td>
-          <td><code>BLOOM_AUTH_SECRET</code> — SQLite path is auto-configured</td>
+          <td>admin</td>
+          <td><code>ADMIN_USER_ROLES</code>, <code>BLOOM_SECURITY_ENCRYPTION_KEY</code> (encrypts stored settings)</td>
         </tr>
         <tr>
-          <td><code>mobile-basicapp</code></td>
-          <td><code>VITE_API_URL</code> — points to your backend API</td>
+          <td>mobile</td>
+          <td>Point <code>VITE_API_URL</code> at an API the phone can reach</td>
         </tr>
       </tbody>
     </table>
+    <p style="margin-top:1rem;"><strong>Databases.</strong> SQLite is the zero-setup default, so a new app runs with nothing installed. For production — and for any multi-tenant app — use Postgres with <code>BLOOM_DB_TENANT=rls</code>: appkit scopes every query to the caller's tenant with row-level security, and <code>bloom check</code> verifies that every table with a tenant column has it.</p>
   </div>
 
   <!-- FAQ -->
@@ -767,55 +612,49 @@ export default router;</code></pre>
       <details class="faq-item">
         <summary>What is Bloom?</summary>
         <div class="faq-item-body">
-          Bloom is a TypeScript full-stack framework built for agentic coding. It ships three packages that compose: <strong>AppKit</strong> (Node backend toolkit, 14 modules), <strong>UIKit</strong> (React component library, 30 components), and a scaffolding CLI that wires them together via Feature-Based Component Architecture. One base plus composable layers — auth, admin, desktop (Electron) and mobile (Capacitor) — reach browser, desktop and phone from a single source tree. Generated route types and a shared API client turn the most common agent mistakes into compile errors rather than runtime bugs.
+          <code>@bloomneo/bloom</code> is the CLI and contract library of Bloomneo. It scaffolds one starter built on <code>@bloomneo/appkit</code> and <code>@bloomneo/uikit</code>, provides route contracts (<code>defineRoute</code>, <code>createClient</code>) shared by the API and the web, and verifies an app with <code>bloom check</code>. appkit, uikit and bloom release together on one version.
         </div>
       </details>
       <details class="faq-item">
-        <summary>How is Bloom different from create-next-app, Remix CLI, T3 stack, or Expo CLI?</summary>
+        <summary>What is a route contract?</summary>
         <div class="faq-item-body">
-          Bloom is narrower and more opinionated about one thing: keeping AI agents, humans, and the installed library versions in sync. Every scaffold ships a postinstall hook that copies <code>llms.txt</code> + <code>AGENTS.md</code> + Claude Code skills from <code>node_modules</code> into the project on every <code>npm install</code> — so docs never drift from installed versions. The CLI itself is tiny: <code>bloom create</code> and <code>bloom start</code>, nothing else.
+          A contract declares an API route once: method, path, input and response schemas, and who may call it. The server serves it with <code>route()</code> from <code>@bloomneo/appkit/server</code>, which applies the auth decision, the tenant context and validation. The web calls it with a client typed from the same contract. A contract without <code>auth</code> does not compile; a public route says <code>auth: 'public'</code>.
         </div>
       </details>
       <details class="faq-item">
-        <summary>What is FBCA (Feature-Based Component Architecture)?</summary>
+        <summary>What does bloom check verify?</summary>
         <div class="faq-item-body">
-          FBCA is a convention where every feature lives in its own folder with a canonical shape. Backend: <code>src/api/features/&lt;name&gt;/*.route.ts</code> auto-mounts at <code>/api/&lt;name&gt;</code>. Frontend: <code>src/web/features/&lt;name&gt;/pages/*.tsx</code> auto-routes via <code>import.meta.glob</code>. Add a feature = create a folder. No manual route registration, no router config to edit. Dynamic segments use <code>[param]</code>, catch-all uses <code>[...path]</code>.
+          Every route has an auth decision, every declared contract is served, every table with a tenant column has row-level security enabled, forced and a policy (with <code>BLOOM_DB_TENANT=rls</code>), the manifest matches the code, and appkit, uikit and bloom are on one version. With <code>--probe</code> it replays one tenant's ids as another tenant against a running local app. Every finding has a code, a location, the rule and the fix.
         </div>
       </details>
       <details class="faq-item">
-        <summary>How do I use Bloom with Claude Code, Cursor, or GitHub Copilot?</summary>
+        <summary>How do I move a Bloom 5 app to 6?</summary>
         <div class="faq-item-body">
-          After <code>bloom create</code>, run <code>npm install</code>. The postinstall hook copies appkit + uikit <code>llms.txt</code> + <code>AGENTS.md</code> into <code>docs/</code>, and every Claude Code skill into <code>.claude/skills/</code>. Point your agent at the project root; it will find <code>AGENTS.md</code> first, then <code>docs/appkit-agents.md</code> + <code>docs/uikit-agents.md</code> for library-specific rules. No extra configuration.
+          Run <code>npx @bloomneo/bloom@6 upgrade</code> in the app root for a dry run, then add <code>--write</code> to apply (it needs a clean git tree). It pins appkit, uikit and bloom to one 6.x version, moves <code>server.ts</code> onto <code>createApiRouter</code> from <code>@bloomneo/appkit/server</code>, adds a <code>bloom check</code> workflow, and lists everything left to do by hand with the file, the count and the fix.
         </div>
       </details>
       <details class="faq-item">
         <summary>Can I build desktop and mobile apps with Bloom?</summary>
         <div class="faq-item-body">
-          Yes. <code>desktop-basicapp</code> and <code>desktop-userapp</code> wrap the same web build and API in Electron (<code>desktop-userapp</code> adds auth). <code>mobile-basicapp</code> wraps the same web build with Capacitor 6 for iOS + Android; the API runs on a server the phone can reach. Same UIKit components and the same API across surfaces.
+          Yes. The desktop layer wraps the same web build and API in Electron. The mobile layer wraps the same web build with Capacitor 6 for iOS and Android; the API runs on a server the phone can reach. Both layers still ship and compile in 6.0. The 6.0 work went into the web starter.
         </div>
       </details>
       <details class="faq-item">
         <summary>Does Bloom require a database?</summary>
         <div class="faq-item-body">
-          Only the <code>userapp</code> and <code>desktop-userapp</code> templates require a database (Prisma with Postgres or SQLite). <code>basicapp</code>, <code>desktop-basicapp</code>, and <code>mobile-basicapp</code> run without one.
+          The base app runs without one. The auth layer uses Prisma with SQLite as the zero-setup default (<code>DATABASE_URL=file:./dev.db</code>). For production, and for every multi-tenant app, use Postgres with <code>BLOOM_DB_TENANT=rls</code> so appkit scopes every query to the caller's tenant with row-level security.
         </div>
       </details>
       <details class="faq-item">
-        <summary>Is Bloom production-ready?</summary>
+        <summary>Which versions go together?</summary>
         <div class="faq-item-body">
-          Yes. Bloom v5.3.1 is stable. Scaffolded apps use production-ready appkit 5.x + uikit 4.x components. A CI drift-check enforces that docs, template pins, and the installed bloom version stay in sync with <code>package.json</code> — so agents never read stale guidance.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I add a feature to an existing Bloom project?</summary>
-        <div class="faq-item-body">
-          Yes — by creating a folder. For a backend endpoint, add <code>src/api/features/&lt;name&gt;/&lt;name&gt;.route.ts</code>. For a page, add <code>src/web/features/&lt;name&gt;/pages/index.tsx</code>. FBCA auto-discovers both. There is no <code>bloom add feature</code> command; features are just folders.
+          appkit, uikit and bloom release in lockstep on one version (6.x). A new app pins all three to the same caret range, and <code>bloom check</code> reports <code>VERSIONS_OUT_OF_STEP</code> when they drift.
         </div>
       </details>
       <details class="faq-item">
         <summary>What license is Bloom under?</summary>
         <div class="faq-item-body">
-          MIT. Use Bloom itself and any scaffolded templates in commercial projects, fork them, vendor them — no attribution required. The source lives on GitHub at <a href="https://github.com/bloomneo/bloom" target="_blank">github.com/bloomneo/bloom</a>.
+          MIT. The source lives on GitHub at <a href="https://github.com/bloomneo/bloom" target="_blank">github.com/bloomneo/bloom</a>.
         </div>
       </details>
     </div>
@@ -835,7 +674,7 @@ export default router;</code></pre>
           </svg>
         </div>
         <h3><code>llms.txt</code></h3>
-        <p>Canonical CLI + template reference. Commands, templates, exit codes, flags, FBCA rules. <a href="llms.txt">View →</a></p>
+        <p>The CLI, template, contract and check reference. <a href="llms.txt">View →</a></p>
       </div>
       <div class="card card-centered">
         <div class="card-icon">
@@ -845,7 +684,7 @@ export default router;</code></pre>
           </svg>
         </div>
         <h3><code>AGENTS.md</code></h3>
-        <p>Always-do, never-do rules: what Bloom IS / IS NOT, template decision tree, FBCA conventions. <a href="AGENTS.md">View →</a></p>
+        <p>Always-do and never-do rules, the template picker and the <code>bloom check</code> codes. <a href="AGENTS.md">View →</a></p>
       </div>
       <div class="card card-centered">
         <div class="card-icon">
@@ -854,8 +693,8 @@ export default router;</code></pre>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
           </svg>
         </div>
-        <h3>Auto-hydrated <code>docs/</code></h3>
-        <p>Every scaffold's postinstall copies appkit + uikit <code>llms.txt</code> + <code>AGENTS.md</code> into <code>docs/</code> on every <code>npm install</code>. Agents always read version-matched docs.</p>
+        <h3>In every app</h3>
+        <p><code>npm install</code> copies the appkit and uikit <code>llms.txt</code> and <code>AGENTS.md</code> into <code>docs/</code> and their skills into <code>.claude/skills/</code>. <code>bloom manifest</code> keeps the app's own API section current.</p>
       </div>
     </div>
   </div>
@@ -867,13 +706,13 @@ export default router;</code></pre>
       <ol>
         <li><a href="#after-create"><span class="num">01</span>Run the app</a></li>
         <li><a href="#templates"><span class="num">02</span>Templates</a></li>
-        <li><a href="#web-structure"><span class="num">03</span>Web app</a></li>
-        <li><a href="#userapp-structure"><span class="num">04</span>Userapp + auth</a></li>
-        <li><a href="#desktop-structure"><span class="num">05</span>Desktop</a></li>
-        <li><a href="#mobile-structure"><span class="num">06</span>Mobile</a></li>
-        <li><a href="#add-feature"><span class="num">07</span>Add a feature</a></li>
-        <li><a href="#ai-ready"><span class="num">08</span>AI-ready</a></li>
-        <li><a href="#env"><span class="num">09</span>Env vars</a></li>
+        <li><a href="#structure"><span class="num">03</span>Structure</a></li>
+        <li><a href="#contracts"><span class="num">04</span>Contracts</a></li>
+        <li><a href="#check"><span class="num">05</span>bloom check</a></li>
+        <li><a href="#manifest"><span class="num">06</span>bloom manifest</a></li>
+        <li><a href="#ci"><span class="num">07</span>CI</a></li>
+        <li><a href="#upgrade"><span class="num">08</span>Upgrade 5 → 6</a></li>
+        <li><a href="#env"><span class="num">09</span>Env and databases</a></li>
         <li><a href="#faq"><span class="num">10</span>FAQ</a></li>
         <li><a href="#ai-docs"><span class="num">11</span>AI reference</a></li>
       </ol>

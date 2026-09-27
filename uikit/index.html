@@ -3,33 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@bloomneo/uikit — React components AI agents pick first</title>
-  <meta name="description" content="A React component library, not a framework: 30 typed components and a locked design-token palette where bg-blue-600 compiles to nothing. Ships llms.txt + AGENTS.md, and types every prop so a wrong one fails to compile." />
+  <title>@bloomneo/uikit 6.0 — components for business apps</title>
+  <meta name="description" content="The UI tier of Bloomneo: curated business-app components, one theme, a locked token palette where bg-blue-600 compiles to nothing, AppShell, a file-based page router and data hooks typed from route contracts. Ships llms.txt and AGENTS.md." />
   <meta name="author" content="Bloomneo" />
   <link rel="canonical" href="https://dev.bloomneo.com/uikit/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bloom Developer" />
-  <meta property="og:title" content="React components for humans &amp; AI agents" />
-  <meta property="og:description" content="30 components and one locked token palette. Your app owns its chrome. Ships llms.txt + AGENTS.md so AI coding agents build correct JSX the first time." />
+  <meta property="og:title" content="@bloomneo/uikit 6.0 — components for business apps" />
+  <meta property="og:description" content="Curated business-app components, one locked token palette, AppShell, a page router and contract-typed data hooks. Consistent UI however much of the code AI writes." />
   <meta property="og:url" content="https://dev.bloomneo.com/uikit/" />
   <meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="@bloomneo/uikit — React components AI coding agents pick first" />
+  <meta property="og:image:alt" content="@bloomneo/uikit — components for business apps" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="@bloomneo/uikit — React for humans &amp; AI agents" />
-  <meta name="twitter:description" content="30 components. One locked token palette. Ships llms.txt + AGENTS.md for AI coding agents." />
+  <meta name="twitter:title" content="@bloomneo/uikit 6.0 — components for business apps" />
+  <meta name="twitter:description" content="Curated components. One locked token palette. AppShell, page router, contract-typed data hooks. Ships llms.txt + AGENTS.md." />
   <meta name="twitter:image" content="https://dev.bloomneo.com/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="@bloomneo/uikit — React components AI coding agents pick first" />
+  <meta name="twitter:image:alt" content="@bloomneo/uikit — components for business apps" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "@bloomneo/uikit",
-    "description": "React component library with 30 typed components and a locked semantic-token palette. A library, not a framework — your app owns its chrome. Designed for humans and AI coding agents.",
+    "description": "The UI tier of Bloomneo: curated business-app React components, one theme, a locked semantic-token palette, AppShell, a file-based page router and data hooks typed from bloom route contracts.",
     "url": "https://dev.bloomneo.com/uikit/",
     "codeRepository": "https://github.com/bloomneo/uikit",
     "programmingLanguage": "TypeScript",
@@ -49,15 +49,7 @@
         "name": "What is @bloomneo/uikit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "@bloomneo/uikit is a React component library designed for agentic code workflows — the era where developers and AI coding agents (Claude Code, Cursor, GitHub Copilot, Windsurf) build UIs together. It ships 30 typed components and a locked semantic-token palette, plus llms.txt + AGENTS.md machine-readable specs in every release, and typed props so a wrong one does not compile. It is a library, not a framework: it ships no layouts and does not scaffold applications."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is UIKit different from shadcn/ui, Mantine, MUI, Chakra, or Radix directly?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "UIKit is a composable React component library built on Radix primitives + Tailwind. Unlike shadcn (copy-paste) or MUI (opinionated design), UIKit ships as a versioned npm package with unified conventions: one canonical import path, one provider tree, one controlled-prop convention, and cross-platform targets (web, desktop, mobile, extensions). Every component carries @llm-rule JSDoc, and typed props so a wrong one fails to compile."
+          "text": "@bloomneo/uikit is the UI tier of Bloomneo, which makes business apps safe, consistent and maintainable, however much of the code AI writes. It ships a curated set of business-app components, one theme, a locked semantic-token palette, AppShell, a file-based page router (@bloomneo/uikit/router) and data hooks typed from route contracts (@bloomneo/uikit/data), plus llms.txt and AGENTS.md in every release."
         }
       },
       {
@@ -65,7 +57,7 @@
         "name": "Does UIKit work with Next.js App Router?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. All interactive components ship the 'use client' directive and work in the App Router. Server Components can import non-interactive primitives like Card, Badge, Alert directly."
+          "text": "Yes. Interactive components ship the 'use client' directive. Server Components can import non-interactive primitives like Card, Badge and Alert directly."
         }
       },
       {
@@ -73,7 +65,7 @@
         "name": "How do I use UIKit with Claude Code, Cursor, or GitHub Copilot?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Point your AI agent at https://dev.bloomneo.com/uikit/llms.txt and /uikit/AGENTS.md — these are authoritative, machine-readable specs regenerated on every build. Or scaffold with @bloomneo/bloom, which copies the latest llms.txt + AGENTS.md into your project's docs/ folder on install. Claude Code users can also drop the .claude/skills/bloomneo-uikit directory into their repo for auto-triggered per-component guidance."
+          "text": "Point your agent at https://dev.bloomneo.com/uikit/llms.txt and /uikit/AGENTS.md. Both are generated on every build and ship inside the npm package. Apps created with @bloomneo/bloom get them in the project as well."
         }
       },
       {
@@ -81,7 +73,7 @@
         "name": "Does UIKit support TypeScript?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "UIKit is written in TypeScript and ships full type definitions. Zero any in the public surface — DataTable<User>, RowAction<User>, formatters and hooks all infer correctly so agent autocomplete actually works."
+          "text": "UIKit is written in TypeScript and ships full type definitions. DataTable<User>, RowAction<User>, the format helpers and the data hooks all infer their types. useQuery and useMutation take their response type from the route contract."
         }
       },
       {
@@ -89,23 +81,23 @@
         "name": "What themes does UIKit ship with?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "One bundled theme, base, in light and dark. 4.0 removed elegant, metro, studio and vivid. Custom themes are the supported path and are first-class: run `npx uikit generate theme <name>` to scaffold one with OKLCH tokens and a dark variant, then useTheme().setTheme(name) switches at runtime."
+          "text": "One theme, base, in light and dark. There is no theme generator and no bundle of alternative themes: one palette per product is the consistency rule."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I build cross-platform apps (desktop, mobile, extensions)?",
+        "name": "Can I build desktop and mobile apps?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. UIKit is web-first (React DOM) and ships platform-detection helpers (isTauri, isNative, isBrowser, detectPlatform). The components are responsive and work in Electron, Capacitor and extension popups; the shell for each target is yours to write, which is what 4.0 changed."
+          "text": "UIKit is web-first (React DOM) and runs unchanged in Electron and Capacitor builds. Use useBreakpoint for layout decisions; in a native Capacitor build, use Capacitor's own Capacitor.isNativePlatform()."
         }
       },
       {
         "@type": "Question",
-        "name": "Is UIKit production-ready?",
+        "name": "What changed in 6.0?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. UIKit v4.1.7 is stable and semver-tracked. Every component ships with typed errors (UIKitError subclasses), docs-URL links in error messages, and a drift-checked public surface enforced in CI. The unified controlled-prop convention (onValueChange / onChange / onCheckedChange / onOpenChange) means agents never silently generate broken handlers."
+          "text": "appkit, uikit and bloom now release together on one version; uikit goes from 4.x to 6.0 and there is no uikit 5. 6.0 adds AppShell, @bloomneo/uikit/router and @bloomneo/uikit/data, and removes the react-hook-form Form wrapper, HoverCard, the public Command exports, platform detection, useLocalStorage, useBackendStatus, usePagination and the uikit CLI."
         }
       },
       {
@@ -113,13 +105,12 @@
         "name": "What license is UIKit under?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MIT. Use it in commercial projects, fork it, vendor it — no attribution required. The source lives on GitHub at github.com/bloomneo/uikit."
+          "text": "MIT. The source lives on GitHub at github.com/bloomneo/uikit."
         }
       }
     ]
   }
   </script>
-
   <link rel="stylesheet" href="../assets/style.css" />
   <script>
     /* Applied before paint: reading the stored choice after the stylesheet has
@@ -184,10 +175,10 @@
   <div class="page-header">
     <div class="hero-package">
       <span class="pkg-name">@bloomneo/uikit</span>
-      <span class="pkg-version">v4.1.7</span>
+      <span class="pkg-version">v6.0</span>
     </div>
-    <h1>A component library,<br/>not a framework</h1>
-    <p>30 typed components and one design-token palette, built for agentic code workflows. UIKit ships the pieces and the tokens; <strong>your app owns its own chrome</strong>. Tailwind's default palette is removed, so <code>bg-blue-600</code> compiles to nothing and <code>bg-primary</code> works — which is what keeps a generated codebase looking like one product instead of thirty. Machine-readable specs (<code>llms.txt</code> + <code>AGENTS.md</code>) ship in the package so agents generate correct TSX first time.</p>
+    <h1>What people see,<br/>kept consistent</h1>
+    <p>Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. UIKit is the part people see: a curated set of business-app components, one theme and one locked token palette. Tailwind's default palette is removed, so <code>bg-blue-600</code> compiles to nothing and <code>bg-primary</code> works. <strong>Consistency is enforced, not documented.</strong> It also ships the app frame (<code>AppShell</code>), a file-based page router and data hooks typed from your route contracts. <code>llms.txt</code> and <code>AGENTS.md</code> are generated on every build, so agents write the same code a careful person would.</p>
     <div class="btn-row" style="justify-content:flex-start; margin-top:1.5rem;">
       <a href="https://www.npmjs.com/package/@bloomneo/uikit" target="_blank" class="btn btn-primary">npm ↗</a>
       <a href="https://github.com/bloomneo/uikit" target="_blank" class="btn btn-outline">GitHub ↗</a>
@@ -200,6 +191,7 @@
     <div class="section-label">Install</div>
     <h2>One <code>npm install</code>, every component</h2>
     <pre class="hljs-block"><code class="language-bash">npm install @bloomneo/uikit</code></pre>
+    <p style="margin-top:1rem;">appkit, uikit and bloom release together on one version number. uikit moved from 4.x straight to 6.0 to join that line; there is no uikit 5. Coming from 4.x? Read <a href="https://github.com/bloomneo/uikit/blob/main/MIGRATION-6.md" target="_blank">MIGRATION-6.md</a>.</p>
   </div>
 
   <!-- AI AGENT CALLOUT -->
@@ -215,7 +207,7 @@
       </div>
       <div class="ai-callout-body">
         <h3>For AI coding agents (Claude, Cursor, Copilot, Windsurf)</h3>
-        <p>This page is written for humans. Agents should fetch <code>/uikit/llms.txt</code> and <code>/uikit/AGENTS.md</code> as the authoritative specs — every component's exact prop shape, canonical setup, and what NOT to do. Same files ship inside the published npm package under <code>node_modules/@bloomneo/uikit/</code> and are regenerated on every release.</p>
+        <p>This page is written for humans. Agents should fetch <code>/uikit/llms.txt</code> and <code>/uikit/AGENTS.md</code> as the authoritative specs: every component's exact prop shape, the canonical setup, and what not to do. The same files ship inside the npm package under <code>node_modules/@bloomneo/uikit/</code> and are regenerated on every release.</p>
         <div class="ai-callout-links">
           <a href="llms.txt">Read llms.txt →</a>
           <a href="AGENTS.md">Read AGENTS.md →</a>
@@ -227,34 +219,43 @@
   <!-- WHAT YOU CAN BUILD -->
   <div class="section" id="use-cases">
     <div class="section-label">What you can build</div>
-    <h2>One component library. You bring the shell.</h2>
-    <p style="margin-bottom:1.5rem;">4.0 removed every layout component. Not because they were broken — because every real application replaced them within weeks. App chrome is where product identity lives, and a generic sidebar is the first thing anyone rewrites. What UIKit ships is the part nobody wants to rebuild.</p>
+    <h2>Business apps, one way each</h2>
+    <p style="margin-bottom:1.5rem;">UIKit covers what business apps actually use and nothing else. Each need has one component, so two pages written months apart, by a person or an agent, come out the same.</p>
     <ul class="use-case-grid">
-      <li><strong>Admin dashboards &amp; SaaS consoles</strong><span><code>PageHeader</code>, <code>DataTable</code>, <code>EmptyState</code>, <code>ConfirmDialog</code> — the pieces every internal tool rebuilds by hand.</span></li>
-      <li><strong>B2B apps with role-based UI</strong><span><code>PermissionGate</code> fails closed, plus role-aware menus and gated buttons.</span></li>
-      <li><strong>CRUD-heavy internal tools</strong><span>Sortable, searchable tables with bulk row actions, delete-with-confirm and toast feedback — wired out of the box.</span></li>
-      <li><strong>Auth flows &amp; settings pages</strong><span><code>Form</code>, <code>FormField</code>, <code>Select</code>, <code>Combobox</code> with a11y wiring and error display baked in.</span></li>
-      <li><strong>AI agent UIs &amp; LLM chat surfaces</strong><span><code>Command</code> palette, <code>Dialog</code>, <code>HoverCard</code>, streaming-friendly typography.</span></li>
-      <li><strong>Marketing pages</strong><span>Cards, badges, tabs and the token palette. The header and footer are yours — marketing chrome and app chrome share almost nothing.</span></li>
-      <li><strong>Design-system starters</strong><span>OKLCH tokens, the <code>cn()</code> helper, and <code>uikit generate theme</code>. Fork the design system without forking the components.</span></li>
-      <li><strong>Whole applications</strong><span>Use <a href="../bloom/">@bloomneo/bloom</a>. It scaffolds the shell — layout route, auth guard, routing — and wires UIKit and AppKit together.</span></li>
+      <li><strong>Admin consoles &amp; SaaS dashboards</strong><span><code>AppShell</code>, <code>PageHeader</code>, <code>DataTable</code>, <code>EmptyState</code> — the frame and the pieces every internal tool needs.</span></li>
+      <li><strong>CRUD-heavy internal tools</strong><span>Sortable, searchable, paginated tables with row actions, delete-with-confirm and toast feedback.</span></li>
+      <li><strong>Role-aware screens</strong><span><code>PermissionGate</code> hides what a user can't use. It is presentation only; the server enforces the rule.</span></li>
+      <li><strong>Settings &amp; auth pages</strong><span><code>FormField</code>, <code>PasswordInput</code>, <code>Select</code>, <code>Combobox</code>, <code>Switch</code>, with label, error and a11y wiring built in.</span></li>
+      <li><strong>Pages backed by typed routes</strong><span><code>useQuery</code> and <code>useMutation</code> from <code>@bloomneo/uikit/data</code> read the route contract, so the response is typed without a hand-written interface.</span></li>
+      <li><strong>Whole applications</strong><span>Use <a href="../bloom/">@bloomneo/bloom</a>. Its starter wires AppShell, the page router, contracts and AppKit together.</span></li>
     </ul>
   </div>
 
-  <!-- WHAT REPLACED LAYOUTS -->
+  <!-- APP SHELL -->
   <div class="section" id="shell">
-    <div class="section-label">What replaced the layout components</div>
-    <h2>A layout route, and pages that own their header</h2>
-    <p style="margin-bottom:1.25rem;">This is the pattern two production apps arrived at independently, by hand, after abandoning the shipped <code>AdminLayout</code>. It is now the recommended shape. The shell is a <em>route</em>, so it mounts once and survives navigation — sidebar scroll position, open menus and any providers stay put.</p>
-    <pre class="hljs-block"><code class="language-tsx">// AdminLayoutRoute.tsx — the shell, written once, in your app
-export function AdminLayoutRoute() {
+    <div class="section-label">The app frame</div>
+    <h2><code>AppShell</code>: sidebar, header, mobile nav</h2>
+    <p style="margin-bottom:1.25rem;">The signed-in part of a business app has the same frame everywhere. <code>AppShell</code> is that frame. On desktop the sidebar collapses to an icon rail, and the choice is remembered per browser. Below <code>lg</code>, the same navigation opens in a sheet from the header's menu button. The active item comes from <code>currentPath</code>. It is router-agnostic: pass your router's link as <code>linkComponent</code>.</p>
+    <pre class="hljs-block"><code class="language-tsx">// DashboardLayout.tsx — a layout route, so the shell mounts once
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { LayoutDashboard, Settings, Users } from 'lucide-react';
+import { AppShell } from '@bloomneo/uikit';
+
+export function DashboardLayout() {
   return (
-    &lt;div className="flex min-h-screen"&gt;
-      &lt;Sidebar /&gt;                {/* yours */}
-      &lt;main className="flex-1 p-6"&gt;
-        &lt;Outlet /&gt;
-      &lt;/main&gt;
-    &lt;/div&gt;
+    &lt;AppShell
+      brand={{ name: 'Acme', href: '/dashboard' }}
+      nav={[
+        { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
+        { href: '/dashboard/users', label: 'Users', icon: Users, section: 'Admin' },
+        { href: '/dashboard/settings', label: 'Settings', icon: Settings },
+      ]}
+      currentPath={useLocation().pathname}
+      linkComponent={({ href, ...rest }) =&gt; &lt;Link to={href} {...rest} /&gt;}
+      headerActions={&lt;UserMenu /&gt;}
+    &gt;
+      &lt;Outlet /&gt;
+    &lt;/AppShell&gt;
   );
 }
 
@@ -269,20 +270,20 @@ export default function UsersPage() {
     &lt;/div&gt;
   );
 }</code></pre>
-    <p style="margin-top:1rem;"><code>PageHeader</code> survived 4.0 precisely because it is the replacement for the <code>title</code> and <code>breadcrumbs</code> props the layouts used to own.</p>
+    <p style="margin-top:1rem;">Guard the route that renders <code>AppShell</code> (an auth guard around it), not each page. <code>sidebarFooter</code> takes the collapsed state for a sign-out button; <code>collapsible={false}</code> turns the icon rail off.</p>
   </div>
 
   <!-- WHAT NOT TO DO -->
   <div class="section" id="mistakes">
     <div class="section-label">What NOT to do (for you and your agent)</div>
-    <h2>The five mistakes UIKit won't let you make twice</h2>
-    <p style="margin-bottom:1.25rem;">These are the only ways to silently break UIKit code. Memorise them — or point your AI agent at <code>AGENTS.md</code> where they're spelled out line by line.</p>
+    <h2>The five mistakes to avoid</h2>
+    <p style="margin-bottom:1.25rem;">These are the common ways to break UIKit code quietly. <code>AGENTS.md</code> spells them out for your agent.</p>
     <ul class="dont-list">
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never use <code>onChange</code> on <code>&lt;Select&gt;</code> or <code>&lt;Combobox&gt;</code>.</strong> Both use <code>onValueChange(newValue)</code>. Using <code>onChange</code> fails silently — no error, no update. <code>onChange</code> is reserved for native input wrappers (Input, Textarea, PasswordInput).</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never pass <code>undefined</code> to <code>&lt;DataTable data&gt;</code>.</strong> Always fall back to <code>[]</code> during loading: <code>data={users ?? []}</code>. Passing undefined throws <code>UIKitError</code>.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never mount <code>&lt;ToastProvider&gt;</code> or <code>&lt;ConfirmProvider&gt;</code> twice.</strong> Duplicate mounts produce doubled behaviour in prod and fire a dev-only warning. Exactly one per app.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never wrap inputs without <code>&lt;FormField&gt;</code>.</strong> Bare <code>&lt;Label&gt; + &lt;Input&gt;</code> misses error display and a11y wiring. <code>&lt;FormField label="..." error={...}&gt;</code> handles both.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never hardcode theme colours.</strong> Use semantic tokens (<code>bg-primary</code>, <code>text-muted-foreground</code>, <code>border-border</code>). Since 3.0 this one is not advice — the raw palette is <em>removed</em>, so <code>bg-blue-500</code> compiles to nothing and the element renders unstyled. You find out immediately, not six months later.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never use <code>onChange</code> on <code>&lt;Select&gt;</code> or <code>&lt;Combobox&gt;</code>.</strong> Both use <code>onValueChange(newValue)</code>. <code>onChange</code> does nothing there. It belongs to native input wrappers (Input, Textarea, PasswordInput).</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never pass <code>undefined</code> to <code>&lt;DataTable data&gt;</code>.</strong> Fall back to <code>[]</code> while loading: <code>data={users ?? []}</code>. Passing undefined throws a <code>UIKitError</code>.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never mount <code>&lt;ToastProvider&gt;</code> or <code>&lt;ConfirmProvider&gt;</code> twice.</strong> Duplicates double the behaviour and fire a dev-only warning. Exactly one of each per app.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never leave inputs without <code>&lt;FormField&gt;</code>.</strong> A bare <code>&lt;Label&gt; + &lt;Input&gt;</code> misses error display and a11y wiring. <code>&lt;FormField label="..." error={...}&gt;</code> handles both.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never hardcode colours.</strong> Use semantic tokens (<code>bg-primary</code>, <code>text-muted-foreground</code>, <code>border-border</code>). This is not advice: the raw palette is <em>removed</em>, so <code>bg-blue-500</code> compiles to nothing and the element renders unstyled. You find out at once.</span></li>
     </ul>
   </div>
 
@@ -290,17 +291,16 @@ export default function UsersPage() {
   <div class="section" id="controlled-props">
     <div class="section-label">The universal pattern — controlled props</div>
     <h2>Every stateful component, the same convention</h2>
-    <p style="margin-bottom:1rem;">Four handler families. Picking the right one is the single biggest thing agents and humans get wrong. Memorise this table.</p>
+    <p style="margin-bottom:1rem;">Four handler families. Picking the right one is the thing people and agents most often get wrong.</p>
     <table>
       <thead><tr><th>Component family</th><th>Value prop</th><th>Change handler</th></tr></thead>
       <tbody>
         <tr><td>Native inputs — <code>Input</code>, <code>Textarea</code>, <code>PasswordInput</code></td><td><code>value</code></td><td><code>onChange(e)</code> — ChangeEvent</td></tr>
-        <tr><td>Radix pickers — <code>Select</code>, <code>Combobox</code>, <code>Slider</code>, <code>Tabs</code>, <code>Accordion</code></td><td><code>value</code></td><td><code>onValueChange(newValue)</code></td></tr>
-        <tr><td>Radix checkables — <code>Checkbox</code>, <code>Switch</code>, <code>RadioGroup</code></td><td><code>checked</code></td><td><code>onCheckedChange(checked)</code></td></tr>
+        <tr><td>Pickers — <code>Select</code>, <code>Combobox</code>, <code>Tabs</code></td><td><code>value</code></td><td><code>onValueChange(newValue)</code></td></tr>
+        <tr><td>Checkables — <code>Checkbox</code>, <code>Switch</code>, <code>RadioGroup</code></td><td><code>checked</code></td><td><code>onCheckedChange(checked)</code></td></tr>
         <tr><td>Overlays — <code>Dialog</code>, <code>Sheet</code>, <code>Popover</code></td><td><code>open</code></td><td><code>onOpenChange(open)</code></td></tr>
       </tbody>
     </table>
-    <p style="margin-top:0.75rem;">In 2.0, <code>&lt;Combobox&gt;</code> switched from <code>onChange</code> to <code>onValueChange</code> to match <code>&lt;Select&gt;</code>. No alias kept — this is drift-checked in CI.</p>
   </div>
 
   <!-- MODULES LAYOUT (main + sticky affix) -->
@@ -331,39 +331,42 @@ import { ThemeProvider, ToastProvider, ConfirmProvider } from '@bloomneo/uikit';
 &lt;/ThemeProvider&gt;
 
 // 3. Add FOUC prevention in index.html &lt;head&gt; — prevents theme flash before React mounts
-import { foucScript } from '@bloomneo/uikit/fouc';
+import { foucScript } from '@bloomneo/uikit';
 &lt;script dangerouslySetInnerHTML={{ __html: foucScript() }} /&gt;</code></pre>
   </div>
 
   <!-- IMPORT -->
   <div class="section" id="import">
     <div class="section-label">One canonical import path</div>
-    <h2>Flat imports only</h2>
-    <p style="margin-bottom:0.75rem;">There is exactly ONE supported import path for normal use. Always use the flat import:</p>
+    <h2>Flat imports, plus two sub-paths</h2>
+    <p style="margin-bottom:0.75rem;">Components, hooks and helpers come from the flat import. The router and the data hooks have their own entry points.</p>
     <pre class="hljs-block"><code class="language-typescript">import {
-  Button, Input, Card, CardHeader, CardTitle, CardContent,
+  AppShell, Button, Input, Card, CardHeader, CardTitle, CardContent,
   Alert, AlertDescription, Badge, DataTable, Dialog,
   DialogContent, DialogHeader, DialogTitle, DialogFooter,
   Select, Combobox, Sheet, Tooltip, EmptyState,
   PageHeader, PermissionGate, PermissionProvider,
-  FormField, PasswordInput, toast, useToast, useConfirm,
-  useTheme, useApi, usePagination, useBreakpoint,
+  FormField, PasswordInput, toast, useConfirm,
+  useTheme, useApi, useBreakpoint,
   formatBytes, formatCurrency, formatDate, timeAgo,
 } from '@bloomneo/uikit';
+
+import { PageRouter } from '@bloomneo/uikit/router';        // file-based pages
+import { useQuery, useMutation } from '@bloomneo/uikit/data'; // route contracts
 
 // Deep imports like '@bloomneo/uikit/button' exist for tree-shaking
 // but are NOT the canonical form. Don't mix styles in one file.</code></pre>
   </div>
 
-  <!-- THEMES -->
+  <!-- PALETTE -->
   <div class="section" id="themes">
     <div class="section-label">Design tokens</div>
     <h2>The palette is the enforcement</h2>
-    <p style="margin-bottom:1.25rem;">A design system that is merely <em>documented</em> gets bypassed. One production app accumulated <strong>1,547 hardcoded palette classes against 196 semantic ones</strong> — not carelessness, but because both were equally available and the raw palette needed no lookup. Removing the alternative is the only version of the rule that holds.</p>
+    <p style="margin-bottom:1.25rem;">A design rule that is only documented gets bypassed, because the raw palette needs no lookup. So UIKit removes it. The semantic tokens are the only colours your build can produce.</p>
     <pre class="hljs-block"><code class="language-css">/* your app's index.css */
 @import "tailwindcss";
 @import "@bloomneo/uikit/theme";   /* tokens + the palette lockdown */</code></pre>
-    <p style="margin:1rem 0 .5rem;"><strong>This import matters more than it looks.</strong> A prebuilt stylesheet cannot constrain your build: if your app runs its own <code>@import "tailwindcss"</code>, your Tailwind generates whatever utilities your source uses, <code>bg-blue-600</code> included, no matter what UIKit ships. The reset only takes effect when it participates in the build that scans your code — which is why <code>/theme</code> is shipped as source rather than compiled CSS.</p>
+    <p style="margin:1rem 0 .5rem;"><strong>This import matters more than it looks.</strong> A prebuilt stylesheet cannot constrain your build: if your app runs its own <code>@import "tailwindcss"</code>, your Tailwind generates whatever utilities your source uses, <code>bg-blue-600</code> included. The lockdown only takes effect inside the build that scans your code, which is why <code>/theme</code> ships as source rather than compiled CSS.</p>
     <table class="prop-table">
       <thead><tr><th>Class</th><th><code>/theme</code> &amp; <code>/styles</code></th><th><code>/styles/permissive</code></th></tr></thead>
       <tbody>
@@ -372,25 +375,22 @@ import { foucScript } from '@bloomneo/uikit/fouc';
         <tr><td><code>bg-blue-600</code>, <code>text-gray-900</code>, <code>border-red-400</code></td><td>🚫 compiles to nothing</td><td>✅ 2.x behaviour</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:1rem;"><code>/styles/permissive</code> is a migration aid with an end date, not a supported mode.</p>
+    <p style="margin-top:1rem;"><code>/styles/permissive</code> is a migration aid for apps still moving off uikit 2.x, not a supported mode.</p>
   </div>
 
-  <!-- THEMES -->
-  <div class="section" id="themes">
-    <div class="section-label">Themes</div>
-    <h2>One bundled theme, and a generator for yours</h2>
-    <p style="margin-bottom:1.25rem;">4.0 removed the <code>elegant</code>, <code>metro</code>, <code>studio</code> and <code>vivid</code> presets — four more palettes to keep consistent, and near-zero projects switched to them. 4.1 removed the 3.4&nbsp;MB of typefaces that served them. What remains covers the real case: <strong>one brand palette per product</strong>.</p>
-    <pre class="hljs-block"><code class="language-bash">npx uikit generate theme brand    # scaffold the preset
-npx uikit bundle                  # compile it to CSS</code></pre>
-    <p style="margin:1rem 0 .5rem;">A theme is just a class that redefines the token custom properties. Every UIKit utility already resolves through <code>var(--color-…)</code>, so this re-skins all 30 components at once — no component import changes:</p>
-    <pre class="hljs-block"><code class="language-css">.theme-ops {
-  --color-primary: #8B5CF6;
-  --color-background: #0B0A12;
-  --color-chart1: #A78BFA;  --color-chart2: #22D3EE;
-  --color-chart3: #34D399;  --color-chart4: #FBBF24;  --color-chart5: #F43F5E;
-  --color-radius: 0.375rem;
-}</code></pre>
-    <p style="margin-top:1rem;">Switch at runtime with <code>useTheme().setTheme('ops')</code>. Setting the class on <code>&lt;html&gt;</code> by hand does <em>not</em> work — <code>ThemeProvider</code> strips any <code>theme-*</code> class it did not set. The <code>Theme</code> type is <code>'base' | (string &amp; {})</code> so generated ids type-check.</p>
+  <!-- THEME -->
+  <div class="section" id="theme">
+    <div class="section-label">Theme</div>
+    <h2>One theme: <code>base</code></h2>
+    <p style="margin-bottom:1.25rem;">UIKit ships one theme, <code>base</code>, in light and dark. There are no alternative bundled themes and no theme generator. One palette per product is the consistency rule, so there is nothing to choose between.</p>
+    <pre class="hljs-block"><code class="language-tsx">import { useTheme } from '@bloomneo/uikit';
+
+// Light / dark is the switch that remains
+const { mode, setMode, toggleMode } = useTheme();
+
+&lt;Button variant="ghost" onClick={toggleMode}&gt;
+  {mode === 'dark' ? 'Light mode' : 'Dark mode'}
+&lt;/Button&gt;</code></pre>
   </div>
 
   <div class="section" id="comp-button">
@@ -402,6 +402,7 @@ npx uikit bundle                  # compile it to CSS</code></pre>
 &lt;Button variant="secondary"&gt;Secondary&lt;/Button&gt;
 &lt;Button variant="outline"&gt;Outline&lt;/Button&gt;
 &lt;Button variant="ghost"&gt;Ghost&lt;/Button&gt;
+&lt;Button variant="link"&gt;Link&lt;/Button&gt;
 &lt;Button variant="destructive"&gt;Delete&lt;/Button&gt;
 
 // Sizes
@@ -409,8 +410,7 @@ npx uikit bundle                  # compile it to CSS</code></pre>
 &lt;Button size="lg"&gt;Large&lt;/Button&gt;
 
 // States
-&lt;Button disabled&gt;Disabled&lt;/Button&gt;
-&lt;Button loading&gt;Saving...&lt;/Button&gt;</code></pre>
+&lt;Button disabled&gt;Disabled&lt;/Button&gt;</code></pre>
   </div>
 
   <!-- CARD -->
@@ -435,28 +435,28 @@ npx uikit bundle                  # compile it to CSS</code></pre>
   <!-- DATA TABLE -->
   <div class="section" id="comp-datatable">
     <div class="section-label">Component — DataTable</div>
-    <p style="margin-bottom:1rem;">Sortable, filterable, paginated table with row actions. Define columns once and let the table handle the rest.</p>
+    <p style="margin-bottom:1rem;">Sortable, searchable, paginated table with row actions. Define the columns once and the table handles the rest.</p>
     <pre class="hljs-block"><code class="language-tsx">import { DataTable, type DataTableColumn, type RowAction } from '@bloomneo/uikit';
 import { Pencil, Trash2 } from 'lucide-react';
 
 type User = { id: string; name: string; email: string; role: 'admin' | 'user'; createdAt: string; };
 
 const columns: DataTableColumn&lt;User&gt;[] = [
-  { id: 'name',      header: 'Name',  accessorKey: 'name',      sortable: true },
-  { id: 'email',     header: 'Email', accessorKey: 'email' },
-  { id: 'role',      header: 'Role',  accessorKey: 'role',      sortable: true },
+  { id: 'name',      header: 'Name',   accessorKey: 'name',      sortable: true },
+  { id: 'email',     header: 'Email',  accessorKey: 'email' },
+  { id: 'role',      header: 'Role',   accessorKey: 'role',      sortable: true },
   { id: 'createdAt', header: 'Joined', accessorKey: 'createdAt', sortable: true, dataType: 'date' },
 ];
 
 const actions: RowAction&lt;User&gt;[] = [
-  { id: 'edit',   label: 'Edit',   icon: &lt;Pencil size={14} /&gt;, onClick: (row) =&gt; handleEdit(row) },
-  { id: 'delete', label: 'Delete', icon: &lt;Trash2 size={14} /&gt;, onClick: (row) =&gt; handleDelete(row), destructive: true },
+  { id: 'edit',   label: 'Edit',   icon: Pencil, onClick: (row) =&gt; handleEdit(row) },
+  { id: 'delete', label: 'Delete', icon: Trash2, onClick: (row) =&gt; handleDelete(row), variant: 'destructive' },
 ];
 
 &lt;DataTable&lt;User&gt;
-  data={users}
+  data={users ?? []}
   columns={columns}
-  rowActions={actions}
+  actions={actions}
   searchable
   pagination
   pageSize={10}
@@ -467,7 +467,8 @@ const actions: RowAction&lt;User&gt;[] = [
   <!-- FORM -->
   <div class="section" id="comp-forms">
     <div class="section-label">Component — Forms</div>
-    <pre class="hljs-block"><code class="language-tsx">import { FormField, Input, PasswordInput, Select, Combobox, Button } from '@bloomneo/uikit';
+    <p style="margin-bottom:1rem;"><code>FormField</code> is the form primitive: label, required marker, error, helper text and the a11y wiring. 6.0 removed the react-hook-form wrapper (<code>Form</code> and its parts). If you want react-hook-form, depend on it directly and render <code>FormField</code> inside.</p>
+    <pre class="hljs-block"><code class="language-tsx">import { FormField, Input, PasswordInput, Combobox } from '@bloomneo/uikit';
 
 // FormField wraps any input with label, error, and helper text
 &lt;FormField label="Email" required error={emailError} helper="We'll never share this"&gt;
@@ -478,7 +479,7 @@ const actions: RowAction&lt;User&gt;[] = [
   &lt;PasswordInput value={password} onChange={(e) =&gt; setPassword(e.target.value)} /&gt;
 &lt;/FormField&gt;
 
-// Searchable select with async loading
+// Searchable, clearable select
 &lt;Combobox
   value={country}
   onValueChange={setCountry}
@@ -506,7 +507,7 @@ toast('Saved', {
   description: 'Your changes are now live',
   action: {
     label: 'Undo',
-    onClick: () => toast.info('Undone'),
+    onClick: () =&gt; toast.info('Undone'),
   },
 });</code></pre>
   </div>
@@ -514,8 +515,8 @@ toast('Saved', {
   <!-- CONFIRM -->
   <div class="section">
     <div class="section-label">Component — Confirm Dialog</div>
-    <p style="margin-bottom:1rem;"><code>useConfirm()</code> returns a promise — <code>true</code> if confirmed, <code>false</code> if cancelled. No boilerplate modal state needed.</p>
-    <pre class="hljs-block"><code class="language-tsx">import { useConfirm } from '@bloomneo/uikit';
+    <p style="margin-bottom:1rem;"><code>useConfirm()</code> returns a promise: <code>true</code> if confirmed, <code>false</code> if cancelled. No modal state to manage.</p>
+    <pre class="hljs-block"><code class="language-tsx">import { Button, toast, useConfirm } from '@bloomneo/uikit';
 
 function DeleteButton() {
   const confirm = useConfirm();
@@ -539,7 +540,7 @@ function DeleteButton() {
       description: 'This will permanently delete the account and all its data.',
       verifyText: 'delete my account',
     });
-    if (ok) await nukeAccount();
+    if (ok) await deleteAccount();
   }
 
   return &lt;Button variant="destructive" onClick={handleDelete}&gt;Delete&lt;/Button&gt;;
@@ -610,6 +611,7 @@ import { Button, EmptyState } from '@bloomneo/uikit';
   <!-- PERMISSION GATE -->
   <div class="section">
     <div class="section-label">Component — PermissionGate</div>
+    <p style="margin-bottom:1rem;"><code>PermissionGate</code> decides what to <em>show</em>. It is presentation only. The server enforces every permission, so a hidden button is a courtesy, never the protection.</p>
     <pre class="hljs-block"><code class="language-tsx">import { PermissionGate, PermissionProvider, Button } from '@bloomneo/uikit';
 
 // Bring your own auth source — just provide a check function
@@ -618,10 +620,10 @@ const check = (perm: string) =&gt; currentUser.roles.includes(perm);
 &lt;PermissionProvider check={check}&gt;
   {/* Single permission */}
   &lt;PermissionGate when="admin"&gt;
-    &lt;Button variant="destructive"&gt;Delete user (admin only)&lt;/Button&gt;
+    &lt;Button variant="destructive"&gt;Delete user&lt;/Button&gt;
   &lt;/PermissionGate&gt;
 
-  {/* OR logic across multiple roles */}
+  {/* Any of several */}
   &lt;PermissionGate when={['admin', 'moderator']} fallback={&lt;span&gt;Restricted&lt;/span&gt;}&gt;
     &lt;Button&gt;Moderate content&lt;/Button&gt;
   &lt;/PermissionGate&gt;
@@ -648,65 +650,155 @@ formatBytes(1_572_864)                                    // '1.5 MB'
 &lt;Time date={publishedAt} /&gt;</code></pre>
   </div>
 
+  <!-- ROUTER -->
+  <div class="section" id="router">
+    <div class="section-label"><code>@bloomneo/uikit/router</code></div>
+    <h2>File-based pages, in the package</h2>
+    <p style="margin-bottom:1rem;">Bloom apps route by file: <code>features/&lt;name&gt;/pages/**</code> become URLs. The router used to be copied into every app, and the copies drifted. Now it lives in UIKit, with lazy loading, eager pages, a 404 and an error boundary built in. The app keeps one line: the glob. Vite resolves <code>import.meta.glob</code> relative to the file that calls it, so the glob stays in the app.</p>
+    <pre class="hljs-block"><code class="language-tsx">import { BrowserRouter } from 'react-router-dom';
+import { PageRouter } from '@bloomneo/uikit/router';
+
+const pages = import.meta.glob([
+  './features/*/pages/**/*.{tsx,jsx}',
+  '!**/_*.{tsx,jsx}',
+  '!**/_*/**',
+]);
+
+// Pages under /dashboard render inside DashboardLayout (which holds AppShell)
+const layouts = [
+  { match: (path: string) =&gt; path.startsWith('/dashboard'), Layout: DashboardLayout },
+];
+
+&lt;BrowserRouter&gt;
+  &lt;PageRouter pages={pages} layouts={layouts} onError={reportError} /&gt;
+&lt;/BrowserRouter&gt;</code></pre>
+    <table style="margin-top:1rem;">
+      <thead><tr><th>File</th><th>Route</th></tr></thead>
+      <tbody>
+        <tr><td><code>features/users/pages/index.tsx</code></td><td><code>/users</code></td></tr>
+        <tr><td><code>features/users/pages/[id].tsx</code></td><td><code>/users/:id</code></td></tr>
+        <tr><td><code>features/docs/pages/[...path].tsx</code></td><td><code>/docs/*</code></td></tr>
+        <tr><td><code>features/main/pages/about.tsx</code></td><td><code>/about</code> (<code>main</code> maps to <code>/</code>)</td></tr>
+        <tr><td>files or folders starting with <code>_</code></td><td>not routes</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem;"><code>routeBase={{ billing: '/account' }}</code> gives a feature another URL prefix. <code>notFound</code>, <code>errorElement</code> and <code>fallback</code> replace the defaults. Needs <code>react-router-dom</code> (optional peer dependency).</p>
+  </div>
+
+  <!-- DATA -->
+  <div class="section" id="data">
+    <div class="section-label"><code>@bloomneo/uikit/data</code></div>
+    <h2>Data hooks typed from route contracts</h2>
+    <p style="margin-bottom:1rem;">A route declared once with <code>defineRoute</code> from <a href="../bloom/">@bloomneo/bloom</a> gives the server its auth, validation and tenant context, and gives the client its types. <code>useQuery(client, contract, input)</code> and <code>useMutation(client, contract)</code> read that contract, so <code>data</code> is typed from its <code>response</code> schema. No per-page <code>useEffect</code> and fetch, no hand-written response interface.</p>
+    <pre class="hljs-block"><code class="language-tsx">// src/contracts/products.contract.ts — shared by web and API
+import { z } from 'zod';
+import { defineRoute } from '@bloomneo/bloom';
+
+export const Product = z.object({ id: z.string(), name: z.string() });
+
+export const listProducts = defineRoute({
+  method: 'GET',
+  path: '/api/products',
+  query: z.object({ page: z.coerce.number().default(1) }),
+  response: z.array(Product),
+  auth: 'user',
+});
+
+export const createProduct = defineRoute({
+  method: 'POST',
+  path: '/api/products',
+  body: z.object({ name: z.string() }),
+  response: Product,
+  auth: { roles: ['admin'] },
+});</code></pre>
+    <pre class="hljs-block" style="margin-top:1rem;"><code class="language-tsx">// A page
+import { useState } from 'react';
+import { createClient } from '@bloomneo/bloom';
+import { useQuery, useMutation } from '@bloomneo/uikit/data';
+import { Button, DataTable, toast } from '@bloomneo/uikit';
+import { listProducts, createProduct } from '@contracts/products.contract';
+
+const api = createClient({ baseUrl: import.meta.env.VITE_API_URL, getToken });
+
+export default function ProductsPage() {
+  const [page, setPage] = useState(1);
+  const { data, loading, error, refetch } = useQuery(api, listProducts, { query: { page } });
+  const create = useMutation(api, createProduct);
+
+  async function add() {
+    await create.mutate({ body: { name: 'New product' } });
+    toast.success('Product added');
+    await refetch();
+  }
+
+  return (
+    &lt;&gt;
+      &lt;Button onClick={add} disabled={create.loading}&gt;Add product&lt;/Button&gt;
+      &lt;DataTable data={data ?? []} columns={columns} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+    <ul class="module-list" style="margin-top:1rem;">
+      <li><code>useQuery</code><span>Loads on mount and whenever <code>input</code> changes by value. <code>{ enabled: false }</code> waits. Only the latest request writes state, so a slow earlier answer can't win.</span></li>
+      <li><code>useMutation</code><span><code>mutate(input)</code> resolves with the typed response and rejects with the error; <code>loading</code>, <code>data</code> and <code>error</code> track the last call.</span></li>
+      <li><code>useApi</code><span>Stays in the main entry for untyped calls to routes that have no contract.</span></li>
+    </ul>
+  </div>
+
   <!-- HOOKS -->
   <div class="section" id="hooks">
     <div class="section-label">Hooks</div>
-    <h2>Data fetching, theme, breakpoints, pagination</h2>
-    <pre class="hljs-block"><code class="language-tsx">import { useApi, useTheme, usePagination, useBreakpoint, useActiveBreakpoint, useMediaQuery } from '@bloomneo/uikit';
+    <h2>Untyped calls, theme, breakpoints</h2>
+    <pre class="hljs-block"><code class="language-tsx">import { useApi, useTheme, useBreakpoint, useActiveBreakpoint, useMediaQuery } from '@bloomneo/uikit';
 
-// API hook — managed loading/data/error state
-const api = useApi({ baseURL: 'http://localhost:3000' });
+// Untyped API calls — for routes without a contract
+const api = useApi&lt;User[]&gt;();
 await api.get('/api/users');
 // api.data, api.loading, api.error available reactively
 
 // Theme hook
-const { theme, mode, setTheme, toggleMode, availableThemes } = useTheme();
-
-// Pagination hook — works with any data source
-const pagination = usePagination({ total: 234, pageSize: 10 });
-const visible = allItems.slice(pagination.startIndex, pagination.endIndex);
-// pagination.page, pagination.pageCount, pagination.hasPrev, pagination.hasNext
-// pagination.prev(), pagination.next(), pagination.goTo(n), pagination.pages
+const { mode, toggleMode } = useTheme();
 
 // Responsive breakpoints
 const isAtLeastMd = useBreakpoint('md');          // true when ≥ 768px
 const isMobile    = useBreakpoint('md', 'down');  // true when &lt; 768px
 const active      = useActiveBreakpoint();         // 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 const reduced     = useMediaQuery('(prefers-reduced-motion: reduce)');</code></pre>
+    <p style="margin-top:1rem;">Tables paginate themselves; <code>useDataTable</code> gives you the same search, sort, filter and pagination state when you render a table of your own.</p>
   </div>
 
   <!-- COMPONENT INVENTORY -->
   <div class="section" id="components">
     <div class="section-label">The full surface</div>
-    <h2>30 components, and nothing you won't use</h2>
-    <p style="margin-bottom:1.25rem;">4.0 cut the export surface from 197 to 139 by removing the layouts, the sections, and fourteen primitives no shipped application had imported. What is left is what internal tools actually rebuild by hand.</p>
+    <h2>Curated for business apps</h2>
+    <p style="margin-bottom:1.25rem;">The set is what business apps actually use. Each need has one answer, and anything outside the set is left out on purpose.</p>
     <ul class="module-list">
+      <li><code>AppShell</code><span>Sidebar with icon-rail collapse, header, mobile navigation in a sheet; router-agnostic via <code>linkComponent</code></span></li>
       <li><code>Button / Input / Textarea / Label</code><span>The basics, with consistent focus rings and disabled states</span></li>
       <li><code>PasswordInput</code><span>Password field with a show/hide toggle</span></li>
-      <li><code>Select / Combobox</code><span>Static option lists, and searchable/clearable pickers built on Command + Popover</span></li>
+      <li><code>Select / Combobox</code><span>Static option lists, and searchable, clearable pickers</span></li>
       <li><code>Checkbox / RadioGroup / Switch</code><span>Boolean and choice inputs — all <code>onCheckedChange</code></span></li>
-      <li><code>Form / FormField</code><span>react-hook-form + Zod wiring, plus the label / required marker / error / helper wrapper</span></li>
+      <li><code>FormField</code><span>Label, required marker, error, helper and a11y wiring around any input</span></li>
       <li><code>DataTable</code><span>Sortable, searchable, paginated, with row actions and typed column definitions</span></li>
       <li><code>Table</code><span>The raw primitives, for when a page wants control of every cell</span></li>
-      <li><code>PageHeader</code><span>Title, description, breadcrumbs, actions — what a page owns instead of a layout</span></li>
+      <li><code>PageHeader</code><span>Title, description, breadcrumbs, actions — what a page owns</span></li>
       <li><code>EmptyState</code><span>No-results and first-run states, with <code>role="status"</code></span></li>
       <li><code>Card / Badge / Alert / Tabs</code><span>Presentation and grouping</span></li>
-      <li><code>Dialog / Sheet / Popover / HoverCard / Tooltip</code><span>Overlays, all controlled with <code>open</code> + <code>onOpenChange</code></span></li>
+      <li><code>Dialog / Sheet / Popover / Tooltip</code><span>Overlays, all controlled with <code>open</code> + <code>onOpenChange</code></span></li>
       <li><code>ConfirmDialog / useConfirm</code><span>Promise-based confirmation — <code>await confirm({ title })</code></span></li>
-      <li><code>Toast / Toaster</code><span>Sonner-backed notifications via the <code>toast.*</code> API</span></li>
-      <li><code>Command / CommandDialog</code><span>⌘K palettes, built on cmdk</span></li>
+      <li><code>ToastProvider / toast</code><span>Sonner-backed notifications via the <code>toast.*</code> API</span></li>
       <li><code>DropdownMenu</code><span>Action menus, with checkbox, radio and submenu items</span></li>
-      <li><code>PermissionGate</code><span>Role-gated UI that fails closed, with a fallback slot</span></li>
+      <li><code>PermissionGate</code><span>Role-aware UI with a fallback slot; presentation only, the server enforces</span></li>
       <li><code>Time</code><span>Auto-updating relative timestamp</span></li>
     </ul>
-    <p style="margin-top:1rem;"><strong>Removed in 4.0:</strong> <code>AdminLayout</code>, <code>PageLayout</code>, <code>AuthLayout</code>, <code>BlankLayout</code>, <code>PopupLayout</code>, <code>MobileLayout</code>, <code>Header</code>, <code>Footer</code>, <code>Container</code>, <code>SafeArea</code>, <code>TabBar</code>, <code>Skeleton</code>, <code>Separator</code>, <code>Avatar</code>, <code>Progress</code>, <code>Accordion</code>, <code>Breadcrumb</code>, <code>Calendar</code>, <code>Collapsible</code>, <code>Menubar</code>, <code>Pagination</code>, <code>Slider</code>, <code>Toggle</code>, <code>Motion</code>, <code>DetailPage</code>. For a loading placeholder, <code>&lt;div className="h-40 animate-pulse rounded-md bg-muted" /&gt;</code> is one line and stays on the palette.</p>
+    <p style="margin-top:1rem;"><strong>Removed in 6.0:</strong> the react-hook-form wrapper (<code>Form</code>, <code>FormController</code>, <code>FormItem</code>, <code>FormLabel</code>, <code>FormMessage</code>, <code>FormControl</code>, <code>FormDescription</code>) — use <code>FormField</code>; <code>HoverCard</code> — use <code>Tooltip</code> or <code>Popover</code>; the public <code>Command*</code> exports — use <code>Combobox</code>; platform detection (<code>detectPlatform</code>, <code>isTauri</code>, <code>isNative</code>, <code>isMobile</code>, …) — use <code>useBreakpoint</code>; <code>useLocalStorage</code>, <code>useBackendStatus</code>, <code>usePagination</code> — a small local hook, and <code>DataTable</code> paginates on its own; the <code>uikit</code> CLI (<code>uikit generate</code>, <code>uikit bundle</code>). Each is banned by the drift check. For a loading placeholder, <code>&lt;div className="h-40 animate-pulse rounded-md bg-muted" /&gt;</code> is one line and stays on the palette.</p>
   </div>
 
   <!-- COOKBOOK -->
   <div class="section" id="cookbook">
     <div class="section-label">Cookbook — CRUD page pattern</div>
-    <h2>A full CRUD page in ~80 lines</h2>
-    <p style="margin-bottom:1rem;">A complete user list with search, sort, row actions, and delete-with-confirm:</p>
+    <h2>A full CRUD page</h2>
+    <p style="margin-bottom:1rem;">A user list with search, sort, row actions and delete-with-confirm:</p>
     <pre class="hljs-block"><code class="language-tsx">import { useState } from 'react';
 import { Pencil, Trash2, Users } from 'lucide-react';
 import {
@@ -728,9 +820,9 @@ function UserListPage() {
   ];
 
   const actions: RowAction&lt;User&gt;[] = [
-    { id: 'edit',   label: 'Edit',   icon: &lt;Pencil size={14} /&gt;, onClick: handleEdit },
+    { id: 'edit', label: 'Edit', icon: Pencil, onClick: handleEdit },
     {
-      id: 'delete', label: 'Delete', icon: &lt;Trash2 size={14} /&gt;, destructive: true,
+      id: 'delete', label: 'Delete', icon: Trash2, variant: 'destructive',
       onClick: async (user) =&gt; {
         const ok = await confirm({ title: `Delete ${user.name}?`, tone: 'destructive' });
         if (!ok) return;
@@ -743,7 +835,7 @@ function UserListPage() {
   return (
     &lt;&gt;
       &lt;PageHeader icon={&lt;Users /&gt;} title="Users" actions={&lt;Button&gt;Add user&lt;/Button&gt;} /&gt;
-      &lt;DataTable data={users} columns={columns} rowActions={actions} searchable pagination getRowId={r =&gt; r.id} /&gt;
+      &lt;DataTable data={users} columns={columns} actions={actions} searchable pagination getRowId={r =&gt; r.id} /&gt;
     &lt;/&gt;
   );
 }
@@ -762,8 +854,8 @@ export default function App() {
 
   <!-- CROSS PLATFORM -->
   <div class="section" id="cross-platform">
-    <div class="section-label">Cross-platform</div>
-    <h2>One component library, four targets</h2>
+    <div class="section-label">Where it runs</div>
+    <h2>Web-first, unchanged in Electron and Capacitor</h2>
     <div class="card-grid">
       <div class="card">
         <div class="card-icon">
@@ -772,7 +864,7 @@ export default function App() {
           </svg>
         </div>
         <h3>Web</h3>
-        <p>Vite + React. Full component library with all themes. SSR-compatible.</p>
+        <p>Vite + React, or Next.js. The primary target.</p>
       </div>
       <div class="card">
         <div class="card-icon">
@@ -781,7 +873,7 @@ export default function App() {
           </svg>
         </div>
         <h3>Desktop</h3>
-        <p>Electron renderer process. Same components, same themes, same API.</p>
+        <p>Electron renderer process. Same components, same API.</p>
       </div>
       <div class="card">
         <div class="card-icon">
@@ -790,16 +882,7 @@ export default function App() {
           </svg>
         </div>
         <h3>Mobile</h3>
-        <p>Capacitor + React. The components are responsive; the mobile shell (tab bar, safe areas) is yours to write.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20A14.5 14.5 0 0 0 12 2"/><path d="M2 12h20"/>
-          </svg>
-        </div>
-        <h3>Extensions</h3>
-        <p>Browser extension popup. Constrain the viewport in your own popup shell.</p>
+        <p>Capacitor + React. The components are responsive; use <code>useBreakpoint</code> for layout and Capacitor's <code>Capacitor.isNativePlatform()</code> for native checks.</p>
       </div>
     </div>
   </div>
@@ -812,61 +895,55 @@ export default function App() {
       <details class="faq-item">
         <summary>What is @bloomneo/uikit?</summary>
         <div class="faq-item-body">
-          @bloomneo/uikit is a React component library designed for agentic code workflows — the era where developers and AI coding agents (Claude Code, Cursor, GitHub Copilot, Windsurf) build UIs together. It ships 30 typed components and a locked semantic-token palette, plus <code>llms.txt</code> and <code>AGENTS.md</code> machine-readable specs in every release, and typed props so a wrong one fails to compile. It is a <strong>library, not a framework</strong>: it deliberately ships no layouts and does not scaffold applications — that is <a href="../bloom/">@bloomneo/bloom</a>'s job.
+          The UI tier of Bloomneo, which makes business apps safe, consistent and maintainable, however much of the code AI writes. UIKit ships a curated set of business-app components, one theme, a locked semantic-token palette, <code>AppShell</code>, a file-based page router (<code>@bloomneo/uikit/router</code>) and data hooks typed from route contracts (<code>@bloomneo/uikit/data</code>). <code>llms.txt</code> and <code>AGENTS.md</code> ship in every release. To create a whole app, use <a href="../bloom/">@bloomneo/bloom</a>.
         </div>
       </details>
       <details class="faq-item">
-        <summary>How is UIKit different from shadcn/ui, Mantine, MUI, Chakra, or Radix directly?</summary>
+        <summary>What changed in 6.0?</summary>
         <div class="faq-item-body">
-          UIKit is a composable React component library built on Radix primitives + Tailwind. Unlike shadcn (copy-paste source into your repo) or MUI (opinionated visual design you can't escape), UIKit ships as a versioned npm package with unified conventions: one canonical import path, one provider tree, one controlled-prop convention. The distinguishing choice is the <strong>palette lockdown</strong> — the raw Tailwind palette is removed, so a design rule that every other library can only document is here enforced by the compiler. Every component also carries <code>@llm-rule</code> JSDoc so agents pick the correct API first time.
+          appkit, uikit and bloom now release together on one version, so uikit goes from 4.x to 6.0; there is no uikit 5. 6.0 adds <code>AppShell</code>, <code>@bloomneo/uikit/router</code> and <code>@bloomneo/uikit/data</code>. It removes the react-hook-form <code>Form</code> wrapper, <code>HoverCard</code>, the public <code>Command*</code> exports, platform detection, <code>useLocalStorage</code>, <code>useBackendStatus</code>, <code>usePagination</code> and the <code>uikit</code> CLI. Every component that stayed keeps its name and props. See <a href="https://github.com/bloomneo/uikit/blob/main/MIGRATION-6.md" target="_blank">MIGRATION-6.md</a>.
         </div>
       </details>
       <details class="faq-item">
         <summary>Does UIKit work with Next.js App Router?</summary>
         <div class="faq-item-body">
-          Yes. All 44 interactive components in <code>src/components/ui/*.tsx</code> ship the <code>"use client"</code> directive and work in the App Router. Server Components can import non-interactive primitives like <code>Card</code>, <code>Badge</code>, <code>Alert</code> directly. SSR and FOUC are handled via the <code>foucScript()</code> helper for <code>&lt;head&gt;</code>.
+          Yes. Interactive components ship the <code>"use client"</code> directive. Server Components can import non-interactive primitives like <code>Card</code>, <code>Badge</code> and <code>Alert</code> directly. <code>foucScript()</code> in <code>&lt;head&gt;</code> prevents the theme flash on first paint.
         </div>
       </details>
       <details class="faq-item">
         <summary>Can I use UIKit without Tailwind?</summary>
         <div class="faq-item-body">
-          Not out of the box — UIKit compiles to Tailwind utility classes and relies on Tailwind's design-token CSS variables at runtime. You don't need a <code>tailwind.config.js</code> in your app (the bundled stylesheet is self-contained), but you do need to import <code>@bloomneo/uikit/styles</code>.
+          Yes, with the prebuilt stylesheet: <code>import '@bloomneo/uikit/styles'</code>. If your app runs its own Tailwind, use <code>@import "@bloomneo/uikit/theme"</code> instead, so the palette lockdown applies to your build too. Utility classes you write yourself still need Tailwind.
         </div>
       </details>
       <details class="faq-item">
         <summary>How do I use UIKit with Claude Code, Cursor, or GitHub Copilot?</summary>
         <div class="faq-item-body">
-          Three options. (1) Point your agent at <code>https://dev.bloomneo.com/uikit/llms.txt</code> and <code>/uikit/AGENTS.md</code> — authoritative machine-readable specs. (2) Install the package; the same files ship inside <code>node_modules/@bloomneo/uikit/</code>. (3) Claude Code users: copy <code>skills/bloomneo-uikit/</code> into your repo's <code>.claude/skills/</code> for auto-triggered per-component guidance.
+          Point your agent at <code>https://dev.bloomneo.com/uikit/llms.txt</code> and <code>/uikit/AGENTS.md</code>. Both are generated on every build and ship inside <code>node_modules/@bloomneo/uikit/</code>. Every component also carries <code>@llm-rule</code> JSDoc, so the guidance is in the editor too.
         </div>
       </details>
       <details class="faq-item">
         <summary>Does UIKit support TypeScript?</summary>
         <div class="faq-item-body">
-          UIKit is written in TypeScript and ships full type definitions. Zero <code>any</code> in the public surface — <code>DataTable&lt;User&gt;</code>, <code>RowAction&lt;User&gt;</code>, formatters and hooks all infer correctly so agent autocomplete actually works. A drift-checked public-surface test in CI prevents accidental API changes.
+          UIKit is written in TypeScript and ships full type definitions. <code>DataTable&lt;User&gt;</code>, <code>RowAction&lt;User&gt;</code>, the format helpers and the hooks all infer their types. <code>useQuery</code> and <code>useMutation</code> take their response type from the route contract.
         </div>
       </details>
       <details class="faq-item">
         <summary>What themes does UIKit ship with?</summary>
         <div class="faq-item-body">
-          One: <code>base</code>, in light and dark. 4.0 removed <code>elegant</code>, <code>metro</code>, <code>studio</code> and <code>vivid</code> — four more palettes to keep consistent, and near-zero projects switched to them; 4.1 removed the 3.4&nbsp;MB of typefaces that served them. Custom themes are the supported path and are first-class: <code>npx uikit generate theme &lt;name&gt;</code> scaffolds one with OKLCH tokens and a dark variant, then <code>useTheme().setTheme('&lt;name&gt;')</code> switches at runtime. A theme is just a class redefining the <code>--color-*</code> properties, so it re-skins all 30 components at once.
+          One: <code>base</code>, in light and dark. There is no theme generator and no set of alternative themes. One palette per product is the consistency rule.
         </div>
       </details>
       <details class="faq-item">
-        <summary>Can I build cross-platform apps (desktop, mobile, extensions)?</summary>
+        <summary>Does PermissionGate secure my app?</summary>
         <div class="faq-item-body">
-          Yes. UIKit is web-first (React DOM) and ships platform-detection helpers (<code>isTauri()</code>, <code>isNative()</code>, <code>isBrowser()</code>, <code>detectPlatform()</code>). The components are responsive and work in Electron, Capacitor and extension popups from one codebase. The <em>shell</em> for each target is yours to write — 4.0 removed the bundled <code>MobileLayout</code> and <code>PopupLayout</code> because every real app replaced them.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Is UIKit production-ready?</summary>
-        <div class="faq-item-body">
-          Yes. UIKit v4.1.7 is stable and semver-tracked. Every component ships with typed errors (<code>UIKitError</code> subclasses — <code>DataTableError</code>, <code>FormFieldError</code>, <code>ThemeError</code>, etc.), docs-URL links in error messages, and a drift-checked public surface enforced in CI. The unified controlled-prop convention means agents never silently generate broken handlers.
+          No. <code>PermissionGate</code> decides what the UI shows. The server enforces every permission: with Bloom, each route contract declares its <code>auth</code>, and a route without one doesn't compile.
         </div>
       </details>
       <details class="faq-item">
         <summary>What license is UIKit under?</summary>
         <div class="faq-item-body">
-          MIT. Use it in commercial projects, fork it, vendor it — no attribution required. The source lives on GitHub at <a href="https://github.com/bloomneo/uikit" target="_blank">github.com/bloomneo/uikit</a>.
+          MIT. The source lives on GitHub at <a href="https://github.com/bloomneo/uikit" target="_blank">github.com/bloomneo/uikit</a>.
         </div>
       </details>
     </div>
@@ -886,7 +963,7 @@ export default function App() {
           </svg>
         </div>
         <h3><code>llms.txt</code></h3>
-        <p>One canonical snippet per component. No hallucinated prop shapes. <a href="llms.txt">View →</a></p>
+        <p>One canonical snippet per component, generated from the source. <a href="llms.txt">View →</a></p>
       </div>
       <div class="card card-centered">
         <div class="card-icon">
@@ -896,7 +973,7 @@ export default function App() {
           </svg>
         </div>
         <h3><code>AGENTS.md</code></h3>
-        <p>Always-do, never-do rules: one import path, required providers, canonical patterns. <a href="AGENTS.md">View →</a></p>
+        <p>Always-do and never-do rules: one import path, required providers, router and data setup. <a href="AGENTS.md">View →</a></p>
       </div>
       <div class="card card-centered">
         <div class="card-icon">
@@ -906,7 +983,7 @@ export default function App() {
           </svg>
         </div>
         <h3>Cookbook patterns</h3>
-        <p>CRUD page, dashboard, login flow, settings page, delete flow — full working examples in <code>llms.txt</code>.</p>
+        <p>Full working examples, such as a CRUD page, in <code>llms.txt</code>.</p>
       </div>
     </div>
   </div>
@@ -918,16 +995,17 @@ export default function App() {
       <ol>
         <li><a href="#setup"><span class="num">01</span>Setup</a></li>
         <li><a href="#import"><span class="num">02</span>Imports</a></li>
-        <li><a href="#themes"><span class="num">03</span>Themes</a></li>
+        <li><a href="#themes"><span class="num">03</span>Palette &amp; theme</a></li>
         <li><a href="#comp-button"><span class="num">04</span>Components</a></li>
         <li><a href="#comp-datatable"><span class="num">05</span>DataTable</a></li>
         <li><a href="#comp-forms"><span class="num">06</span>Forms</a></li>
-        <li><a href="#hooks"><span class="num">07</span>Hooks</a></li>
-        <li><a href="#layouts"><span class="num">08</span>Layouts</a></li>
-        <li><a href="#cookbook"><span class="num">09</span>Cookbook</a></li>
-        <li><a href="#cross-platform"><span class="num">10</span>Cross-platform</a></li>
-        <li><a href="#faq"><span class="num">11</span>FAQ</a></li>
-        <li><a href="#ai-docs"><span class="num">12</span>AI reference</a></li>
+        <li><a href="#router"><span class="num">07</span>Router</a></li>
+        <li><a href="#data"><span class="num">08</span>Data hooks</a></li>
+        <li><a href="#hooks"><span class="num">09</span>Hooks</a></li>
+        <li><a href="#components"><span class="num">10</span>Full surface</a></li>
+        <li><a href="#cookbook"><span class="num">11</span>Cookbook</a></li>
+        <li><a href="#faq"><span class="num">12</span>FAQ</a></li>
+        <li><a href="#ai-docs"><span class="num">13</span>AI reference</a></li>
       </ol>
     </aside>
 

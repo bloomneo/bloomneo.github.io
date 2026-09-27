@@ -3,33 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@bloomneo/appkit — Node.js backend toolkit for SaaS, APIs &amp; AI apps</title>
-  <meta name="description" content="Build REST APIs, multi-tenant SaaS, admin dashboards, background jobs and AI apps on Node.js. 12 typed modules — JWT auth, Prisma database, Redis cache &amp; queue, S3 storage, SMTP/Resend email — that auto-scale without a rewrite. Ships llms.txt + AGENTS.md for AI coding agents." />
+  <title>@bloomneo/appkit 6.0 — the Bloomneo server toolkit for business apps</title>
+  <meta name="description" content="Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. appkit is its Node.js server: an auth decision on every route, Postgres row-level security with automatic tenant context, one error format, and one way each to do jobs, email, storage, cache, logging and rate limiting." />
   <meta name="author" content="Bloomneo" />
   <link rel="canonical" href="https://dev.bloomneo.com/appkit/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bloom Developer" />
-  <meta property="og:title" content="Node.js backend toolkit for humans &amp; AI agents" />
-  <meta property="og:description" content="12 typed modules for Express &amp; Fastify. Auto-scales from in-memory to Redis to cloud — same API, zero rewrites. Ships llms.txt + AGENTS.md so AI coding agents build it right the first time." />
+  <meta property="og:title" content="@bloomneo/appkit 6.0 — safe business-app backends, however much of the code AI writes" />
+  <meta property="og:description" content="An auth decision on every route, Postgres row-level security with automatic tenant context, one error format, and one way each to do jobs, email, storage, cache, logging and rate limiting. Postgres is the only required service." />
   <meta property="og:url" content="https://dev.bloomneo.com/appkit/" />
   <meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="@bloomneo/appkit — Production Node.js backends in minutes" />
+  <meta property="og:image:alt" content="@bloomneo/appkit 6.0 — the Bloomneo server toolkit" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="@bloomneo/appkit — Node.js backend for humans &amp; AI agents" />
-  <meta name="twitter:description" content="12 typed modules. Auto-scaling. Ships llms.txt + AGENTS.md for AI coding agents." />
+  <meta name="twitter:title" content="@bloomneo/appkit 6.0 — the Bloomneo server toolkit" />
+  <meta name="twitter:description" content="Auth on every route, Postgres row-level security, one error format, one way each for jobs, email, storage, cache and logging." />
   <meta name="twitter:image" content="https://dev.bloomneo.com/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="@bloomneo/appkit — Production Node.js backends in minutes" />
+  <meta name="twitter:image:alt" content="@bloomneo/appkit 6.0 — the Bloomneo server toolkit" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "@bloomneo/appkit",
-    "description": "Node.js backend toolkit with 12 typed modules (auth, database, cache, queue, storage, email, event, logger, config, error, security, util) that auto-scale from in-memory to Redis to cloud. Designed for humans and AI coding agents.",
+    "version": "6.0",
+    "description": "The Node.js server toolkit of Bloomneo. It enforces an auth decision on every contract route, Postgres row-level security with automatic tenant context, and one error format, and gives one way each to do auth, jobs, email, storage, cache, logging, rate limiting and config.",
     "url": "https://dev.bloomneo.com/appkit/",
     "codeRepository": "https://github.com/bloomneo/appkit",
     "programmingLanguage": "TypeScript",
@@ -49,79 +50,47 @@
         "name": "What is @bloomneo/appkit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "@bloomneo/appkit is a Node.js backend framework designed for agentic code workflows — the era where developers and AI coding agents (Claude Code, Cursor, GitHub Copilot, Windsurf) build backends together. It ships twelve typed modules — auth, database, cache, queue, storage, email, events, logging, config, security, error, util — under one canonical pattern and includes llms.txt and AGENTS.md machine-readable specs in every release."
+          "text": "appkit is the server half of Bloomneo. Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. appkit enforces the guarantees on the server (an auth decision on every route, Postgres row-level security, one error format) and gives one way each to do auth, jobs, email, storage, cache, logging, rate limiting and config."
         }
       },
       {
         "@type": "Question",
-        "name": "How is AppKit different from NestJS, AdonisJS, or Fastify directly?",
+        "name": "What services does an appkit app need?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "NestJS and AdonisJS are opinionated frameworks that replace Express. AppKit is a toolkit you drop into an existing Express or Fastify app. You pick your HTTP framework; AppKit provides the twelve infrastructure modules every production backend needs under one consistent pattern."
+          "text": "Postgres is the only required service in production. Redis (cache) and S3-compatible storage are optional upgrades, switched on by setting REDIS_URL or AWS_S3_BUCKET."
         }
       },
       {
         "@type": "Question",
-        "name": "Does AppKit work with Fastify?",
+        "name": "How does appkit keep tenants apart?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The middleware factories are compatible with both Express and Fastify. Non-HTTP modules (cache, queue, storage, email, events, logger, config, util, database) are framework-agnostic and work in any Node.js process."
+          "text": "Set BLOOM_DB_TENANT=rls. appkit sets the tenant from the login token on every query, and a Postgres policy on each tenant table only shows and accepts that tenant's rows. A query with no tenant context returns nothing. Crossing tenants on purpose goes through databaseClass.bypass('reason', fn), which requires a reason and logs it."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I use AppKit with Claude Code, Cursor, or GitHub Copilot?",
+        "name": "How do I use appkit with Claude Code, Cursor or GitHub Copilot?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Point your AI agent at https://dev.bloomneo.com/appkit/llms.txt and /appkit/AGENTS.md — these are authoritative, machine-readable specs. Or scaffold with @bloomneo/bloom, which copies the latest llms.txt and AGENTS.md into your project's docs/ folder on install."
+          "text": "Point your agent at https://dev.bloomneo.com/appkit/llms.txt and /appkit/AGENTS.md. Both files also ship in the npm package at node_modules/@bloomneo/appkit/."
         }
       },
       {
         "@type": "Question",
-        "name": "Does it support TypeScript?",
+        "name": "What changed in 6.0?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "AppKit is written in TypeScript and ships full type definitions for all fourteen modules. Every method signature, payload shape, and env var is typed. JavaScript consumers also work."
+          "text": "6.0 adds route contracts on the server, Postgres row-level security and one error class (AppKitError) across every module. It removes what no production app used: the event and util modules, the appkit CLI, extra logger, queue and storage backends, per-org databases, the permissions model, CSRF and sanitizing helpers, and email templates. appkit, uikit and bloom now release together on one version. MIGRATION-6.md lists every removal and its replacement."
         }
       },
       {
         "@type": "Question",
-        "name": "How does auto-scaling work?",
+        "name": "What license is appkit under?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cache, queue, events, storage, email, and logger start with in-process defaults. Set one environment variable — REDIS_URL, AWS_S3_BUCKET, RESEND_API_KEY, BLOOM_LOGGER_FILE_PATH — and the same module transparently switches to the production backend. No refactor, no new library, no code change."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use AppKit for multi-tenant SaaS?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes — that's a primary use case. Set BLOOM_DB_TENANT=auto and every Prisma query is automatically scoped to the current tenant via row-level filtering. For multi-org deployments, use databaseClass.org('acme').get() backed by per-org connection strings."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What database does AppKit use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The database module wraps Prisma, so you can use PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, or CockroachDB — anything Prisma supports. AppKit adds multi-tenant filtering and per-org connection handling on top."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is AppKit production-ready?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. AppKit v5.1.2 is stable, semver-tracked, and designed for production. All fourteen modules ship with structured error handling, graceful degradation, and sensible defaults. Required env vars are validated on boot so missing secrets crash early."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What license is AppKit under?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "MIT. Use it in commercial projects, fork it, vendor it — no attribution required. The source lives on GitHub at github.com/bloomneo/appkit."
+          "text": "MIT. The source is on GitHub at github.com/bloomneo/appkit."
         }
       }
     ]
@@ -192,10 +161,10 @@
   <div class="page-header">
     <div class="hero-package">
       <span class="pkg-name">@bloomneo/appkit</span>
-      <span class="pkg-version">v5.1.2</span>
+      <span class="pkg-version">v6.0</span>
     </div>
-    <h1>Built for the age of<br/>agentic coding</h1>
-    <p>AppKit is a Node.js backend framework designed for agentic code workflows. Fourteen typed modules, one canonical pattern, and machine-readable specs (<code>llms.txt</code> + <code>AGENTS.md</code>) in every package — so AI coding agents generate correct code, and developers review work they actually understand.</p>
+    <h1>Safe business-app backends,<br/>whoever writes the code</h1>
+    <p>Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. appkit is its server. It enforces the rules that matter (an auth decision on every route, tenant isolation in Postgres, one error format) and gives you one way to do everything else.</p>
     <div class="btn-row" style="justify-content:flex-start; margin-top:1.5rem;">
       <a href="https://www.npmjs.com/package/@bloomneo/appkit" target="_blank" class="btn btn-primary">npm ↗</a>
       <a href="https://github.com/bloomneo/appkit" target="_blank" class="btn btn-outline">GitHub ↗</a>
@@ -207,6 +176,7 @@
   <div class="section">
     <div class="section-label">Install</div>
     <pre class="hljs-block"><code class="language-bash">npm install @bloomneo/appkit</code></pre>
+    <p style="margin-top:0.75rem;">appkit, uikit and bloom release together on one version. Use appkit 6.0 with uikit 6.0 and bloom 6.0. To start a new project, run <code>bloom create &lt;name&gt;</code>: it scaffolds the backend with appkit already wired in.</p>
   </div>
 
   <!-- AI AGENT CALLOUT -->
@@ -222,7 +192,7 @@
       </div>
       <div class="ai-callout-body">
         <h3>For AI coding agents (Claude, Cursor, Copilot, Windsurf)</h3>
-        <p>This page is written for humans. Agents should fetch <code>/appkit/llms.txt</code> and <code>/appkit/AGENTS.md</code> as the authoritative specs — they list every method signature, the canonical pattern, and what NOT to do. Same files ship inside the published npm package under <code>docs/</code> and are kept in sync on every release.</p>
+        <p>This page is written for people. Agents should read <code>/appkit/llms.txt</code> (every method and signature) and <code>/appkit/AGENTS.md</code> (what to always and never do). The same two files ship in the npm package at <code>node_modules/@bloomneo/appkit/</code>.</p>
         <div class="ai-callout-links">
           <a href="llms.txt">Read llms.txt →</a>
           <a href="AGENTS.md">Read AGENTS.md →</a>
@@ -231,66 +201,87 @@
     </div>
   </div>
 
+  <!-- GUARANTEES -->
+  <div class="section">
+    <div class="section-label">Guarantees — enforced, not documented</div>
+    <h2>The rules that matter are built in</h2>
+    <p style="margin-bottom:1.5rem;">In business apps the costliest bugs are silent: a missing auth check, one customer seeing another customer's data. Tests written by the agent that wrote the code rarely catch them. appkit makes them hard to write in the first place.</p>
+    <ul class="use-case-grid">
+      <li><strong>An auth decision on every route</strong><span>Serve a route with <code>route(contract, handler)</code>. The contract must say <code>'public'</code>, <code>'user'</code>, <code>'apiToken'</code> or <code>{ roles }</code>, and appkit applies it. The handler never has to remember.</span></li>
+      <li><strong>Tenant isolation in the database</strong><span>With <code>BLOOM_DB_TENANT=rls</code>, every query runs with the caller's tenant set, and a Postgres policy only shows that tenant's rows. No tenant context, no rows.</span></li>
+      <li><strong>Named, logged escape hatches</strong><span>Crossing tenants on purpose goes through <code>databaseClass.bypass('reason', fn)</code>. The reason is required and logged, and <code>onBypass()</code> lets you write an audit row.</span></li>
+      <li><strong>One error format</strong><span>Every module throws an <code>AppKitError</code> with a <code>module</code> and a stable <code>code</code>. <code>handleErrors()</code> turns them into consistent JSON and hides internal messages in production.</span></li>
+      <li><strong>Tenant context everywhere</strong><span>A job queued inside a tenant runs in that tenant. Cache keys are stored per tenant. Contract routes set the context for you.</span></li>
+      <li><strong>Checked in CI</strong><span><code>bloom check</code> fails the build when a route has no auth decision or a tenant table has no row-level security. <code>verifyClass</code> probes a running app for cross-tenant leaks.</span></li>
+    </ul>
+  </div>
+
+  <!-- CONTRACT ROUTE -->
+  <div class="section">
+    <div class="section-label">Route contracts</div>
+    <h2>Declare the route once. appkit enforces it.</h2>
+    <p style="margin-bottom:1rem;">Contracts come from <code>@bloomneo/bloom</code> (<code>defineRoute</code>). The server serves them with <code>route()</code>; the web client is typed from the same object.</p>
+    <pre class="hljs-block"><code class="language-typescript">// src/contracts/invoices.contract.ts
+import { z } from 'zod';
+import { defineRoute } from '@bloomneo/bloom';
+
+export const getInvoice = defineRoute({
+  method: 'GET',
+  path: '/api/invoices/:id',
+  params: z.object({ id: z.string() }),
+  response: z.object({ id: z.string(), total: z.number() }),
+  auth: { roles: ['admin.tenant'] },     // required: 'public' | 'user' | 'apiToken' | { roles }
+});
+
+// src/api/features/invoices/invoices.route.ts
+import { route, contractRouter } from '@bloomneo/appkit/server';
+import { databaseClass } from '@bloomneo/appkit';
+import { getInvoice } from '../../../contracts/invoices.contract.js';
+
+export default await contractRouter([
+  route(getInvoice, async ({ params }) =&gt; {
+    const db = await databaseClass.get();          // scoped to the caller's tenant
+    return db.invoice.findUniqueOrThrow({ where: { id: params.id } });
+  }),
+]);</code></pre>
+    <p style="margin-top:0.75rem;"><code>route()</code> applies, in order: the auth decision, the tenant context (by default for every non-public route), and validation of params, query and body (400 <code>VALIDATION_ERROR</code> with the failing fields). The handler returns the body: 201 for POST, 204 for <code>undefined</code>, otherwise 200. Don't add <code>requireLoginToken()</code>, <code>databaseClass.context()</code> or manual validation to a contract route.</p>
+  </div>
+
   <!-- CHEAT SHEET -->
   <div class="section">
-    <div class="section-label">Cheat sheet — all 14 modules in one block</div>
-    <h2>Copy this into any Node.js file</h2>
-    <p style="margin-bottom:1rem;">The minimum to have every module available in a single file. All fourteen follow the same <code>xxxClass.get()</code> pattern — no constructors, no factories.</p>
+    <div class="section-label">Cheat sheet — every module in one block</div>
+    <h2>One way to get each module</h2>
+    <p style="margin-bottom:1rem;">Every module follows the same <code>xxxClass.get()</code> pattern. No constructors, no custom factories.</p>
     <pre class="hljs-block"><code class="language-typescript">import {
   authClass, databaseClass, securityClass, errorClass,
   cacheClass, storageClass, queueClass, emailClass,
-  eventClass, loggerClass, configClass, utilClass,
+  loggerClass, configClass, mcpClass, verifyClass,
 } from '@bloomneo/appkit';
 
 const auth     = authClass.get();
-const database = await databaseClass.get();     // async — opens Prisma connection
+const database = await databaseClass.get();     // async — opens the Prisma connection
 const security = securityClass.get();
 const error    = errorClass.get();
 const cache    = cacheClass.get('users');        // optional namespace
 const storage  = storageClass.get();
 const queue    = queueClass.get();
 const email    = emailClass.get();
-const events   = eventClass.get();
 const logger   = loggerClass.get('api');         // optional component label
 const config   = configClass.get();
-const util     = utilClass.get();
 const mcp      = mcpClass.get();                 // your app as an MCP server
 const verifier = verifyClass.get();              // prove tenant isolation</code></pre>
-  </div>
-
-  <!-- WHAT YOU CAN BUILD -->
-  <div class="section">
-    <div class="section-label">What you can build</div>
-    <h2>One toolkit. Real-world backends.</h2>
-    <p style="margin-bottom:1.5rem;">AppKit is the Node.js backend toolkit teams reach for when they need to ship — not evaluate ten libraries.</p>
-    <ul class="use-case-grid">
-      <li><strong>Multi-tenant SaaS backends</strong><span>Row-level tenant isolation, per-org databases, 9-level role hierarchy, JWT login + API tokens.</span></li>
-      <li><strong>REST &amp; JSON APIs</strong><span>Semantic HTTP errors, async route wrapping, rate limiting, CSRF — Express or Fastify, ready out of the box.</span></li>
-      <li><strong>Admin dashboards &amp; internal tools</strong><span>Role-based access, audit logging, background exports, file uploads — ship an internal tool in an afternoon.</span></li>
-      <li><strong>AI agent backends &amp; LLM apps</strong><span>Token-authenticated tool endpoints, Redis conversation cache, long-running jobs, webhook ingestion.</span></li>
-      <li><strong>Background job &amp; worker systems</strong><span>Emails, reports, webhook fan-out, cleanup — in-memory for dev, Redis-backed in prod, zero code changes.</span></li>
-      <li><strong>File upload &amp; media services</strong><span>Avatars, documents, signed private downloads, S3/R2 streaming — same API in dev and prod.</span></li>
-      <li><strong>Webhook receivers &amp; integrations</strong><span>API-token-authenticated endpoints for Stripe, GitHub, Slack. Replay-safe queue ingestion.</span></li>
-      <li><strong>Transactional email pipelines</strong><span>Welcome, password reset, order confirmations, reports — console in dev, Resend/SMTP in prod.</span></li>
-      <li><strong>Event-driven services</strong><span>Pub/sub across processes via Redis, wildcard subscriptions, namespace isolation.</span></li>
-      <li><strong>Scaffolded full-stack apps</strong><span>Pair with <code>@bloomneo/bloom</code> CLI for web, Electron desktop or Capacitor mobile in one command.</span></li>
-    </ul>
   </div>
 
   <!-- UNIVERSAL PATTERN -->
   <div class="section">
     <div class="section-label">The universal pattern</div>
     <h2>One way to instantiate. Always.</h2>
-    <p style="margin-bottom:1rem;">Every module follows <code>xxxClass.get()</code>. No constructors, no factories, no special cases. If you're writing <code>new SomethingClass()</code>, you're doing it wrong.</p>
-    <pre class="hljs-block"><code class="language-typescript">import {
-  authClass, databaseClass, errorClass, loggerClass,
-  cacheClass, storageClass, queueClass, emailClass,
-  eventClass, configClass, securityClass, utilClass,
-} from '@bloomneo/appkit';
+    <p style="margin-bottom:1rem;">Call <code>xxxClass.get()</code> at module scope, never inside a route handler. If you're writing <code>new SomethingClass()</code>, you're doing it wrong.</p>
+    <pre class="hljs-block"><code class="language-typescript">import { authClass, databaseClass, errorClass, loggerClass, cacheClass } from '@bloomneo/appkit';
 
 // Always at module scope — NEVER inside route handlers
 const auth     = authClass.get();
-const database = await databaseClass.get();   // async — initializes Prisma connection
+const database = await databaseClass.get();   // async — initializes the Prisma connection
 const error    = errorClass.get();
 const logger   = loggerClass.get('api');      // optional component label
 const cache    = cacheClass.get('users');     // optional namespace for isolation</code></pre>
@@ -299,37 +290,37 @@ const cache    = cacheClass.get('users');     // optional namespace for isolatio
   <!-- WHAT NOT TO DO -->
   <div class="section">
     <div class="section-label">What NOT to do (for you and your agent)</div>
-    <h2>The seven mistakes AppKit won't let you make twice</h2>
-    <p style="margin-bottom:1.25rem;">These are the only ways to misuse AppKit. Memorise them — or point your AI agent at <code>AGENTS.md</code> where they're spelled out line by line.</p>
+    <h2>The mistakes appkit is built to prevent</h2>
+    <p style="margin-bottom:1.25rem;">Point your agent at <code>AGENTS.md</code>, where each one is spelled out.</p>
     <ul class="dont-list">
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never call <code>new AuthClass()</code>, <code>new DatabaseClass()</code>, etc.</strong> Always <code>authClass.get()</code>. There are no constructors. Every module is a singleton.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never deep-import individual modules as your primary pattern.</strong> Use the flat <code>import { … } from '@bloomneo/appkit'</code>. Subpath imports are for tree-shaking only.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never read <code>process.env.X</code> directly in business code.</strong> Go through <code>configClass.get('section.key')</code> so missing secrets fail at boot, not at 3am.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never <code>throw new Error(...)</code> from an Express route.</strong> Use <code>error.badRequest()</code>, <code>error.notFound()</code>, etc. Otherwise you leak stack traces and return HTTP 500 for things that aren't 500.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never call <code>new AuthClass()</code>, <code>new DatabaseClass()</code>, etc.</strong> Always <code>authClass.get()</code>. There are no constructors.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never mix flat and subpath imports in one file.</strong> Use <code>import { … } from '@bloomneo/appkit'</code> when a file needs several modules, a subpath when it needs one.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never read <code>process.env.X</code> directly in business code.</strong> Go through <code>config.get('section.key')</code>.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never <code>throw new Error(...)</code> from a route.</strong> Use <code>error.badRequest()</code>, <code>error.notFound()</code>, etc., so the client gets the right status.</span></li>
       <li><span class="x" aria-hidden="true">✕</span><span><strong>Never chain <code>requireUserRoles()</code> after <code>requireApiToken()</code>.</strong> API tokens don't have user roles. Chain <code>requireUserRoles()</code> after <code>requireLoginToken()</code> only.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never call <code>databaseClass.get()</code> for tenant data in a multi-tenant app.</strong> It cannot prove a tenant was applied, so from 5.0 it throws. Use <code>database.tenant(req, db =&gt; …)</code>, or <code>database.bypass('reason', db =&gt; …)</code> when crossing tenants deliberately. Single-tenant apps keep using <code>get()</code> exactly as before.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never mount the MCP router without the root discovery router.</strong> Connector clients probe <code>/.well-known/oauth-authorization-server/mcp</code> at the root. If your SPA answers that path first, the client reports “couldn't register” even though <code>/mcp/register</code> works. Mount <code>wellKnown</code> before the catch-all.</span></li>
-</ul>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never gate data access on the role alone.</strong> The role answers "may they do this?"; <code>tenantId</code> answers "on whose data?". Two <code>admin.tenant</code> users in different tenants must not see each other's rows.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never call <code>databaseClass.get()</code> for tenant data outside a tenant context.</strong> In tenant mode it throws, because it cannot prove a tenant was applied. Use a contract route, <code>databaseClass.context()</code>, <code>databaseClass.tenant(req, fn)</code>, or <code>databaseClass.bypass('reason', fn)</code> when crossing tenants on purpose.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never add auth, tenant or validation middleware to a contract route.</strong> <code>route(contract, handler)</code> already applies all three from the contract.</span></li>
+    </ul>
   </div>
 
   <!-- MODULES OVERVIEW -->
   <div class="section">
-    <div class="section-label">14 modules at a glance</div>
+    <div class="section-label">Modules at a glance</div>
     <ul class="module-grid">
-      <li><code>authClass</code><span>JWT login, API tokens, roles, middleware, password hashing</span></li>
-      <li><code>databaseClass</code><span>Prisma client, multi-tenant filtering, per-org databases</span></li>
-      <li><code>securityClass</code><span>Rate limiting, CSRF, AES-256-GCM encryption, sanitization</span></li>
+      <li><code>@bloomneo/appkit/server</code><span><code>createApiRouter()</code>, <code>route()</code>, <code>contractRouter()</code>, <code>requestId()</code></span></li>
+      <li><code>authClass</code><span>JWT login and API tokens, 9-level role ladder, middleware, password hashing</span></li>
+      <li><code>databaseClass</code><span>Prisma client, tenant filtering, Postgres row-level security, named bypass</span></li>
+      <li><code>securityClass</code><span>Namespaced rate limiting, AES-256-GCM encryption</span></li>
       <li><code>errorClass</code><span>Semantic HTTP errors, async route wrapper, error middleware</span></li>
-      <li><code>cacheClass</code><span>Memory → Redis auto-scaling, <code>getOrSet()</code>, namespaces</span></li>
-      <li><code>storageClass</code><span>Local → S3/R2, presigned URLs, file listing</span></li>
-      <li><code>queueClass</code><span>Memory → Redis background jobs, retries, delays</span></li>
-      <li><code>emailClass</code><span>Console → SMTP → Resend, templates, batch send</span></li>
-      <li><code>eventClass</code><span>Memory → Redis pub/sub, wildcards, namespaces</span></li>
-      <li><code>loggerClass</code><span>Structured JSON logs, multi-transport (console/file/HTTP)</span></li>
-      <li><code>configClass</code><span>Type-safe env access, boot-time validation</span></li>
-      <li><code>utilClass</code><span>12 zero-dep helpers: slugify, uuid, chunk, clamp, …</span></li>
-      <li><code>mcpClass</code><span>Your app as an MCP server — OAuth 2.1, FBCA tool discovery</span></li>
-      <li><code>verifyClass</code><span>Generates the cross-tenant attack matrix, fails CI on a leak</span></li>
+      <li><code>cacheClass</code><span>Memory → Redis (optional), <code>getOrSet()</code>, per-tenant keys</span></li>
+      <li><code>storageClass</code><span>Local disk → S3 or any S3-compatible store, presigned URLs</span></li>
+      <li><code>queueClass</code><span>Memory → Postgres background jobs, retries, delays, repeats</span></li>
+      <li><code>emailClass</code><span>Console → SMTP or Resend</span></li>
+      <li><code>loggerClass</code><span>Structured logs to console and file, tagged with the request id</span></li>
+      <li><code>configClass</code><span>Environment config with required-value checks</span></li>
+      <li><code>mcpClass</code><span>Your app as an MCP server — OAuth 2.1, tool discovery</span></li>
+      <li><code>verifyClass</code><span>Probes a running app for cross-tenant leaks, fails CI on one</span></li>
     </ul>
   </div>
 
@@ -337,65 +328,92 @@ const cache    = cacheClass.get('users');     // optional namespace for isolatio
   <div class="modules-layout">
     <div class="modules-main">
 
+  <!-- SERVER -->
+  <div class="section" id="mod-server">
+    <div class="section-label">Server — <code>@bloomneo/appkit/server</code></div>
+    <h2>Feature discovery and route contracts</h2>
+    <div class="use-when">
+      <div class="use-when-label">Use it when you need</div>
+      <ul>
+        <li>Every feature's routes mounted without hand-written wiring</li>
+        <li>A warning at boot for any feature with no auth guard</li>
+        <li>Contract routes with auth, tenant context and validation applied</li>
+        <li>A request id on every log line</li>
+        <li>A JSON 404 for unknown <code>/api/*</code> paths</li>
+      </ul>
+    </div>
+    <pre class="hljs-block"><code class="language-typescript">import express from 'express';
+import { join } from 'node:path';
+import { errorClass } from '@bloomneo/appkit';
+import { createApiRouter, requestId } from '@bloomneo/appkit/server';
+
+const app = express();
+app.use(requestId());                 // first — every log line in the request names it
+app.use(express.json());
+
+// features/&lt;name&gt;/&lt;name&gt;.route.ts is mounted at /api/&lt;name&gt;;
+// a feature that exports a contractRouter is mounted at its contracts' paths.
+app.use('/api', await createApiRouter({ featuresDir: join(__dirname, 'features') }));
+
+app.use(errorClass.get().handleErrors());   // last</code></pre>
+    <p style="margin-top:0.75rem;"><code>createApiRouter</code> answers <code>GET /api</code> with every endpoint, answers unmatched <code>/api/*</code> with a JSON 404, and warns at boot about unguarded features, unmounted <code>*.route.ts</code> files and features that failed to load. Plain Express routers keep working next to contracts: guard them with <code>auth.requireLoginToken()</code> or declare <code>export const isPublic = true</code>.</p>
+  </div>
+
   <!-- AUTH -->
   <div class="section" id="mod-auth">
-    <div class="section-label">Module 1 — Auth</div>
+    <div class="section-label">Auth</div>
     <h2>JWT tokens, roles, and middleware</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>JWT authentication for Express or Fastify APIs</li>
-        <li>User signup, login, bcrypt password hashing</li>
-        <li>API keys for webhooks or service-to-service calls</li>
-        <li>Role-based access control (RBAC) for admin routes</li>
-        <li>Tiered pricing enforcement (Free / Pro / Enterprise)</li>
-        <li>Multi-tenant user isolation</li>
-        <li>SSO callback handling, magic-link login, OAuth</li>
-        <li>Refresh-token rotation for long-lived sessions</li>
+        <li>Login with bcrypt password hashing and JWTs</li>
+        <li>API tokens for webhooks and service-to-service calls</li>
+        <li>Role-based access for admin routes</li>
+        <li>A tenant carried in the token, not in a header</li>
       </ul>
     </div>
-    <p style="margin-bottom:1rem;">Two token types: <strong>login tokens</strong> (humans) and <strong>API tokens</strong> (services / webhooks). Both verified with the same <code>verifyToken()</code>.</p>
+    <p style="margin-bottom:1rem;">Two token types: <strong>login tokens</strong> (people) and <strong>API tokens</strong> (services and webhooks). <code>verifyToken()</code> handles both.</p>
     <pre class="hljs-block"><code class="language-typescript">const auth = authClass.get();
 
 // Token generation
 auth.generateLoginToken(payload, expiresIn?: string): string
-//   payload: { userId: number, role: string, level: string, permissions?: string[] }
+//   payload: { userId, role, level, tenantId?: string | null, clientId?, email? }
 //   default expiresIn: '7d'
 
 auth.generateApiToken(payload, expiresIn?: string): string
-//   payload: { keyId: string, role: string, level: string, permissions?: string[] }
+//   payload: { keyId: string, role: string, level: string }
 //   default expiresIn: '1y'
 
-// Verification — handles BOTH token types. Throws on invalid token.
+// Verification — handles BOTH token types. Throws on an invalid token.
 auth.verifyToken(token: string): JwtPayload
 
 // Password hashing
 auth.hashPassword(plain: string, rounds?: number): Promise&lt;string&gt;
 auth.comparePassword(plain: string, hash: string): Promise&lt;boolean&gt;  // never throws
 
-// Express middleware factories
-auth.requireLoginToken(options?): ExpressMiddleware        // authenticate user
-auth.requireApiToken(options?): ExpressMiddleware          // authenticate service
-auth.requireUserRoles(['admin.tenant']): ExpressMiddleware // role check (OR logic)
-auth.requireUserPermissions(['manage:users']): ExpressMiddleware  // permission check (AND logic)
+// Express middleware (Express's own types — no casts)
+auth.requireLoginToken(options?)            // authenticate a user, sets req.user
+auth.requireApiToken(options?)              // authenticate a service
+auth.requireUserRoles(['admin.tenant'])     // role check (OR within the array)
 
 // Request helpers
-auth.getUser(req): JwtPayload | null   // null-safe extract from req.user
-auth.hasRole(userRole, requiredRole): boolean   // inheritance-aware comparison
-auth.hasPermission(user, permission): boolean</code></pre>
+auth.getUser(req): JwtPayload | null        // null-safe
+auth.hasRole(userRoleLevel, requiredRoleLevel): boolean   // inheritance-aware
+auth.scopedWhere(req)                       // { tenantId?, clientId? } from the token; throws if unknown</code></pre>
 
     <div class="section-label" style="margin-top:2rem;">Login flow</div>
     <pre class="hljs-block"><code class="language-typescript">import { authClass, databaseClass, errorClass } from '@bloomneo/appkit';
 
-const auth     = authClass.get();
-const database = await databaseClass.get();
-const error    = errorClass.get();
+const auth  = authClass.get();
+const error = errorClass.get();
 
-app.post('/auth/login', error.asyncRoute(async (req, res) => {
+app.post('/auth/login', error.asyncRoute(async (req, res) =&gt; {
   const { email, password } = req.body ?? {};
   if (!email || !password) throw error.badRequest('Email and password required');
 
-  const user = await database.user.findUnique({ where: { email } });
+  // No user yet, so no tenant: a pre-login lookup is a named bypass.
+  const user = await databaseClass.bypass('login lookup by email',
+    (db) =&gt; db.user.findUnique({ where: { email } }));
   if (!user) throw error.unauthorized('Invalid credentials');
 
   const valid = await auth.comparePassword(password, user.password);
@@ -405,23 +423,11 @@ app.post('/auth/login', error.asyncRoute(async (req, res) => {
     userId: user.id,
     role: user.role,
     level: user.level,
+    tenantId: user.tenantId,     // null for platform accounts
   });
-  res.json({ token, user: { id: user.id, email: user.email } });
+  res.json({ token });
 }));</code></pre>
-
-    <div class="section-label" style="margin-top:2rem;">Protected route with role check</div>
-    <pre class="hljs-block"><code class="language-typescript">app.delete(
-  '/admin/users/:id',
-  auth.requireLoginToken(),                    // 1. authenticate — sets req.user
-  auth.requireUserRoles(['admin.tenant']),     // 2. authorize — chained AFTER authenticate
-  error.asyncRoute(async (req, res) => {
-    await database.user.delete({ where: { id: Number(req.params.id) } });
-    res.json({ deleted: true });
-  })
-);
-
-// IMPORTANT: requireUserRoles() always chains AFTER requireLoginToken().
-// requireApiToken() is for service routes — never chain requireUserRoles() after it.</code></pre>
+    <p style="margin-top:0.75rem;">In a single-tenant app, a plain <code>await databaseClass.get()</code> works too.</p>
 
     <div class="section-label" style="margin-top:2rem;">Role hierarchy (9 levels, automatic inheritance)</div>
     <table>
@@ -438,128 +444,127 @@ app.post('/auth/login', error.asyncRoute(async (req, res) => {
         <tr><td>9</td><td><code>admin.system</code></td><td>Super admin</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:0.75rem;"><code>requireUserRoles(['admin.tenant'])</code> accepts levels 7, 8, and 9 via inheritance. Add custom roles with <code>BLOOM_AUTH_ROLES=role.level:N,...</code>.</p>
+    <p style="margin-top:0.75rem;"><code>requireUserRoles(['admin.tenant'])</code> accepts levels 7, 8 and 9. Customise the ladder with <code>BLOOM_AUTH_ROLES=role.level:N,...</code>. Roles are the only access model: there are no separate permissions.</p>
   </div>
 
   <!-- DATABASE -->
   <div class="section" id="mod-database">
-    <div class="section-label">Module 2 — Database</div>
-    <h2>Multi-tenant Prisma with auto-filtering</h2>
+    <div class="section-label">Database</div>
+    <h2>Prisma with tenant isolation in Postgres</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>B2B SaaS with row-level tenant isolation</li>
-        <li>Multi-tenant PostgreSQL, MySQL, SQLite backends</li>
-        <li>Multi-org deployments with per-customer databases</li>
-        <li>Prisma-powered Node.js APIs without boilerplate</li>
-        <li>Data-residency-sensitive apps (EU / US split)</li>
-        <li>HIPAA-aligned healthcare backends</li>
-        <li>SOC2-aligned customer data isolation</li>
-        <li>Zero-leak guarantee across tenants</li>
+        <li>A multi-tenant app where tenants are rows (<code>tenant_id</code>)</li>
+        <li>The database itself to refuse another tenant's rows</li>
+        <li>Every cross-tenant read to be named, logged and auditable</li>
+        <li>A single-tenant Prisma app with no extra setup</li>
       </ul>
     </div>
-    <pre class="hljs-block"><code class="language-typescript">const database = await databaseClass.get();
+    <p style="margin-bottom:1rem;">Single-tenant apps leave <code>BLOOM_DB_TENANT</code> unset and use <code>await databaseClass.get()</code> as a normal Prisma client. Multi-tenant apps on Postgres set <code>BLOOM_DB_TENANT=rls</code>. The tenant always comes from the login token (<code>req.user.tenantId</code>), never from a header, subdomain or URL.</p>
+    <pre class="hljs-block"><code class="language-typescript">import { authClass, databaseClass } from '@bloomneo/appkit';
+const auth = authClass.get();
 
-// Standard Prisma queries — auto-filtered by tenant_id when BLOOM_DB_TENANT=auto
-database.user.findMany({ where: { active: true } })
-database.user.create({ data: { email, name } })   // auto-stamps tenant_id
+// 1. Once per tenant table, in a migration:
+//    ENABLE + FORCE ROW LEVEL SECURITY and a tenant_isolation policy (idempotent)
+const admin = await databaseClass.getTenants();
+for (const sql of databaseClass.rlsPolicyStatements({ table: 'invoices' })) {
+  await admin.$executeRawUnsafe(sql);
+}
+// or databaseClass.rlsPolicySql({ table: 'invoices' }) as one SQL string
 
-// Cross-tenant queries (admin only)
-const dbAll = await databaseClass.getTenants();
-dbAll.user.groupBy({ by: ['tenant_id'], _count: true })
+// 2. Bind the tenant for the whole request, after the login check
+//    (contract routes do this for you)
+router.use(auth.requireLoginToken(), databaseClass.context());
+const db = await databaseClass.get();
+await db.invoice.findMany();                 // only this tenant's invoices
 
-// Per-org databases (multi-org SaaS)
-const acmeDb = await databaseClass.org('acme').get();  // reads ORG_ACME env var</code></pre>
+// One-off scoped call
+await databaseClass.tenant(req, (db) =&gt; db.invoice.findMany());
+
+// 3. Cross tenants on purpose — the reason is required and logged
+await databaseClass.bypass('platform admin firm list', (db) =&gt; db.firm.findMany());
+
+// Write an audit row for every bypass
+databaseClass.onBypass(({ reason, at }) =&gt; audit.log('tenant.bypass', { reason, at }));</code></pre>
+    <p style="margin-top:0.75rem;">Each operation runs in a short transaction that first sets <code>app.tenant_id</code>. The setting is transaction-local, so it is safe behind pgbouncer in transaction pooling. Outside any context the policy returns nothing: it fails closed. <code>grep -rn "bypass(" src/</code> is the complete list of cross-tenant reads.</p>
+    <p style="margin-top:0.75rem;"><code>BLOOM_DB_TENANT=auto</code> filters by tenant in the app only, without Postgres policies. Connect the app as an ordinary role: superusers and roles with <code>BYPASSRLS</code> skip policies. A backup role needs <code>BYPASSRLS</code>. Prisma is the only adapter; one <code>DATABASE_URL</code> per app.</p>
   </div>
 
   <!-- SECURITY -->
   <div class="section" id="mod-security">
-    <div class="section-label">Module 3 — Security</div>
-    <h2>Rate limiting, CSRF, encryption</h2>
+    <div class="section-label">Security</div>
+    <h2>Rate limiting and encryption</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
         <li>Brute-force protection on login endpoints</li>
-        <li>Per-IP / per-user rate limiting for REST &amp; GraphQL</li>
-        <li>CSRF protection for Express form routes</li>
-        <li>AES-256-GCM encryption for API keys, tokens, PII</li>
-        <li>XSS input sanitization for user-generated content</li>
-        <li>Safe HTML rendering in CMS or comment systems</li>
-        <li>PCI-DSS / SOC2-adjacent security hardening</li>
-        <li>Replay-attack protection for webhook receivers</li>
+        <li>Per-IP rate limits that don't share a count by accident</li>
+        <li>One budget shared across related routes</li>
+        <li>AES-256-GCM encryption for stored secrets</li>
       </ul>
     </div>
     <pre class="hljs-block"><code class="language-typescript">const security = securityClass.get();
 
-// Rate limiting middleware
-app.use(security.requests(100, 900_000));   // 100 req per 15 min per IP
+// Rate limiting — each call counts separately
+app.use('/api', security.requests(100, 900_000));   // 100 requests per 15 min per IP
 
-// CSRF — one method that does both injection AND validation on HTML form routes
-app.use(security.forms());
+// Limiters with the same name share one count
+const loginLimit = security.requests(5, 60_000, { name: 'login' });
 
-// AES-256-GCM encryption
+// AES-256-GCM encryption (BLOOM_SECURITY_ENCRYPTION_KEY)
 const ciphertext = security.encrypt('secret data');
 const plaintext  = security.decrypt(ciphertext);
-
-// Input sanitization (strips XSS — NOT email/URL validation; use zod for those)
-const clean    = security.input(userInput);      // strip XSS + control chars
-const safeHtml = security.html(userHtml);        // strip disallowed HTML tags
-const escaped  = security.escape(userText);      // &amp; &lt; &gt; etc.</code></pre>
+const key        = security.generateKey();          // 64 hex chars</code></pre>
+    <p style="margin-top:0.75rem;">Validate input with a schema (zod, valibot). Contract routes do it for you. Let React or your template engine escape output.</p>
   </div>
 
   <!-- ERROR -->
   <div class="section" id="mod-error">
-    <div class="section-label">Module 4 — Error</div>
-    <h2>Semantic HTTP errors with auto-middleware</h2>
+    <div class="section-label">Error</div>
+    <h2>One error format across every module</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>Consistent JSON error responses across every endpoint</li>
-        <li>Correct HTTP status codes (400 / 401 / 403 / 404 / 409 / 429 / 500)</li>
-        <li>Clean <code>async</code> routes without <code>try/catch</code> boilerplate</li>
-        <li>Centralised error logging, redacted in production</li>
-        <li>Prisma / Zod / JWT errors mapped to HTTP semantics</li>
-        <li>Structured error bodies for frontend error boundaries</li>
-        <li>One global error middleware for any Express app</li>
+        <li>Consistent JSON error responses on every endpoint</li>
+        <li>Correct HTTP status codes without <code>try/catch</code> boilerplate</li>
+        <li>Internal messages hidden from clients in production</li>
+        <li>One <code>instanceof</code> check for anything appkit throws</li>
       </ul>
     </div>
     <pre class="hljs-block"><code class="language-typescript">const error = errorClass.get();
 
-// Throw semantic errors — each sets the correct HTTP status automatically
+// Semantic errors — each sets the HTTP status
 throw error.badRequest('validation message')   // 400
 throw error.unauthorized('auth failed')        // 401
 throw error.forbidden('access denied')         // 403
 throw error.notFound('resource missing')       // 404
 throw error.conflict('email already exists')   // 409
 throw error.tooMany('slow down')               // 429
-throw error.internal('unexpected error')       // 500
+throw error.serverError('unexpected error')    // 500
 
-// Wrap async routes — catches thrown errors and forwards to middleware
-app.get('/items/:id', error.asyncRoute(async (req, res) => {
-  const item = await database.item.findUnique({ where: { id: +req.params.id } });
-  if (!item) throw error.notFound('Item not found');
-  res.json(item);
-}));
+// Wrap async routes so thrown errors reach the middleware
+app.get('/items/:id', error.asyncRoute(async (req, res) =&gt; { /* … */ }));
 
-// Mount LAST — handles all semantic errors globally
-app.use(error.handleErrors());</code></pre>
+// Mount LAST
+app.use(error.handleErrors());
+
+// Every appkit module throws an AppKitError subclass with a stable code
+import { AppKitError, AppError } from '@bloomneo/appkit';
+if (err instanceof AppError)         { /* HTTP error: err.statusCode */ }
+else if (err instanceof AppKitError) { /* misuse or config: err.module, err.code */ }</code></pre>
+    <p style="margin-top:0.75rem;"><code>handleErrors()</code> keeps the status and message of HTTP errors. Anything else becomes a 500, and in production its message is replaced by a generic one.</p>
   </div>
 
   <!-- CACHE -->
   <div class="section" id="mod-cache">
-    <div class="section-label">Module 5 — Cache</div>
-    <h2>Memory → Redis. Zero code changes.</h2>
+    <div class="section-label">Cache</div>
+    <h2>Memory → Redis. Same API.</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>Cache expensive Prisma or Postgres queries</li>
-        <li>Memoize GraphQL resolver results</li>
-        <li>Cache LLM completions (OpenAI, Anthropic, Gemini)</li>
-        <li>Share a warm cache across Node.js processes</li>
-        <li>Throttle third-party API calls (Stripe, Twilio)</li>
-        <li>Deduplicate webhook deliveries</li>
-        <li>Back a session store for Express</li>
-        <li>Upgrade in-memory cache to Redis in production</li>
+        <li>Cache expensive queries or third-party API calls</li>
+        <li>Share a warm cache across processes (with Redis)</li>
+        <li>Per-tenant values that never answer another tenant</li>
       </ul>
     </div>
     <pre class="hljs-block"><code class="language-typescript">const cache = cacheClass.get('users');   // namespace for isolation
@@ -567,294 +572,171 @@ app.use(error.handleErrors());</code></pre>
 // The recommended pattern — cache-or-fetch in one call
 const users = await cache.getOrSet(
   'all-active',
-  () => database.user.findMany({ where: { active: true } }),
+  () =&gt; db.user.findMany({ where: { active: true } }),
   300   // TTL in seconds
 );
 
-// Low-level operations
 await cache.set('key', value, ttlSeconds?);
-const val = await cache.get&lt;User&gt;('key');    // returns null if missing
-await cache.delete('key');   // NOTE: delete(), not del()
-
-// Check existence — there is no cache.has(). Use null check:
-const v = await cache.get('key');
-if (v !== null) { /* key exists */ }
-
-// Invalidate after mutation
-await cache.delete('all-active');</code></pre>
-    <p style="margin-top:0.75rem;">Set <code>REDIS_URL</code> to upgrade from in-memory to Redis automatically.</p>
+const val = await cache.get&lt;User&gt;('key');    // null if missing (there is no has())
+await cache.delete('key');                   // delete(), not del()</code></pre>
+    <p style="margin-top:0.75rem;">In-memory by default. Set <code>REDIS_URL</code> to switch to Redis. Redis is optional. Inside a tenant context, keys are stored per tenant.</p>
   </div>
 
   <!-- STORAGE -->
   <div class="section" id="mod-storage">
-    <div class="section-label">Module 6 — Storage</div>
-    <h2>Local disk → S3/R2. Same API.</h2>
+    <div class="section-label">Storage</div>
+    <h2>Local disk → S3. Same API.</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>User file uploads (avatars, documents, video)</li>
-        <li>Stream multipart uploads to S3 or Cloudflare R2</li>
-        <li>Generate + store PDF invoices or CSV exports</li>
+        <li>User uploads: avatars, documents, exports</li>
         <li>Private downloads with expiring presigned URLs</li>
-        <li>Back a CMS media library</li>
-        <li>Store AI-generated images (DALL·E, Stable Diffusion)</li>
-        <li>Migrate local disk → S3 / R2 / DigitalOcean Spaces</li>
-        <li>Admin tooling with copy / list / delete operations</li>
+        <li>Cloudflare R2, Wasabi or MinIO through the S3 API</li>
       </ul>
     </div>
     <pre class="hljs-block"><code class="language-typescript">const storage = storageClass.get();
 
-// Upload a file
-await storage.put('avatars/user-123.jpg', buffer, { contentType: 'image/jpeg' });
+await storage.put(`${tenantId}/avatars/user-123.jpg`, buffer, { contentType: 'image/jpeg' });
 
-// Download, check, delete, list
-const buf    = await storage.get('avatars/user-123.jpg');
-const exists = await storage.exists('avatars/user-123.jpg');  // NOTE: exists(), not has()
-await storage.delete('avatars/user-123.jpg');                 // NOTE: delete(), not del()
+const buf    = await storage.get(key);
+const exists = await storage.exists(key);         // exists(), not has()
+await storage.delete(key);                        // delete(), not del()
 const files  = await storage.list('avatars/', 100);
 
-// URLs
-const publicUrl  = storage.url('avatars/user-123.jpg');
-const signedUrl  = await storage.signedUrl('private/doc.pdf', 3600);  // 1hr expiry
-await storage.copy('src/file.jpg', 'dst/file.jpg');</code></pre>
-    <p style="margin-top:0.75rem;">Set <code>AWS_S3_BUCKET</code> (or <code>R2_BUCKET</code>) to upgrade from local disk to cloud storage.</p>
+const publicUrl = storage.url(key);
+const signedUrl = await storage.signedUrl(key, 3600);   // 1 hour
+await storage.copy(sourceKey, destKey);</code></pre>
+    <p style="margin-top:0.75rem;">Local disk by default. Set <code>AWS_S3_BUCKET</code>, <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code> for S3. For R2, Wasabi or MinIO add <code>S3_ENDPOINT</code> (R2: <code>https://&lt;account&gt;.r2.cloudflarestorage.com</code> with <code>AWS_REGION=auto</code>; MinIO: also <code>S3_FORCE_PATH_STYLE=true</code>). <code>BLOOM_STORAGE_CDN_URL</code> sets the public URL base. Keys are not prefixed by tenant automatically, so put the tenant in the key.</p>
   </div>
 
   <!-- QUEUE -->
   <div class="section" id="mod-queue">
-    <div class="section-label">Module 7 — Queue</div>
-    <h2>Background jobs with automatic scaling</h2>
+    <div class="section-label">Queue</div>
+    <h2>Background jobs on Postgres</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>Send transactional emails in the background</li>
-        <li>Resize or transcode uploaded images &amp; videos</li>
-        <li>Call long-running APIs (OpenAI, Stripe, SendGrid)</li>
-        <li>Generate PDF reports, CSV or Excel exports</li>
-        <li>Fan-out webhook deliveries to subscribers</li>
-        <li>Scheduled cleanup, data archival, retry logic</li>
-        <li>CSV imports, CRM sync, analytics ETL pipelines</li>
-        <li>LLM prompt batching with exponential backoff</li>
+        <li>Send email or call slow APIs outside the request</li>
+        <li>Generate reports and exports</li>
+        <li>Recurring work: digests, cleanups, polling</li>
+        <li>Jobs that keep the tenant they were queued in</li>
       </ul>
     </div>
     <pre class="hljs-block"><code class="language-typescript">const queue = queueClass.get();
 
-// Enqueue a job
-await queue.add('send-email', { to: 'user@example.com', template: 'welcome' }, {
-  delay: 0,          // ms to wait before running
-  attempts: 3,       // max retries (NOTE: "attempts" not "retries")
-  priority: 1,       // lower = higher priority
+await queue.add('send-receipt', { orderId }, {
+  delay: 0,          // ms before running
+  attempts: 3,       // max attempts ("attempts", not "retries")
+  priority: 1,       // lower = sooner
 });
 
-// Register a worker — throw to trigger retry
-queue.process('send-email', async (data) => {
-  await email.sendTemplate('welcome', { to: data.to });
+// Worker — throw to retry
+queue.process('send-receipt', async (data) =&gt; {
+  await email.send({ to: data.to, subject: 'Your receipt', html: renderReceipt(data) });
 });
 
-// Delay — schedule once N milliseconds from now (NOT a cron expression)
-await queue.schedule('cleanup-tokens', {}, 8 * 60 * 60 * 1000);  // 8 hours
+await queue.schedule('cleanup-tokens', {}, 8 * 60 * 60 * 1000);   // once, in 8 hours
+await queue.repeat('nightly-report', {}, 24 * 60 * 60 * 1000);    // every 24 hours
 
-// Management
-await queue.pause('send-email');
-await queue.resume('send-email');
-const stats = await queue.getStats('send-email');
-await queue.retry(jobId);
-await queue.remove(jobId);</code></pre>
-    <p style="margin-top:0.75rem;">In-memory by default. Set <code>REDIS_URL</code> for persistent, distributed queues.</p>
+await queue.pause('send-receipt');
+await queue.resume('send-receipt');
+const stats = await queue.getStats('send-receipt');</code></pre>
+    <p style="margin-top:0.75rem;">In-memory by default. When <code>DATABASE_URL</code> is set (or <code>BLOOM_QUEUE_TRANSPORT=database</code>), jobs are stored in the database. No Redis needed. A job added inside a tenant context runs in that tenant.</p>
   </div>
 
   <!-- EMAIL -->
   <div class="section" id="mod-email">
-    <div class="section-label">Module 8 — Email</div>
-    <h2>Console → SMTP → Resend. Auto-configured.</h2>
+    <div class="section-label">Email</div>
+    <h2>Console → SMTP or Resend</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>Welcome onboarding emails, email verification flows</li>
-        <li>Password reset links, magic-link login</li>
-        <li>Order confirmations, shipping notifications</li>
-        <li>Invoice receipts and billing alerts</li>
-        <li>Weekly digest newsletters, lifecycle drip campaigns</li>
-        <li>Templated emails with variable substitution</li>
-        <li>HTML + plain-text multipart sending</li>
-        <li>Failover between Resend and SMTP providers</li>
+        <li>Verification, password reset and receipt emails</li>
+        <li>Console output in development, a real provider in production</li>
+        <li>Email settings edited by admins, applied without a restart</li>
       </ul>
     </div>
     <pre class="hljs-block"><code class="language-typescript">const email = emailClass.get();
 
-// Plain or HTML email
 await email.send({
   to: 'user@example.com',
-  subject: 'Welcome to the platform',
+  subject: 'Welcome',
   text: 'Plain-text fallback',
-  html: '&lt;p&gt;HTML body&lt;/p&gt;',   // send both for best deliverability
-  from: 'noreply@yourapp.com',
+  html: '&lt;p&gt;HTML body&lt;/p&gt;',   // render it yourself: template literal, React Email, MJML
   replyTo: 'support@yourapp.com',
 });
 
-// Convenience shortcuts
 await email.sendText(to, subject, text);
 await email.sendHtml(to, subject, html, text?);
+await email.sendBatch(emails, batchSize?);
 
-// Template email — all data in one object
-await email.sendTemplate('password-reset', {
-  to: user.email,
-  resetLink: 'https://app.com/reset?token=abc',
-  expiresIn: '1 hour',
-});
-
-// Batch
-await email.sendBatch(emailsArray, batchSize?);</code></pre>
-    <p style="margin-top:0.75rem;">Default is <code>console</code> in dev. Set <code>RESEND_API_KEY</code> (or <code>SMTP_HOST</code> + <code>SMTP_USER</code> + <code>SMTP_PASS</code>) to switch transports automatically.</p>
-  </div>
-
-  <!-- EVENT -->
-  <div class="section" id="mod-event">
-    <div class="section-label">Module 9 — Event</div>
-    <h2>Pub/Sub with wildcard patterns</h2>
-    <div class="use-when">
-      <div class="use-when-label">Use it when you need</div>
-      <ul>
-        <li>Decouple features: one event, many independent reactors</li>
-        <li>Broadcast across Node.js processes via Redis pub/sub</li>
-        <li>Domain-event bus or lightweight event sourcing</li>
-        <li>Real-time notifications (SSE, WebSockets)</li>
-        <li>Activity feeds, audit trails, inbox notifications</li>
-        <li>Downstream webhook delivery triggers</li>
-        <li>Monolith → microservices migration path</li>
-        <li>Avoid pulling in Kafka or RabbitMQ for small workloads</li>
-      </ul>
-    </div>
-    <pre class="hljs-block"><code class="language-typescript">const events = eventClass.get();
-const userEvents = eventClass.get('users');   // namespace isolation
-
-// Subscribe
-events.on('user.created', async (data) => {
-  await email.sendTemplate('welcome', { to: data.email });
-});
-
-events.on('user.*', (data) => {   // wildcard pattern
-  logger.info('User event', data);
-});
-
-// Emit
-await events.emit('user.created', { id: 123, email: 'new@example.com' });
-
-// Unsubscribe
-events.off('user.created', handler);</code></pre>
-    <p style="margin-top:0.75rem;">Set <code>REDIS_URL</code> to distribute events across multiple processes or servers via Redis pub/sub.</p>
+// Settings saved in the database, not .env
+await emailClass.reset({ strategy: 'smtp', from: { name, email: fromEmail }, smtp: { /* … */ } });</code></pre>
+    <p style="margin-top:0.75rem;">Console in development. Set <code>SMTP_HOST</code> (with <code>SMTP_USER</code> and <code>SMTP_PASS</code>) or <code>RESEND_API_KEY</code> for production. There is no template engine: build the body in the app.</p>
   </div>
 
   <!-- LOGGER -->
   <div class="section" id="mod-logger">
-    <div class="section-label">Module 10 — Logger</div>
-    <h2>Structured logging with multi-transport</h2>
+    <div class="section-label">Logger</div>
+    <h2>Structured logs with request ids</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>Structured JSON logs for Datadog, Loki, CloudWatch</li>
-        <li>Ship to Papertrail, Logtail, Axiom, Honeycomb</li>
-        <li>Component-tagged logs (filter by service)</li>
-        <li>Correlation IDs across request and worker</li>
-        <li>Multi-level logging (debug / info / warn / error / fatal)</li>
-        <li>Log-to-file transport for audit compliance</li>
-        <li>HTTP shipping without running a sidecar agent</li>
-        <li>Automatic redaction of secrets and PII</li>
+        <li>Component-tagged logs</li>
+        <li>Every line from one request tied together by its id</li>
+        <li>JSON log files your platform's log agent can collect</li>
       </ul>
     </div>
     <pre class="hljs-block"><code class="language-typescript">const logger = loggerClass.get('api');   // component-tagged
 
 logger.debug('Processing request', { path: req.path });
-logger.info('User created', { userId: newUser.id });
-logger.warn('Rate limit approaching', { ip: req.ip, count: 95 });
-logger.error('Database query failed', { error: err.message });
-logger.fatal('Service unresponsive', { service: 'redis' });</code></pre>
-    <p style="margin-top:0.75rem;">Console transport by default. Set <code>BLOOM_LOGGER_FILE_PATH</code> for file transport or <code>BLOOM_LOGGER_HTTP_URL</code> for HTTP shipping.</p>
+logger.info('User created', { userId: user.id });
+logger.warn('Rate limit approaching', { ip: req.ip });
+logger.error('Query failed', { error: err.message });
+logger.fatal('Service unresponsive', { service: 'db' });</code></pre>
+    <p style="margin-top:0.75rem;">Two transports: console and a rotating file, whose lines are JSON. Both are on by default (off under <code>NODE_ENV=test</code>). <code>BLOOM_LOGGER_FILE=false</code> turns the file off; <code>BLOOM_LOGGER_DIR</code> sets its folder. With <code>requestId()</code> mounted, every line written during a request carries its id.</p>
   </div>
 
   <!-- CONFIG -->
   <div class="section" id="mod-config">
-    <div class="section-label">Module 11 — Config</div>
-    <h2>Type-safe environment variables</h2>
+    <div class="section-label">Config</div>
+    <h2>Environment config, checked at boot</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
-        <li>Single source of truth for environment config</li>
-        <li>Fail-fast validation on boot for missing secrets</li>
-        <li>Typed accessors for URLs, API keys, feature flags</li>
-        <li><code>NODE_ENV</code>-aware dev / staging / prod / test branches</li>
-        <li>Dotenv-compatible loading</li>
-        <li>Keep <code>process.env</code> out of business logic</li>
-        <li>Testable config — inject different values per test</li>
+        <li>One place to read environment settings</li>
+        <li>Missing secrets to fail at startup, not on first use</li>
+        <li><code>process.env</code> kept out of business code</li>
       </ul>
     </div>
     <pre class="hljs-block"><code class="language-typescript">const config = configClass.get();
 
-// Read values
-config.get('auth.secret', defaultValue?)          // always returns string | undefined
-config.getRequired('auth.secret')                 // throws if missing
+config.get('auth.secret', defaultValue?)    // reads BLOOM_AUTH_SECRET; string | undefined
+config.getRequired('auth.secret')           // throws if missing
 config.has('auth.secret'): boolean
-config.getMany(['KEY_A', 'KEY_B']): Record&lt;string, string | undefined&gt;
+config.getMany({ a: 'section.key_a', b: 'section.key_b' })   // object in, object out
 
-// NOTE: getNumber() and getBoolean() don't exist. Parse manually:
-const port  = Number(config.get('api.port') ?? 3000);
-const debug = config.get('app.debug') === 'true';
+// There is no getNumber() / getBoolean(). Parse:
+const port = Number(config.get('api.port') ?? 3000);
 
-// Static helpers — on configClass directly (not on the instance)
-configClass.isDevelopment(): boolean
-configClass.isProduction(): boolean
-configClass.isTest(): boolean
-configClass.validateRequired(['BLOOM_AUTH_SECRET', 'DATABASE_URL'])  // throws if any missing</code></pre>
-  </div>
-
-  <!-- UTIL -->
-  <div class="section" id="mod-util">
-    <div class="section-label">Module 12 — Util</div>
-    <h2>12 zero-dependency helpers</h2>
-    <div class="use-when">
-      <div class="use-when-label">Use it when you need</div>
-      <ul>
-        <li>URL-safe slugs for blog posts and CMS routes</li>
-        <li>UUID v4 for request IDs and entity keys</li>
-        <li>Chunked batch processing for bulk inserts / API calls</li>
-        <li>Debounced input handlers</li>
-        <li>Clamp / safe-get / deep-pick helpers</li>
-        <li>Human-readable byte formatting (1.5 MB)</li>
-        <li>Text truncation with ellipsis</li>
-        <li>Replace lodash, ramda, nanoid for one-off helpers</li>
-      </ul>
-    </div>
-    <pre class="hljs-block"><code class="language-typescript">const util = utilClass.get();
-
-util.get(obj, 'a.b.c', defaultValue)  // safe deep property read (no util.set())
-util.pick(obj, ['a', 'b'])            // keep listed keys   (no util.omit())
-util.isEmpty(value): boolean          // true for null, undefined, '', [], {}
-util.chunk(array, 5)                  // split into batches of 5
-util.unique(array)                    // deduplicate
-util.clamp(150, 0, 100)              // → 100
-util.debounce(fn, 300)               // (no util.throttle())
-util.sleep(1000)                     // Promise-based delay
-util.uuid()                          // v4 UUID
-util.slugify('Hello World')          // → 'hello-world'
-util.formatBytes(1_572_864)          // → '1.5 MB'
-util.truncate(longText, 80)          // truncate with ellipsis</code></pre>
+// Static helpers on configClass
+configClass.isDevelopment(); configClass.isProduction(); configClass.isTest();
+configClass.validateRequired(['BLOOM_AUTH_SECRET', 'DATABASE_URL']);   // throws if any missing</code></pre>
   </div>
 
   <!-- MCP -->
   <div class="section" id="mod-mcp">
-    <div class="section-label">Module 13 — MCP</div>
+    <div class="section-label">MCP</div>
     <h2>Your app as an MCP server</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
         <li>A claude.ai custom connector pointed at your own backend</li>
         <li>Claude Desktop to call your app's features as tools</li>
-        <li>An agent-callable API without hand-writing an OAuth server</li>
-        <li>Per-tool role gating, so one connector serves several roles</li>
-        <li>Tools that live beside the routes they complement (FBCA)</li>
+        <li>Per-tool role gating</li>
       </ul>
     </div>
-    <p>Three lines turn a Bloom backend into a connector. The OAuth 2.1 authorization server is the part that matters — a connector client <strong>cannot</strong> attach to a bare bearer-token endpoint, so without it there is no connector.</p>
+    <p>It ships the OAuth 2.1 authorization server a connector needs, a Streamable-HTTP transport, and tool discovery from <code>features/&lt;name&gt;/&lt;name&gt;.mcp.ts</code>.</p>
     <pre class="hljs-block"><code class="language-typescript">const mcp = mcpClass.get();
 await mcp.discover(join(__dirname, 'features'));   // features/&lt;n&gt;/&lt;n&gt;.mcp.ts
 
@@ -868,25 +750,21 @@ const { wellKnown, mcp: mcpRouter } = await mcp.routers({
 
 app.use(wellKnown);          // ROOT — MUST be before any SPA catch-all
 app.use('/mcp', mcpRouter);</code></pre>
-    <p><strong>Two mounts, not one.</strong> RFC 8414/9728 clients probe the discovery documents at the <em>root</em> with the mount path inserted — <code>/.well-known/oauth-authorization-server/mcp</code> — not under <code>/mcp</code>. Mount only under the path and those requests fall through to your SPA; the client receives HTML and reports “couldn't register”, while <code>/mcp/register</code> works perfectly when called directly.</p>
-    <p>Everything is stateless: client id, auth code, access and refresh token are all signed JWTs, and a fresh server is built per request. An app running N workers needs no shared store and no sticky sessions.</p>
-    <p><code>express</code> and <code>@modelcontextprotocol/sdk</code> are <strong>optional peers</strong> — the other thirteen modules stay importable without them.</p>
+    <p><strong>Two mounts, not one.</strong> Connector clients look for the discovery documents at the root, at <code>/.well-known/oauth-authorization-server/mcp</code>. If your SPA answers that path, the client reports "couldn't register". MCP tools run outside the HTTP request, so set the tenant context inside the tool. <code>express</code> and <code>@modelcontextprotocol/sdk</code> are optional peers.</p>
   </div>
 
   <!-- VERIFY -->
   <div class="section" id="mod-verify">
-    <div class="section-label">Module 14 — Verify</div>
+    <div class="section-label">Verify</div>
     <h2>Prove the app doesn't leak across tenants</h2>
     <div class="use-when">
       <div class="use-when-label">Use it when you need</div>
       <ul>
         <li>A CI gate that fails on a cross-tenant leak</li>
         <li>Confidence in a multi-tenant app an agent largely wrote</li>
-        <li>Coverage that grows with the app instead of going stale</li>
-        <li>Evidence for a procurement or audit question</li>
+        <li>Coverage that grows with the app</li>
       </ul>
     </div>
-    <p>Nobody reviews 414 route handlers. An audit of one 176k-line production app found <strong>4 of 44 route files</strong> missing the tenant filter — in a codebase that had already been reviewed by hand.</p>
     <pre class="hljs-block"><code class="language-typescript">const report = await verifyClass.get().run({
   baseUrl: 'http://localhost:3000',
   identities: [
@@ -898,81 +776,81 @@ app.use('/mcp', mcpRouter);</code></pre>
 
 console.log(verifyClass.get().format(report));
 if (!report.ok) process.exit(1);</code></pre>
-    <p><strong>Ids are discovered, not declared.</strong> It logs in as each identity, asks the FBCA api-router which features exist, harvests the ids each identity can legitimately see, then replays every id against every other identity — GET, PATCH, DELETE — and flags anything that isn't a 404. No per-app manifest of routes, fixtures or response shapes. Add a feature and it is covered on the next run.</p>
-    <p><strong>A skip is never a pass.</strong> <code>report.ok</code> is true only when checks actually ran <em>and</em> nothing was skipped. A gate going green on an app the verifier never reached is worse than no gate, so an incomplete run reports <code>INCONCLUSIVE</code> and fails.</p>
-    <p>It issues writes and deletes — point it at a seeded test database, never production.</p>
+    <p><strong>Ids are discovered, not declared.</strong> It logs in as each identity, reads the endpoint list from <code>GET /api</code>, collects the ids each identity can see, then replays every id as every other identity and flags anything that isn't a 404. Add a feature and the next run covers it.</p>
+    <p><strong>A skip is never a pass.</strong> <code>report.ok</code> is true only when checks ran and nothing was skipped. It refuses non-local targets and sends DELETE probes only with <code>allowDestructive: true</code>. Run it against a seeded test database.</p>
   </div>
 
     </div><!-- /.modules-main -->
 
     <aside class="module-affix" id="moduleAffix" aria-label="Module navigation">
-      <div class="module-affix-label">12 Modules</div>
+      <div class="module-affix-label">Modules</div>
       <ol>
-        <li><a href="#mod-auth"><span class="num">01</span>authClass</a></li>
-        <li><a href="#mod-database"><span class="num">02</span>databaseClass</a></li>
-        <li><a href="#mod-security"><span class="num">03</span>securityClass</a></li>
-        <li><a href="#mod-error"><span class="num">04</span>errorClass</a></li>
-        <li><a href="#mod-cache"><span class="num">05</span>cacheClass</a></li>
-        <li><a href="#mod-storage"><span class="num">06</span>storageClass</a></li>
-        <li><a href="#mod-queue"><span class="num">07</span>queueClass</a></li>
-        <li><a href="#mod-email"><span class="num">08</span>emailClass</a></li>
-        <li><a href="#mod-event"><span class="num">09</span>eventClass</a></li>
+        <li><a href="#mod-server"><span class="num">01</span>server</a></li>
+        <li><a href="#mod-auth"><span class="num">02</span>authClass</a></li>
+        <li><a href="#mod-database"><span class="num">03</span>databaseClass</a></li>
+        <li><a href="#mod-security"><span class="num">04</span>securityClass</a></li>
+        <li><a href="#mod-error"><span class="num">05</span>errorClass</a></li>
+        <li><a href="#mod-cache"><span class="num">06</span>cacheClass</a></li>
+        <li><a href="#mod-storage"><span class="num">07</span>storageClass</a></li>
+        <li><a href="#mod-queue"><span class="num">08</span>queueClass</a></li>
+        <li><a href="#mod-email"><span class="num">09</span>emailClass</a></li>
         <li><a href="#mod-logger"><span class="num">10</span>loggerClass</a></li>
         <li><a href="#mod-config"><span class="num">11</span>configClass</a></li>
-        <li><a href="#mod-util"><span class="num">12</span>utilClass</a></li>
-        <li><a href="#mod-mcp"><span class="num">13</span>mcpClass</a></li>
-        <li><a href="#mod-verify"><span class="num">14</span>verifyClass</a></li>
+        <li><a href="#mod-mcp"><span class="num">12</span>mcpClass</a></li>
+        <li><a href="#mod-verify"><span class="num">13</span>verifyClass</a></li>
       </ol>
     </aside>
 
   </div><!-- /.modules-layout -->
 
-  <!-- AUTO-SCALING TABLE -->
+  <!-- BACKENDS TABLE -->
   <div class="section">
-    <div class="section-label">Auto-scaling — set an env var, nothing else</div>
+    <div class="section-label">Dev default → production backend</div>
+    <p style="margin-bottom:1rem;">Postgres is the only required service. Everything else starts in-process and switches when you set one variable. The code stays the same.</p>
     <table>
-      <thead><tr><th>Module</th><th>Default</th><th>Set this env var</th><th>Upgrades to</th></tr></thead>
+      <thead><tr><th>Module</th><th>Default</th><th>Set this env var</th><th>Switches to</th></tr></thead>
       <tbody>
-        <tr><td>Cache</td><td>in-memory</td><td><code>REDIS_URL</code></td><td>Redis</td></tr>
-        <tr><td>Queue</td><td>in-memory</td><td><code>REDIS_URL</code></td><td>Redis</td></tr>
-        <tr><td>Events</td><td>in-memory</td><td><code>REDIS_URL</code></td><td>Redis pub/sub</td></tr>
-        <tr><td>Storage</td><td>local disk</td><td><code>AWS_S3_BUCKET</code> or <code>R2_BUCKET</code></td><td>S3 / Cloudflare R2</td></tr>
-        <tr><td>Email</td><td>console log</td><td><code>SMTP_HOST</code> or <code>RESEND_API_KEY</code></td><td>SMTP / Resend</td></tr>
-        <tr><td>Logger</td><td>console</td><td><code>BLOOM_LOGGER_FILE_PATH</code></td><td>+ file transport</td></tr>
+        <tr><td>Queue</td><td>in-memory</td><td><code>DATABASE_URL</code></td><td>Database-backed jobs</td></tr>
+        <tr><td>Cache</td><td>in-memory</td><td><code>REDIS_URL</code></td><td>Redis (optional)</td></tr>
+        <tr><td>Storage</td><td>local disk</td><td><code>AWS_S3_BUCKET</code> (+ <code>S3_ENDPOINT</code>)</td><td>S3, R2, Wasabi, MinIO (optional)</td></tr>
+        <tr><td>Email</td><td>console</td><td><code>SMTP_HOST</code> or <code>RESEND_API_KEY</code></td><td>SMTP / Resend</td></tr>
       </tbody>
     </table>
   </div>
 
   <!-- ENV REFERENCE -->
   <div class="section">
-    <div class="section-label">Full environment variable reference</div>
+    <div class="section-label">Environment variable reference</div>
     <table>
       <thead><tr><th>Variable</th><th>Purpose</th><th>Required?</th></tr></thead>
       <tbody>
         <tr><td><code>BLOOM_AUTH_SECRET</code></td><td>JWT signing key (min 32 chars)</td><td>Yes</td></tr>
         <tr><td><code>DATABASE_URL</code></td><td>Prisma connection string</td><td>Yes</td></tr>
-        <tr><td><code>BLOOM_SECURITY_CSRF_SECRET</code></td><td>CSRF token signing</td><td>Recommended</td></tr>
-        <tr><td><code>BLOOM_SECURITY_ENCRYPTION_KEY</code></td><td>AES-256-GCM (64 hex chars)</td><td>Recommended</td></tr>
-        <tr><td><code>REDIS_URL</code></td><td>Distributed cache + queue + events</td><td>Optional</td></tr>
-        <tr><td><code>AWS_S3_BUCKET</code></td><td>Cloud storage bucket</td><td>Optional</td></tr>
-        <tr><td><code>RESEND_API_KEY</code></td><td>Production transactional email</td><td>Optional</td></tr>
+        <tr><td><code>BLOOM_DB_TENANT</code></td><td><code>rls</code> (Postgres row-level security) or <code>auto</code> (app-side filtering)</td><td>Multi-tenant apps</td></tr>
+        <tr><td><code>BLOOM_DB_TENANT_COLUMN</code></td><td>Tenant column name (default <code>tenant_id</code>)</td><td>Optional</td></tr>
+        <tr><td><code>BLOOM_PRISMA_CLIENT</code></td><td>Location of a Prisma client generated to a custom path</td><td>Optional</td></tr>
+        <tr><td><code>BLOOM_SECURITY_ENCRYPTION_KEY</code></td><td>AES-256-GCM key (64 hex chars)</td><td>If you encrypt</td></tr>
+        <tr><td><code>BLOOM_AUTH_ROLES</code></td><td>Custom role.level ladder</td><td>Optional</td></tr>
+        <tr><td><code>REDIS_URL</code></td><td>Redis cache</td><td>Optional</td></tr>
+        <tr><td><code>AWS_S3_BUCKET</code> / <code>AWS_ACCESS_KEY_ID</code> / <code>AWS_SECRET_ACCESS_KEY</code></td><td>S3 storage</td><td>Optional</td></tr>
+        <tr><td><code>S3_ENDPOINT</code> / <code>S3_FORCE_PATH_STYLE</code></td><td>S3-compatible endpoint (R2, Wasabi, MinIO)</td><td>Optional</td></tr>
+        <tr><td><code>BLOOM_STORAGE_CDN_URL</code></td><td>Public URL base for stored files</td><td>Optional</td></tr>
+        <tr><td><code>BLOOM_QUEUE_TRANSPORT</code></td><td><code>memory</code> or <code>database</code> (auto-detected otherwise)</td><td>Optional</td></tr>
+        <tr><td><code>RESEND_API_KEY</code></td><td>Resend email</td><td>Optional</td></tr>
         <tr><td><code>SMTP_HOST</code> / <code>SMTP_USER</code> / <code>SMTP_PASS</code></td><td>SMTP email</td><td>Optional</td></tr>
-        <tr><td><code>BLOOM_DB_TENANT=auto</code></td><td>Enable multi-tenant filtering</td><td>Optional</td></tr>
-        <tr><td><code>ORG_&lt;NAME&gt;</code></td><td>Per-org database URL</td><td>Optional</td></tr>
-        <tr><td><code>BLOOM_LOGGER_FILE_PATH</code></td><td>Log to file</td><td>Optional</td></tr>
-        <tr><td><code>BLOOM_LOGGER_HTTP_URL</code></td><td>Log to HTTP endpoint</td><td>Optional</td></tr>
-        <tr><td><code>BLOOM_AUTH_ROLES</code></td><td>Custom role.level definitions</td><td>Optional</td></tr>
+        <tr><td><code>BLOOM_LOGGER_FILE</code> / <code>BLOOM_LOGGER_DIR</code></td><td>Log file on/off and folder</td><td>Optional</td></tr>
+        <tr><td><code>BLOOM_MCP_OAUTH_SECRET</code></td><td>Signs MCP OAuth tokens (falls back to <code>BLOOM_AUTH_SECRET</code>)</td><td>Optional</td></tr>
       </tbody>
     </table>
   </div>
 
   <!-- SUBPATH IMPORTS -->
   <div class="section">
-    <div class="section-label">Subpath imports (tree-shaking)</div>
-    <pre class="hljs-block"><code class="language-typescript">// Preferred — flat import when using multiple modules
+    <div class="section-label">Subpath imports</div>
+    <pre class="hljs-block"><code class="language-typescript">// Flat import when a file uses several modules
 import { authClass, databaseClass, errorClass, cacheClass } from '@bloomneo/appkit';
 
-// Alternative — subpath for tree-shaking when only one module is needed
+// Subpath when a file needs only one
 import { authClass }     from '@bloomneo/appkit/auth';
 import { databaseClass } from '@bloomneo/appkit/database';
 import { securityClass } from '@bloomneo/appkit/security';
@@ -981,31 +859,33 @@ import { cacheClass }    from '@bloomneo/appkit/cache';
 import { storageClass }  from '@bloomneo/appkit/storage';
 import { queueClass }    from '@bloomneo/appkit/queue';
 import { emailClass }    from '@bloomneo/appkit/email';
-import { eventClass }    from '@bloomneo/appkit/event';
 import { loggerClass }   from '@bloomneo/appkit/logger';
 import { configClass }   from '@bloomneo/appkit/config';
-import { utilClass }     from '@bloomneo/appkit/util';</code></pre>
+import { mcpClass }      from '@bloomneo/appkit/mcp';
+import { verifyClass }   from '@bloomneo/appkit/verify';
+import { createApiRouter, route, contractRouter, requestId } from '@bloomneo/appkit/server';</code></pre>
   </div>
 
   <!-- CANONICAL PATTERN -->
   <div class="section">
-    <div class="section-label">Canonical endpoint pattern</div>
-    <p style="margin-bottom:1rem;">~80% of AppKit endpoints follow this shape. Generate this as the default unless told otherwise.</p>
+    <div class="section-label">Plain Express endpoint pattern</div>
+    <p style="margin-bottom:1rem;">Prefer contract routes. When you write a plain Express route, this is the shape.</p>
     <pre class="hljs-block"><code class="language-typescript">import { authClass, databaseClass, errorClass, loggerClass } from '@bloomneo/appkit';
 
-const auth     = authClass.get();
-const database = await databaseClass.get();
-const error    = errorClass.get();
-const logger   = loggerClass.get('users');
+const auth   = authClass.get();
+const error  = errorClass.get();
+const logger = loggerClass.get('users');
 
 app.post(
   '/api/users',
   auth.requireLoginToken(),                   // 1. authenticate
-  auth.requireUserRoles(['admin.tenant']),    // 2. authorize (always chained after authenticate)
-  error.asyncRoute(async (req, res) => {
+  auth.requireUserRoles(['admin.tenant']),    // 2. authorize (always after authenticate)
+  databaseClass.context(),                    // 3. tenant context (multi-tenant apps)
+  error.asyncRoute(async (req, res) =&gt; {
     if (!req.body?.email) throw error.badRequest('Email required');
 
-    const user = await database.user.create({ data: req.body });
+    const db = await databaseClass.get();
+    const user = await db.user.create({ data: req.body });
     logger.info('User created', { userId: user.id });
     res.json({ user });
   })
@@ -1013,6 +893,28 @@ app.post(
 
 // Mount once, last in the stack
 app.use(error.handleErrors());</code></pre>
+  </div>
+
+  <!-- MIGRATION -->
+  <div class="section">
+    <div class="section-label">Upgrading from 5.x</div>
+    <h2>What 6.0 removed</h2>
+    <p style="margin-bottom:1rem;">6.0 keeps the APIs apps call, under the same names. It removes second ways of doing the same thing. <code>MIGRATION-6.md</code>, which ships in the package, lists every removal and its replacement.</p>
+    <table>
+      <thead><tr><th>Removed</th><th>Use instead</th></tr></thead>
+      <tbody>
+        <tr><td><code>eventClass</code>, <code>utilClass</code></td><td><code>queueClass</code> jobs; Node built-ins</td></tr>
+        <tr><td>The <code>appkit generate</code> CLI</td><td><code>bloom create &lt;name&gt;</code></td></tr>
+        <tr><td>Logger database, HTTP and webhook transports</td><td>Console and file; collect them with your platform's log agent</td></tr>
+        <tr><td>Queue Redis transport</td><td>The database transport</td></tr>
+        <tr><td>Storage R2 strategy</td><td>S3 with <code>S3_ENDPOINT</code></td></tr>
+        <tr><td>Mongoose adapter; per-org databases (<code>ORG_*</code>)</td><td>Prisma; one <code>DATABASE_URL</code>, tenants as rows</td></tr>
+        <tr><td>Tenant from header, route param, query or subdomain</td><td><code>tenantId</code> in the login token</td></tr>
+        <tr><td>Auth permissions, matrix mode, PII helpers</td><td><code>requireUserRoles()</code> on the role ladder; mask fields in your serializer</td></tr>
+        <tr><td>CSRF and sanitizing helpers in <code>securityClass</code></td><td>Bearer tokens need no CSRF token; validate with a schema</td></tr>
+        <tr><td><code>email.sendTemplate()</code></td><td>Render the body in the app; <code>email.send()</code></td></tr>
+      </tbody>
+    </table>
   </div>
 
   <!-- FAQ -->
@@ -1023,61 +925,43 @@ app.use(error.handleErrors());</code></pre>
       <details class="faq-item">
         <summary>What is @bloomneo/appkit?</summary>
         <div class="faq-item-body">
-          @bloomneo/appkit is a Node.js backend framework designed for agentic code workflows — the era where developers and AI coding agents (Claude Code, Cursor, GitHub Copilot, Windsurf) build backends together. It ships twelve typed modules — auth, database, cache, queue, storage, email, events, logging, config, security, error, util — under one canonical pattern (<code>xxxClass.get()</code>) and includes <code>llms.txt</code> and <code>AGENTS.md</code> machine-readable specs in every release so agents generate correct code the first time.
+          appkit is the server half of Bloomneo. Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. appkit enforces the guarantees on the server (an auth decision on every route, Postgres row-level security, one error format) and gives one way each to do auth, jobs, email, storage, cache, logging, rate limiting and config.
         </div>
       </details>
       <details class="faq-item">
-        <summary>How is AppKit different from NestJS, AdonisJS, or Fastify directly?</summary>
+        <summary>What services does an appkit app need?</summary>
         <div class="faq-item-body">
-          NestJS and AdonisJS are opinionated frameworks that replace Express. AppKit is the opposite: it's a <em>toolkit</em> you drop into an existing Express or Fastify app (or a bare Node.js script). You pick your HTTP framework; AppKit provides the twelve infrastructure modules every production backend needs, under one consistent pattern. Think of it as "the batteries Express was missing" rather than a framework lock-in.
+          Postgres is the only required service in production. Redis (cache) and S3-compatible storage are optional upgrades: set <code>REDIS_URL</code> or <code>AWS_S3_BUCKET</code> and the same code uses them. A new Bloom app runs on SQLite locally with nothing installed; use Postgres for production and for any multi-tenant app.
         </div>
       </details>
       <details class="faq-item">
-        <summary>Does AppKit work with Fastify?</summary>
+        <summary>How does appkit keep tenants apart?</summary>
         <div class="faq-item-body">
-          Yes. The middleware factories (<code>auth.requireLoginToken()</code>, <code>error.asyncRoute()</code>, <code>security.requests()</code>) are compatible with both Express and Fastify. Non-HTTP modules (cache, queue, storage, email, events, logger, config, util, database) are framework-agnostic and work in any Node.js process — HTTP server, worker, CLI, or cron job.
+          Set <code>BLOOM_DB_TENANT=rls</code> and apply <code>databaseClass.rlsPolicyStatements({ table })</code> to each tenant table. appkit sets the tenant from the login token on every query, and a Postgres policy only shows and accepts that tenant's rows, including in raw SQL and in code that forgot a filter. A query with no tenant context returns nothing. <code>bloom check</code> verifies every table with a tenant column has row-level security enabled, forced and a policy.
         </div>
       </details>
       <details class="faq-item">
-        <summary>How do I use AppKit with Claude Code, Cursor, or GitHub Copilot?</summary>
+        <summary>How do I use appkit with Claude Code, Cursor or GitHub Copilot?</summary>
         <div class="faq-item-body">
-          Two options. (1) Point your agent at <code>https://dev.bloomneo.com/appkit/llms.txt</code> and <code>/appkit/AGENTS.md</code> — these are authoritative, machine-readable specs. (2) Scaffold with <code>@bloomneo/bloom</code>, which copies the latest <code>llms.txt</code> and <code>AGENTS.md</code> into your project's <code>docs/</code> folder on install. Most agents pick them up automatically from that location.
+          Point your agent at <code>https://dev.bloomneo.com/appkit/llms.txt</code> and <code>/appkit/AGENTS.md</code>. Both files also ship in the npm package at <code>node_modules/@bloomneo/appkit/</code>. In a Bloom project, <code>npx bloom manifest</code> writes your app's own API into its <code>AGENTS.md</code> from your contracts.
         </div>
       </details>
       <details class="faq-item">
-        <summary>Does it support TypeScript?</summary>
+        <summary>Which HTTP framework does it use?</summary>
         <div class="faq-item-body">
-          AppKit is written in TypeScript and ships full type definitions for all fourteen modules. Every method signature, payload shape, and env var is typed. JavaScript consumers also work — types simply aren't enforced.
+          Express 4 or 5. Middleware and handlers use Express's own <code>Request</code> and <code>Response</code> types, and <code>req.user</code> is typed, so there are no <code>as any</code> casts. Install <code>@types/express</code> in TypeScript apps. Non-HTTP modules (cache, queue, storage, email, logger, config) work in any Node.js process.
         </div>
       </details>
       <details class="faq-item">
-        <summary>How does auto-scaling work?</summary>
+        <summary>What changed in 6.0?</summary>
         <div class="faq-item-body">
-          Cache, queue, events, storage, email, and logger start with in-process defaults (in-memory map, local disk, console output). Set one environment variable — <code>REDIS_URL</code>, <code>AWS_S3_BUCKET</code>, <code>RESEND_API_KEY</code>, <code>BLOOM_LOGGER_FILE_PATH</code> — and the same module transparently switches to the production backend. No refactor, no new library, no code change.
+          6.0 adds route contracts on the server, Postgres row-level security and one error class (<code>AppKitError</code>) across every module. It removes what no production app used (see the table above). appkit, uikit and bloom now release together on one version, so 6.0 of each is meant to be used with 6.0 of the others.
         </div>
       </details>
       <details class="faq-item">
-        <summary>Can I use AppKit for multi-tenant SaaS?</summary>
+        <summary>What license is appkit under?</summary>
         <div class="faq-item-body">
-          Yes — that's a primary use case. Set <code>BLOOM_DB_TENANT=auto</code> and every Prisma query is automatically scoped to the current tenant via row-level filtering. For multi-org deployments where each customer has its own database, use <code>databaseClass.org('acme').get()</code> backed by per-org connection strings (<code>ORG_ACME=postgresql://…</code>).
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>What database does AppKit use?</summary>
-        <div class="faq-item-body">
-          The database module wraps Prisma, so you can use PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, or CockroachDB — anything Prisma supports. Your <code>schema.prisma</code> stays yours; AppKit adds multi-tenant filtering and per-org connection handling on top.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Is AppKit production-ready?</summary>
-        <div class="faq-item-body">
-          Yes. AppKit v5.1.2 is stable, semver-tracked, and designed for production. All fourteen modules ship with structured error handling, graceful degradation, and sensible defaults. Required env vars (<code>BLOOM_AUTH_SECRET</code>, <code>DATABASE_URL</code>, <code>BLOOM_SECURITY_CSRF_SECRET</code>) are validated on boot so missing secrets crash early, not at 3am.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>What license is AppKit under?</summary>
-        <div class="faq-item-body">
-          MIT. Use it in commercial projects, fork it, vendor it — no attribution required. The source lives on GitHub at <a href="https://github.com/bloomneo/appkit" target="_blank">github.com/bloomneo/appkit</a>.
+          MIT. The source lives on GitHub at <a href="https://github.com/bloomneo/appkit" target="_blank">github.com/bloomneo/appkit</a>.
         </div>
       </details>
     </div>
@@ -1096,7 +980,7 @@ app.use(error.handleErrors());</code></pre>
           </svg>
         </div>
         <h3><code>llms.txt</code></h3>
-        <p>Full API reference — every method, every signature. Auto-regenerated on each build. <a href="llms.txt">View →</a></p>
+        <p>Full API reference: every method and signature, and the error codes per module. <a href="llms.txt">View →</a></p>
       </div>
       <div class="card card-centered">
         <div class="card-icon">
@@ -1106,7 +990,7 @@ app.use(error.handleErrors());</code></pre>
           </svg>
         </div>
         <h3><code>AGENTS.md</code></h3>
-        <p>Rules for AI agents: always-do, never-do, canonical patterns. Prevents hallucinated method names. <a href="AGENTS.md">View →</a></p>
+        <p>Rules for AI agents: what to always do, what never to do, and the canonical patterns. <a href="AGENTS.md">View →</a></p>
       </div>
       <div class="card card-centered">
         <div class="card-icon">
@@ -1115,8 +999,8 @@ app.use(error.handleErrors());</code></pre>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
           </svg>
         </div>
-        <h3>Auto-synced <code>docs/</code></h3>
-        <p>Bloom CLI postinstall copies the latest <code>llms.txt</code> and <code>AGENTS.md</code> into your project's <code>docs/</code> on every <code>npm install</code>.</p>
+        <h3><code>bloom check</code></h3>
+        <p>Fails CI when a route has no auth decision, a tenant table has no row-level security, or the framework versions drift. <code>--json</code> output for CI and agents.</p>
       </div>
     </div>
   </div>
@@ -1130,7 +1014,7 @@ app.use(error.handleErrors());</code></pre>
     <line x1="4" y1="12" x2="20" y2="12"/>
     <line x1="4" y1="17" x2="14" y2="17"/>
   </svg>
-  <span class="affix-trigger-label">12 Modules</span>
+  <span class="affix-trigger-label">Modules</span>
 </button>
 
 <footer>

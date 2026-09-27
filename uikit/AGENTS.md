@@ -1,6 +1,6 @@
 # AGENTS.md — @bloomneo/uikit
 
-> Rules for AI coding agents generating code with `@bloomneo/uikit` v4.1.7.
+> Rules for AI coding agents generating code with `@bloomneo/uikit` v6.0.0-alpha.0.
 > Read this FIRST, then `llms.txt` for per-component snippets.
 
 ## Always do
@@ -13,11 +13,11 @@
      actually applies the palette lockdown.
    - No build, prebuilt CSS only? `import '@bloomneo/uikit/styles'` at entry.
    - Migrating a 2.x app? `@bloomneo/uikit/styles/permissive` keeps raw
-     palette classes working temporarily. It ships the
-   semantic tokens ONLY — Tailwind's default palette is removed in 3.0, so
-   `bg-blue-600` produces no CSS. Use `bg-primary`, `bg-card`,
-   `text-muted-foreground`. (Migrating a 2.x app? `@bloomneo/uikit/styles/permissive`
-   restores the old behaviour temporarily.)
+     palette classes working temporarily.
+
+   Both default entries ship the semantic tokens ONLY — Tailwind's default
+   palette is removed, so `bg-blue-600` produces no CSS. Use `bg-primary`,
+   `bg-card`, `text-muted-foreground`.
 3. Wrap the app root in `ThemeProvider` > `ToastProvider` > `ConfirmProvider` (in that order).
 4. Add the FOUC-prevention script via `foucScript()` in the `<head>` of `index.html`.
 5. Pass `data` as `[]` while loading — never pass `undefined` to `DataTable`.
@@ -32,17 +32,16 @@
 ## Never do
 
 1. Never deep-import as primary: `@bloomneo/uikit/button` is only for tree-shaking optimization.
-2. Never use `<FormController>` for new code — it is a legacy alias for react-hook-form's FormField.
-3. Never hardcode colors — not hex, and not Tailwind palette classes like
+2. Never hardcode colors — not hex, and not Tailwind palette classes like
    `bg-blue-600` or `text-gray-900`. They compile to nothing under the default
    stylesheet. Use semantic classes: `bg-primary`, `text-muted-foreground`,
    `bg-card`, `border-border`.
-4. Never create custom toast UI — use `ToastProvider` + `toast.*`.
-5. Never manage Dialog/Sheet/Confirm open state with a custom boolean when a provider hook exists.
-6. Never skip `ThemeProvider` — components depend on CSS variables it sets.
-7. Never use `onChange` on `<Select>` or `<Combobox>` — both use `onValueChange(newValue)` in 2.0+. `onChange(e)` is reserved for native input wrappers (Input, Textarea, PasswordInput).
-8. Never render `<ToastProvider>` or `<ConfirmProvider>` more than once in the component tree.
-10. Never pass `undefined` to the `DataTable` `data` prop — use `[]` for empty or loading states.
+3. Never create custom toast UI — use `ToastProvider` + `toast.*`.
+4. Never manage Dialog/Sheet/Confirm open state with a custom boolean when a provider hook exists.
+5. Never skip `ThemeProvider` — components depend on CSS variables it sets.
+6. Never use `onChange` on `<Select>` or `<Combobox>` — both use `onValueChange(newValue)` in 2.0+. `onChange(e)` is reserved for native input wrappers (Input, Textarea, PasswordInput).
+7. Never render `<ToastProvider>` or `<ConfirmProvider>` more than once in the component tree.
+8. Never pass `undefined` to the `DataTable` `data` prop — use `[]` for empty or loading states.
 
 ## Required setup (every app)
 
@@ -95,14 +94,58 @@ export default function RootLayout({ children }) {
 </head>
 ```
 
+## Page routing (`@bloomneo/uikit/router`)
+
+Bloom apps route by file: `features/<name>/pages/**` become URLs. The router
+lives in the package; the app passes its own glob (Vite resolves
+`import.meta.glob` relative to the file that calls it, so it can't be inside
+a library):
+
+```tsx
+import { BrowserRouter } from 'react-router-dom';
+import { PageRouter } from '@bloomneo/uikit/router';
+
+const pages = import.meta.glob(['./features/*/pages/**/*.{tsx,jsx}', '!**/_*.{tsx,jsx}', '!**/_*/**']);
+
+<BrowserRouter>
+  <PageRouter pages={pages} layouts={layouts} onError={reportError} />
+</BrowserRouter>
+```
+
+- `index.tsx` → the folder's URL; `[id].tsx` → `:id`; `[...path].tsx` → `*`;
+  `features/main/` → `/`; files or folders starting with `_` are not routes.
+- `routeBase={{ billing: '/account' }}` gives a feature another URL prefix.
+- Every page gets a Suspense boundary and the error boundary; a 404 is built in.
+- Needs `react-router-dom` (optional peer dependency).
+
+## Data from route contracts (`@bloomneo/uikit/data`)
+
+When a route has a contract (`defineRoute` from `@bloomneo/bloom`), read and
+write it with these hooks instead of `useEffect` + fetch or `useApi`:
+
+```tsx
+import { createClient } from '@bloomneo/bloom';
+import { useQuery, useMutation } from '@bloomneo/uikit/data';
+
+const api = createClient({ baseUrl: import.meta.env.VITE_API_URL, getToken });
+
+const { data, loading, error, refetch } = useQuery(api, listInvoices, { query: { page } });
+const save = useMutation(api, createInvoice);
+await save.mutate({ body: { total } });
+```
+
+- `data` is typed from the contract's `response` schema.
+- `useQuery` refetches when `input` changes by value; `{ enabled: false }` waits.
+- Only the latest request writes state, so a slow earlier answer can't win.
+
 ## Component decision tree
 
 | Need | Use | Not |
 |---|---|---|
+| Signed-in app layout (sidebar + header) | `AppShell` | a hand-rolled sidebar |
 | Centered modal | `Dialog` | — |
 | Slide-in panel | `Sheet` with `side` prop | No `Drawer` component exists — use `Sheet side="right"` |
 | Text-only hint on hover | `Tooltip` | — |
-| Rich preview on hover | `HoverCard` | — |
 | Interactive content, click-triggered | `Popover` | — |
 | Static option list in a form | `Select` | — |
 | Searchable/clearable select | `Combobox` | — |
@@ -113,8 +156,7 @@ export default function RootLayout({ children }) {
 | Raw HTML table for custom layouts | `Table` | `DataTable` |
 | No data exists | `EmptyState` | a loading placeholder |
 | Data is loading | `<div className="h-N animate-pulse rounded-md bg-muted" />` | `EmptyState` |
-| Label + error + a11y input wrapper | `FormField` | `FormController` |
-| react-hook-form controller (legacy) | `FormController` (only with `useForm`) | — |
+| Label + error + a11y input wrapper | `FormField` | a hand-rolled label |
 
 ## Prop conventions
 
@@ -168,5 +210,5 @@ import { Table as TableIcon } from 'lucide-react';
 
 These components require `"use client"` at the top of the file in Next.js App Router:
 
-Dialog, Sheet, Popover, Tooltip, HoverCard, DropdownMenu, ConfirmDialog,
-Toast / ToastProvider, Command / CommandDialog, Combobox, Tabs, ThemeProvider.
+Dialog, Sheet, Popover, Tooltip, DropdownMenu, ConfirmDialog,
+Toast / ToastProvider, Combobox, Tabs, AppShell, ThemeProvider.

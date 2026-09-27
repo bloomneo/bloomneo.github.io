@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Philosophy — Bloom Developer</title>
-  <meta name="description" content="The founding manifesto behind Bloomneo — why we build the way we build." />
+  <meta name="description" content="Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. The three facets, the three tiers and the principles behind them." />
   <link rel="stylesheet" href="../assets/style.css" />
   <script>
     /* Applied before paint: reading the stored choice after the stylesheet has
@@ -63,126 +63,171 @@
     <div class="hero-bloom hero-bloom-b"></div>
     <div class="hero-grid"></div>
   </div>
-  <div class="hero-badge">Founding Manifesto</div>
-  <h1>Why we build<br/>the way we build</h1>
-  <p>Bloomneo builds developer tools for a world where most code is generated — a backend toolkit, a component library, and the framework that composes them into one application.</p>
+  <div class="hero-badge">Philosophy</div>
+  <h1>Safe, consistent,<br/>maintainable</h1>
+  <p>Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes.</p>
 </section>
 
 <div class="page-wrap" style="padding-top:0;">
 
-  <!-- ── WHAT BLOOM IS FOR ── -->
+  <!-- ── THE PROBLEM ── -->
   <div class="section">
-    <div class="section-label">Vision</div>
-    <h2>A TypeScript full-stack framework with four jobs: stay readable, keep the frontend
-        and backend apart, run on every platform, and keep an AI agent inside the
-        guardrails.</h2>
-    <p>An agent can write a working feature in a minute. The slow part is everything
-       after: reading it back, working out whether it runs on the server or the client,
-       checking it did not quietly skip a permission check, and finding out whether it
-       also works on the phone build.</p>
-    <p style="margin-top:1rem;">Those four jobs are four ways of shortening that. Each one
-       below is a decision we made once, so that nobody — person or agent — has to make it
-       again on every file.</p>
+    <div class="section-label">The problem</div>
+    <h2>Agents write more code than anyone can read.</h2>
+    <p>In business apps the costliest bugs are silent. A route that skips the permission check. A query that shows one customer another customer's data. Nothing crashes, so nothing looks wrong.</p>
+    <p style="margin-top:1rem;">Tests written by the same agent that wrote the code don't catch these. Reviewers miss them, because there is too much to read. Documentation doesn't prevent them either: it is read once, at the start, and the mistake happens later, mid-file.</p>
+    <p style="margin-top:1rem;">So the rules that matter can't live in a guide. They have to live somewhere that says no.</p>
   </div>
 
+  <!-- ── THREE FACETS ── -->
   <div class="section">
-    <div class="section-label">How each one holds</div>
-    <div class="card-grid">
+    <div class="section-label">Three facets</div>
+    <h2>What we promise, and how it holds.</h2>
+    <div class="card-grid card-grid-3" style="margin-top:1.25rem;">
       <div class="card">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
-        <h3>Where a file lives is what it does</h3>
-        <p>A database call under <code>src/api/</code> runs on the server. There is no second reading of that, and no directive to trace up a component tree — a reviewer answers “where does this run?” by looking at the path. The question that used to cost the most is the one the folder already answered.</p>
+        <h3>Safe</h3>
+        <p><strong>Trust code you didn't write.</strong></p>
+        <p style="margin-top:0.5rem;">The rules are enforced by the compiler, the database and <code>bloom check</code> — not by documentation. A contract without an auth decision is a type error. A tenant table without row-level security fails the check. A query with no tenant context gets no rows.</p>
       </div>
       <div class="card">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
         </div>
-        <h3>The API is a real API</h3>
-        <p>The frontend calls the backend over HTTP, exactly like any other client. So either side can be rewritten, deployed or scaled without touching the other, and the endpoints you already have are the ones a phone app or a partner integration uses. Frameworks that blur this line spend the boundary to buy terser code.</p>
+        <h3>Consistent</h3>
+        <p><strong>One way to do each thing.</strong></p>
+        <p style="margin-top:0.5rem;">Proven patterns, chosen for you and enforced. There is no second way to send email, run a job or pick a colour. When there is only one way, every file reads like the last one — for the person reviewing it and for the agent writing the next.</p>
       </div>
       <div class="card">
         <div class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
-        <h3>One build, wrapped four ways</h3>
-        <p>Electron and Capacitor wrap the same web build against the same API — browser, desktop, iOS and Android out of one source tree, rather than four projects that resemble each other on Monday and have drifted by Friday.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3>Conventions decide, the compiler checks</h3>
-        <p>An agent is fast, confident and occasionally wrong, so the aim is to leave it as little to guess as possible. Conventions settle what would otherwise be a choice: a file’s location is its route, one pattern instantiates every module. What it can still get wrong is caught early — a wrong path is a compile error, an ungated route warns at boot.</p>
+        <h3>Maintainable</h3>
+        <p><strong>Stays simple as it grows.</strong></p>
+        <p style="margin-top:0.5rem;">Features are isolated behind contracts, so changing one doesn't mean reading all of them. Fixes reach existing apps through packages, not copied templates: the API router and the page router live in AppKit and UIKit, so a fix ships with an update instead of a diff in every app.</p>
       </div>
     </div>
   </div>
 
+  <!-- ── THREE TIERS ── -->
   <div class="section">
-    <div class="section-label">Design principles</div>
+    <div class="section-label">Three tiers</div>
+    <h2>Deep where the guarantees live. Thin everywhere else.</h2>
+    <div class="card-grid card-grid-3" style="margin-top:1.25rem;">
+      <div class="card">
+        <div class="card-tag">Tier 1</div>
+        <h3>Guarantees</h3>
+        <p>The reason Bloomneo exists. Owned, deep and checked.</p>
+        <ul style="margin-top:0.75rem; padding-left:1.1rem; font-size:0.875rem; color:var(--muted); line-height:1.7;">
+          <li>Route contracts and a typed client, declared once</li>
+          <li>An auth decision on every route</li>
+          <li>Postgres row-level security with automatic tenant context</li>
+          <li>One error format</li>
+          <li>An audit log; every tenant bypass named and logged</li>
+          <li><code>bloom check</code>, with JSON for CI and agents</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-tag">Tier 2</div>
+        <h3>Sanctioned capabilities</h3>
+        <p>Complete but thin. One way each, the same <code>get()</code> pattern. Jobs and cache keys carry the tenant automatically.</p>
+        <ul style="margin-top:0.75rem; padding-left:1.1rem; font-size:0.875rem; color:var(--muted); line-height:1.7;">
+          <li>Auth</li>
+          <li>Jobs — memory in development, Postgres in production</li>
+          <li>Email — console, SMTP or Resend</li>
+          <li>Storage — local or any S3-compatible service</li>
+          <li>Cache — memory, Redis optional</li>
+          <li>Logging — structured JSON with request IDs</li>
+          <li>Rate limiting</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-tag">Tier 3</div>
+        <h3>What people see</h3>
+        <p>The parts you start from and look at every day.</p>
+        <ul style="margin-top:0.75rem; padding-left:1.1rem; font-size:0.875rem; color:var(--muted); line-height:1.7;">
+          <li>One starter: sign-in, admin console, audit log, <code>AppShell</code></li>
+          <li>Curated UIKit components for business apps</li>
+          <li><code>AGENTS.md</code> and <code>llms.txt</code> generated from your contracts by <code>bloom manifest</code></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:1.25rem;">Postgres is the only service production needs. Redis and S3 are optional upgrades.</p>
+  </div>
+
+  <!-- ── PRINCIPLES ── -->
+  <div class="section">
+    <div class="section-label">Principles</div>
     <h2>How we make decisions</h2>
     <div class="card-grid" style="margin-top:1.25rem;">
       <div class="card">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <h3>Convention over configuration</h3>
-        <p>If the right choice is obvious, it shouldn't require configuration. FBCA auto-discovers features. AppKit auto-scales. Routes auto-mount.</p>
+        <h3>Curate, don't invent</h3>
+        <p>The good patterns already exist — in Laravel, Rails, Supabase, tRPC, shadcn. We pick the proven one and make it the only way. Row-level security for tenancy, contracts for routes, tokens for colour.</p>
       </div>
       <div class="card">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
-        <h3>One pattern, everywhere</h3>
-        <p><code>xxxClass.get()</code> is the only way to instantiate any AppKit module. No constructors, no factories, no special cases.</p>
+        <h3>Enforce, don't document</h3>
+        <p>A rule that matters is a compile error, a database rule or a failed check. A rule that lives only in prose gets bypassed at the rate the codebase grows.</p>
       </div>
       <div class="card">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
         </div>
-        <h3>Start simple, scale naturally</h3>
-        <p>Memory → Redis. Local → S3. Console → Resend. Every module upgrades by setting one env var. No code changes ever.</p>
+        <h3>Named escape hatches</h3>
+        <p>Every rule can be bypassed — only by name, and it's logged. Cross-tenant work is <code>database.bypass('reason', fn)</code>; a public route says <code>auth: 'public'</code>. Searching for the name finds every exception.</p>
       </div>
       <div class="card">
         <div class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="9" y1="20" x2="15" y2="20"/></svg>
         </div>
-        <h3>Prefer a type to a document</h3>
-        <p>Docs are read during research; mistakes happen mid-sentence. When a rule keeps being broken we move it out of prose and into the type system. Routes are a generated union, not a list in a guide.</p>
+        <h3>Standards over inventions</h3>
+        <p>TypeScript, HTTP, Postgres, React. Schemas are any Standard Schema library; the starter uses Zod. What you learn here is useful everywhere else.</p>
       </div>
+    </div>
+    <div class="manifesto-block" style="margin-top:1.5rem;">
+      <p><strong>The rule for every feature:</strong> does it make an app safer, more consistent or more maintainable, for people and agents alike? If not, it doesn't go in.</p>
     </div>
   </div>
 
-  <!-- ── WHAT WE AVOID ── -->
+  <!-- ── WHAT WE LEFT OUT ── -->
   <div class="section">
-    <div class="section-label">What we refuse to build</div>
+    <div class="section-label">What we left out</div>
+    <h2>6.0 removed the second ways.</h2>
+    <p style="margin-top:0.5rem;">Every removal has a named replacement in each package's <code>MIGRATION-6.md</code>.</p>
     <div class="avoids-grid" style="margin-top:1rem;">
       <div class="avoid-item">
         <span class="avoid-x">✕</span>
         <div>
-          <strong>Bloat</strong>
-          <p>No heavy dependencies. No features that don't earn their weight.</p>
+          <strong>Extra backends</strong>
+          <p>No event bus, no Mongoose adapter, no per-organisation databases, no extra logger transports. Tenants are rows in one Postgres database.</p>
         </div>
       </div>
       <div class="avoid-item">
         <span class="avoid-x">✕</span>
         <div>
-          <strong>AI overpromises</strong>
-          <p>We don't claim agents write perfect code — they do not, and documentation alone has never fixed that. We make the wrong version fail immediately instead.</p>
+          <strong>Copied template logic</strong>
+          <p>The routers moved out of the app and into the packages. The frozen legacy templates and <code>--legacy</code> are gone.</p>
         </div>
       </div>
       <div class="avoid-item">
         <span class="avoid-x">✕</span>
         <div>
-          <strong>Breaking changes without notice</strong>
-          <p>Semver is a contract. We version, document, and migrate. Always.</p>
+          <strong>Code generators</strong>
+          <p>No <code>appkit generate</code>, no <code>uikit generate</code>. Features are files; you create them.</p>
+        </div>
+      </div>
+      <div class="avoid-item">
+        <span class="avoid-x">✕</span>
+        <div>
+          <strong>The long tail</strong>
+          <p>No utility grab-bag, no theme bundling, no components nobody used. What's left is what business apps actually use.</p>
         </div>
       </div>
     </div>
@@ -192,30 +237,15 @@
   <div class="section">
     <div class="section-label">Where we are the wrong choice</div>
     <h2>This is not for everyone</h2>
-    <p style="margin-top:1rem;">If your team is large enough that ecosystem age and hiring pool matter
-    more than the shape of the code, use Laravel or NestJS. They have a decade of answers we do not, and
-    that is worth more to you than anything on this page.</p>
-    <p style="margin-top:1rem;">If you are shipping one page that will stay one page, a real
-    client/server boundary costs more than it returns. Server actions will be less code, and they will
-    stay less code. <strong>We are built for the app that grows a second client — and we charge you for
-    that boundary on the first day, not the day you need it.</strong></p>
-  </div>
-
-  <!-- ── CLOSING THESIS ── -->
-  <div class="section">
-    <div class="section-label">The one decision</div>
-    <h2>Keep the boundary real</h2>
-    <p style="margin-top:1rem;">Server-side frameworks have spent a decade dissolving the line between client and server, and they got something real for it — code that reads as one program, and less of it. We went the other way, and everything on this page is downstream of that.</p>
-    <p style="margin-top:1rem;">Because the boundary is real, the API is a real API — callable by a phone, a partner, a scheduled job. Because it is real, the web build is a real client, and bundles unchanged into desktop and mobile. Because it is real, a reviewer can tell where a line runs by where it lives.</p>
-    <p style="margin-top:1rem;">Reviewability, reach and structural safety are not three features we shipped. <strong>They are three consequences of one decision we refused to reverse.</strong></p>
+    <p style="margin-top:1rem;">Bloomneo is for business apps: accounts, roles, customers whose data must stay apart. If you are building a content site or a small tool with one kind of user, most of these guarantees are weight you don't need.</p>
   </div>
 
   <div class="section">
     <div class="section-label">Our commitment</div>
     <div class="manifesto-block">
-      <p>Conventions carry leverage in both directions. When one is right, every app built on Bloom is safer for it. When one is wrong, every app inherits the mistake — so the bar for an API decision here is higher than for an ordinary library, and we hold ourselves to it in public.</p>
+      <p>A framework's choices carry leverage in both directions. When one is right, every app built on it is safer. When one is wrong, every app inherits the mistake — so we keep the surface small enough for one person to guarantee.</p>
       <p>Where we fall short of this page, we will say so before you find it. <strong>Loud when wrong applies to us too.</strong></p>
-      <p class="manifesto-sign">One team. Every surface.<br/>Code you can vouch for.</p>
+      <p class="manifesto-sign">Safe. Consistent. Maintainable.<br/>However much of the code AI writes.</p>
     </div>
     <div class="btn-row" style="justify-content:flex-start; margin-top:2rem;">
       <a href="https://github.com/bloomneo" target="_blank" class="btn btn-primary">Join us on GitHub →</a>
@@ -223,9 +253,7 @@
     </div>
   </div>
 
-
 </div>
-
 <footer>
   <p>© 2026 Bloomneo &nbsp;·&nbsp; <a href="https://github.com/bloomneo" target="_blank">GitHub</a> &nbsp;·&nbsp; <a href="https://www.npmjs.com/org/bloomneo" target="_blank">npm</a></p>
 </footer>

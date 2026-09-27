@@ -7,7 +7,7 @@
 
 ## What this package is
 
-`@bloomneo/appkit` is a Node.js backend toolkit with **14 integrated modules**
+`@bloomneo/appkit` is a Node.js backend toolkit with **12 integrated modules**
 that share one canonical pattern: every module exports a `xxxClass` namespace
 object with a `.get()` factory. There is exactly one way to obtain each module
 and exactly one way to use it.
@@ -42,22 +42,20 @@ Both work. The subpath form is unusual for AppKit (most users want
 multiple modules in the same file) but it tree-shakes slightly better.
 **Don't mix the two styles in the same file.**
 
-## The 14 modules at a glance
+## The 12 modules at a glance
 
 | Module | Import | Purpose |
 |---|---|---|
-| `authClass` | `from '@bloomneo/appkit/auth'` | JWT tokens, role.level permissions, middleware |
-| `databaseClass` | `from '@bloomneo/appkit/database'` | Prisma/Mongoose with multi-tenant filtering |
-| `securityClass` | `from '@bloomneo/appkit/security'` | CSRF, rate limiting, encryption, sanitization |
+| `authClass` | `from '@bloomneo/appkit/auth'` | JWT tokens, role.level hierarchy, middleware |
+| `databaseClass` | `from '@bloomneo/appkit/database'` | Prisma with multi-tenant filtering |
+| `securityClass` | `from '@bloomneo/appkit/security'` | Rate limiting, AES-256-GCM encryption |
 | `errorClass` | `from '@bloomneo/appkit/error'` | HTTP errors with semantic types |
 | `cacheClass` | `from '@bloomneo/appkit/cache'` | Memory → Redis auto-scaling |
-| `storageClass` | `from '@bloomneo/appkit/storage'` | Local → S3/R2 auto-scaling |
-| `queueClass` | `from '@bloomneo/appkit/queue'` | Memory → Redis → DB scaling |
+| `storageClass` | `from '@bloomneo/appkit/storage'` | Local → S3 (R2 / MinIO via `S3_ENDPOINT`) |
+| `queueClass` | `from '@bloomneo/appkit/queue'` | Memory → Database (Postgres) jobs |
 | `emailClass` | `from '@bloomneo/appkit/email'` | Console → SMTP → Resend |
-| `eventClass` | `from '@bloomneo/appkit/event'` | Memory → Redis pub/sub |
-| `loggerClass` | `from '@bloomneo/appkit/logger'` | Multi-transport, auto-scaling |
+| `loggerClass` | `from '@bloomneo/appkit/logger'` | Structured logs to console + rotating file |
 | `configClass` | `from '@bloomneo/appkit/config'` | Environment-driven config |
-| `utilClass` | `from '@bloomneo/appkit/util'` | Safe property access, debounce, chunk |
 | `mcpClass` | `from '@bloomneo/appkit/mcp'` | Your app as an MCP server for AI agents |
 | `verifyClass` | `from '@bloomneo/appkit/verify'` | Proves the app doesn't leak across tenants |
 
@@ -72,20 +70,18 @@ Every file path below ships inside the npm tarball at `node_modules/@bloomneo/ap
 |---|---|
 | Authenticate a user with password + JWT | [`examples/auth.ts`](./examples/auth.ts) |
 | Protect a route by login | [`examples/auth.ts`](./examples/auth.ts) → [`cookbook/auth-protected-crud.ts`](./cookbook/auth-protected-crud.ts) |
-| Protect a route by role or permission | [`cookbook/auth-protected-crud.ts`](./cookbook/auth-protected-crud.ts) |
+| Protect a route by role | [`cookbook/auth-protected-crud.ts`](./cookbook/auth-protected-crud.ts) |
 | Issue and verify API keys (service-to-service) | [`cookbook/api-key-service.ts`](./cookbook/api-key-service.ts) |
 | Query a tenant-aware database | [`examples/database.ts`](./examples/database.ts) |
-| Build a multi-tenant SaaS (auth + db + org scoping) | [`cookbook/multi-tenant-saas.ts`](./cookbook/multi-tenant-saas.ts) |
+| Build a multi-tenant SaaS (auth + db + tenant scoping) | [`cookbook/multi-tenant-saas.ts`](./cookbook/multi-tenant-saas.ts) |
 | Upload + process files in the background | [`cookbook/file-upload-pipeline.ts`](./cookbook/file-upload-pipeline.ts) |
-| Real-time pub/sub across processes | [`cookbook/real-time-chat.ts`](./cookbook/real-time-chat.ts) |
 | Send email (dev → SMTP → Resend) | [`examples/email.ts`](./examples/email.ts) |
 | Cache DB queries (memory → Redis) | [`examples/cache.ts`](./examples/cache.ts) |
 | Background jobs with retries | [`examples/queue.ts`](./examples/queue.ts) |
 | Structured logging with components | [`examples/logger.ts`](./examples/logger.ts) |
 | Type-safe env vars | [`examples/config.ts`](./examples/config.ts) |
-| Rate limit / CSRF / crypto / sanitize | [`examples/security.ts`](./examples/security.ts) |
+| Rate limit / encrypt fields | [`examples/security.ts`](./examples/security.ts) |
 | Error-handling middleware | [`examples/error.ts`](./examples/error.ts) |
-| Small helpers (uuid, chunk, debounce, slugify) | [`examples/util.ts`](./examples/util.ts) |
 
 ## Environment variables
 
@@ -96,14 +92,13 @@ Required for production:
 ```bash
 BLOOM_AUTH_SECRET=<min 32 chars>          # JWT signing key
 DATABASE_URL=postgresql://...              # any Prisma-supported URL
-BLOOM_SECURITY_CSRF_SECRET=<min 32 chars>  # CSRF protection
-BLOOM_SECURITY_ENCRYPTION_KEY=<64 hex>     # AES-256-GCM key
+BLOOM_SECURITY_ENCRYPTION_KEY=<64 hex>     # AES-256-GCM key (if you encrypt fields)
 ```
 
 Optional (auto-scaling kicks in when set):
 
 ```bash
-REDIS_URL=redis://...                  # → distributed cache + queue
+REDIS_URL=redis://...                  # → distributed cache
 AWS_S3_BUCKET=...                      # → cloud storage
 RESEND_API_KEY=re_...                  # → professional email
 BLOOM_DB_TENANT=auto                   # → multi-tenant mode
@@ -138,9 +133,11 @@ BLOOM_DB_TENANT=auto                   # → multi-tenant mode
   It throws in tenant mode because it cannot prove a tenant was applied. Use
   `database.tenant(req, db => ...)`, or `database.bypass('reason', db => ...)`
   when crossing tenants deliberately. Single-tenant apps keep using `get()`.
+  The tenant comes only from `req.user.tenantId` (the login token); headers,
+  route params and subdomains are ignored.
 - **Never hand-roll rate limiting.** Use `security.requests(maxRequests, windowMs)`.
 - **Never write a custom file-upload-to-S3 wrapper.** `storage.put()` /
-  `storage.get()` / `storage.url()` handle local + S3 + R2 with the same API.
+  `storage.get()` / `storage.url()` handle local + S3 (and S3-compatible endpoints) with the same API.
 - **Never read `process.env.X` directly** in business code. Go through
   `config.get('section.key')` so the value is validated and typed.
 - **Never `throw new Error(...)` in a route handler.** Use `error.badRequest(...)`,
@@ -150,31 +147,36 @@ BLOOM_DB_TENANT=auto                   # → multi-tenant mode
   `admin.tenant` and must not see each other's rows — spread
   `auth.scopedWhere(req)` into the query.
 
-## Multi-tenant apps — matrix mode (4.2.0+)
+## Multi-tenant apps
 
-If the app has more than one level of tenancy, set both axes and get a lattice
-instead of a ladder:
+Roles are one linear 9-level ladder (`BLOOM_AUTH_ROLES` to customise). Matrix
+mode (`BLOOM_AUTH_SCOPES` / `BLOOM_AUTH_TIERS`), the permissions model and the
+PII helpers were removed in 6.0.
 
-```bash
-BLOOM_AUTH_SCOPES="client,tenant,org,system"   # reach,      low → high
-BLOOM_AUTH_TIERS="user,moderator,admin"        # capability, low → high
-```
-
-`role` IS the tier, `level` IS the scope — same wire format. A role satisfies a
-requirement only when **both** axes are high enough, so `moderator.system` no
-longer inherits `admin.tenant`'s delete. Gate destructive routes at
-`admin.<scope>` and the "moderators never delete" rule stops needing a
-per-route workaround.
-
-- Set **both** vars or neither. One alone throws.
-- Leave both unset → linear mode, the 9-level ladder, nothing changes.
-- `auth.roleParts()` / `requireTier()` / `requireScope()` only work in matrix mode.
-- Put `tenantId` in the token at login; read it back with `auth.scopedWhere(req)`.
-- Mask personal data for non-admins: `if (!auth.canSeePII(user)) auth.maskPII(v, { as: 'email' })`.
+- Put `tenantId` in the token at login; read it back with `auth.scopedWhere(req)`
+  or let `database.tenant(req, fn)` apply it.
+- **Prefer `BLOOM_DB_TENANT=rls`** for multi-tenant apps on Postgres: apply
+  `database.rlsPolicyStatements({ table })` to every tenant table and mount
+  `database.context()` after `auth.requireLoginToken()`. The database then
+  refuses cross-tenant rows even where code forgets a filter.
+- **Never return a query out of `database.tenant(req, fn)` un-awaited from
+  somewhere else** — write `db => db.x.findMany()` (fine: appkit awaits it
+  inside the tenant context), not code that stores the query and awaits it
+  after `tenant()` returns.
+- Decide which fields a role may see in the app's own serializer.
 - **Gate CI on `verifyClass`.** It generates the cross-tenant attack matrix
   from the app itself — no per-endpoint tests to write. `report.ok` is true
   only when checks ran and nothing was skipped, so an incomplete run fails
   rather than going green.
+
+## Route contracts on the server (6.0)
+
+Declare routes with `defineRoute()` from `@bloomneo/bloom` and serve them with
+`route(contract, handler)` from `@bloomneo/appkit/server`. The contract's
+`auth`, tenant scope and schemas are applied for you — don't add
+`requireLoginToken()`, `database.context()` or manual validation to a contract
+route. Mount the app's API with `createApiRouter({ featuresDir })` instead of
+copying an api-router into the app.
 
 ## MCP — exposing your app to AI agents
 
@@ -239,26 +241,14 @@ app.use(error.handleErrors());
   alone. Never chain `requireUserRoles` after `requireApiToken` — API tokens
   don't have user roles.
 
-## CLI
+## Scaffolding
 
-`@bloomneo/appkit` ships a CLI for scaffolding backend projects:
-
-```bash
-appkit generate app myproject       # full backend scaffold
-cd myproject && npm run dev:api     # → http://localhost:3000
-
-appkit generate feature product      # basic feature (route + service + types)
-appkit generate feature order --db   # database-enabled feature
-appkit generate feature user         # full auth system with 9-role hierarchy
-```
-
-For a downstream consumer building with `@bloomneo/bloom`, the bloom CLI
-handles scaffolding instead — appkit's CLI is for users who only want the
-backend, no frontend.
+appkit has no CLI. To start a project, use `bloom create <name>` from
+`@bloomneo/bloom`, which scaffolds the backend with appkit already wired.
 
 ## Migration notes
 
-**Current release: 5.1.2.** Logging fixes: `minimal` scope renders metadata inline as `key=value` instead of discarding it, the Prisma client probe no longer reports a failure per candidate path it walks, and the env-var format check no longer warns about the OS's own variables.
+**Current release: 6.0.0-alpha.0.** Pre-release of 6.0; 5.1.4 is the stable line. Security and correctness fixes: tenant mode on Prisma works again (`$use` was removed in Prisma 6.14; scoping now uses `$extends` and forces writes into the caller's tenant), `auth.scopedWhere()` throws instead of returning `{}` when the token has no `tenantId` claim, each `security.requests()` limiter counts separately, and `verifyClass` refuses non-local targets and sends DELETE probes only with `allowDestructive: true`.
 See [`CHANGELOG.md`](./CHANGELOG.md) for the complete migration tables.
 
 **5.0.0 — the one breaking change that matters.** In multi-tenant mode
@@ -273,17 +263,21 @@ unscoped. That is the point of the major, not a side effect.
 
 Headline renames you will hit:
 - **From 1.5.x or earlier:** `auth.user()` → `auth.getUser(req)`,
-  `auth.can()` → `auth.hasPermission()`, `security.csrf()` → `security.forms()`.
+  `auth.can()` → `auth.hasPermission()` (removed in 6.0), `security.csrf()` → `security.forms()` (removed in 6.0).
 - **Also in 4.0.0:** every stateful module's teardown is now
   `xxxClass.disconnectAll()` — the old `shutdown()` and class-level `clear()`
   are removed. `databaseClass.disconnect()` → `databaseClass.disconnectAll()`.
 - **Error handling:** every typed error now extends `AppKitError`
   (`import { AppKitError } from '@bloomneo/appkit'`) so `catch (err) { if (err instanceof AppKitError) ... }` matches every module.
+  **As of 6.0 every module throws only `AppKitError` subclasses** (`AuthError`,
+  `ConfigError`, `QueueError`, `StorageError`, `EmailError`, `VerifyError`, …)
+  with a stable `err.code` — never a plain `Error` — so do not duck-type
+  appkit errors by message prefix.
 
-Everything added in 4.1 → 5.1 is additive: `mcpClass`, `verifyClass`, matrix
-mode (`BLOOM_AUTH_SCOPES` + `BLOOM_AUTH_TIERS`), `tenantId`/`clientId` token
-claims, `auth.scopedWhere()`, `auth.maskPII()`, and `queue.repeat()`. None
-requires a change to existing code.
+Everything added in 4.1 → 5.1 was additive: `mcpClass`, `verifyClass`,
+`tenantId`/`clientId` token claims, `auth.scopedWhere()` and `queue.repeat()`.
+**6.0 removes** features no production app used; see
+[`MIGRATION-6.md`](./MIGRATION-6.md) for the list and replacements.
 
 ## Where to look next
 
