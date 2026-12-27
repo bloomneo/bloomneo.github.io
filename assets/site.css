@@ -434,3 +434,6 @@ td:first-child code { white-space: nowrap; }
 code.nb { white-space: nowrap; }
 @media (min-width: 761px) { .bar-in { width: calc(100% - 2.5rem); } }
 @media (min-width: 761px) { .bento .bleed { display: flex; flex-direction: column; padding-bottom: 0; } .bento .bleed .pic { flex: 1; } .bento .bleed .pic img { height: 100%; object-fit: cover; object-position: 0 0; } }
+.brand { white-space: nowrap; }
+.brand i { font-style: normal; font-weight: 500; opacity: 0.72; }
+@media (max-width: 350px) { .brand i { display: none; } }

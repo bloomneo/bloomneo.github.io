@@ -87,7 +87,7 @@ function frame({ slug, title, description, body, ld = [] }) {
 <meta name="description" content="${description}">
 ${slug === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Bloomneo">
+<meta property="og:site_name" content="Bloomneo Framework">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${url}">
@@ -106,7 +106,7 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="bar"><div class="bar-in">
-<a class="brand" href="${home}">${LOGO}Bloomneo</a>
+<a class="brand" href="${home}">${LOGO}<span>Bloomneo <i>Framework</i></span></a>
 <nav aria-label="Pages">${PAGES.map(([s, n]) => `<a href="${up}${s}/"${s === slug ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a href="https://github.com/bloomneo">GitHub</a></nav>
 <button class="icon-btn" id="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
 <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
