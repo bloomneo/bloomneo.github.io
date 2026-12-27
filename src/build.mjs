@@ -202,7 +202,7 @@ const DOCS = {
   bloom: {
     title: 'Bloom: one codebase for web, desktop and phone',
     description: 'Creates business apps for web, desktop and phone from one codebase, and checks that they stay safe: every route says who may call it, and every customer’s data stays apart.',
-    h1: 'One project. Every screen.', art: 1, on: 'on-pine',
+    h1: 'Build it once.<br>Ship it to web, desktop and phone.', art: 1, on: 'on-pine',
     p: 'Bloom creates a business app on AppKit and UIKit, then keeps it honest. One command fails when a route has no auth decision or a customer’s table is not protected.',
     cmd: `npx @bloomneo/bloom${TAG} create my-app`, agent: 'bloom/llms.txt',
   },
