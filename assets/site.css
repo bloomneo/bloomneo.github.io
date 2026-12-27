@@ -432,5 +432,5 @@ td:first-child code { white-space: nowrap; }
 .copy.agent { font-family: var(--sans); }
 .docs h2 code, .docs h3 code { padding: 0; background: none; font-size: .86em; letter-spacing: -.04em; }
 code.nb { white-space: nowrap; }
-.bar-in { max-width: none; }
+@media (min-width: 761px) { .bar-in { width: calc(100% - 2.5rem); } }
 @media (min-width: 761px) { .bento .bleed { display: flex; flex-direction: column; padding-bottom: 0; } .bento .bleed .pic { flex: 1; } .bento .bleed .pic img { height: 100%; object-fit: cover; object-position: 0 0; } }

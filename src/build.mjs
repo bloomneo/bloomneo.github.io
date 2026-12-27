@@ -94,7 +94,7 @@ ${slug === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canoni
 <meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bloomneo: let AI write the app, keep it right for years">
+<meta property="og:image:alt" content="Bloomneo: designed for AI to write, built for you to control">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${up}assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -186,7 +186,7 @@ const org = { '@type': 'Organization', name: 'Bloomneo', url: 'https://dev.bloom
 
 const home = code(fill(read('home.html'), ''));
 save('', {
-  title: 'Bloomneo: let AI write the app, keep it right for years',
+  title: 'Bloomneo: designed for AI to write, built for you to control',
   description: 'An open framework for business apps on web, desktop and phone, from one codebase. AI writes freely, and the rules that matter are checked by the compiler, the database and one command.',
   body: home,
   ld: [{ '@context': 'https://schema.org', ...org }, faqLd(home)],
@@ -207,9 +207,9 @@ const DOCS = {
     cmd: `npx @bloomneo/bloom${TAG} create my-app`, agent: 'bloom/llms.txt',
   },
   appkit: {
-    title: 'AppKit: the backend parts that must not vary',
+    title: 'AppKit: the building blocks of every business app',
     description: 'Sign-in, keeping customers apart, errors, logs, jobs, email and files for a Node.js business app. AI writes the app; AppKit keeps these the same in every one.',
-    h1: 'The backend parts that must not vary', art: 4, on: 'on-c4',
+    h1: 'The building blocks of every business app', art: 4, on: 'on-c4',
     p: 'AI writes the app. AppKit keeps the parts that have to be right the same in every one: sign-in, keeping customers apart, errors, logs, jobs, email and files.',
     cmd: `npm install @bloomneo/appkit${TAG}`, agent: 'appkit/llms.txt',
   },
