@@ -1,276 +1,114 @@
 <!DOCTYPE html>
+<!-- Built by src/build.mjs. Edit src/, then run it. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Philosophy — Bloom Developer</title>
-  <meta name="description" content="Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. What it promises, who it is for, and the principles behind it." />
-  <link rel="stylesheet" href="../assets/style.css" />
-  <script>
-    /* Applied before paint: reading the stored choice after the stylesheet has
-       painted is what produces the flash of the wrong theme on reload. With no
-       stored choice no attribute is set, and the sheet's default — light —
-       stands. */
-    (function () {
-      try {
-        var t = localStorage.getItem('bloom-theme');
-        if (t === 'light' || t === 'dark') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
-      } catch (e) { /* private mode: fall through to the OS preference */ }
-    })();
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philosophy: why Bloomneo says no</title>
+<meta name="description" content="AI writes more code than anyone can read. What Bloomneo promises, who it is for, how we decide what goes in, and who should use something else.">
+<link rel="canonical" href="https://dev.bloomneo.com/philosophy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloomneo">
+<meta property="og:title" content="Philosophy: why Bloomneo says no">
+<meta property="og:description" content="AI writes more code than anyone can read. What Bloomneo promises, who it is for, how we decide what goes in, and who should use something else.">
+<meta property="og:url" content="https://dev.bloomneo.com/philosophy/">
+<meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bloomneo: let AI write the app, keep it right for years">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('bloom-theme');if(t==='dark')document.documentElement.dataset.theme=t;var h=sessionStorage.getItem('bloom-hue');if(h){var s=document.documentElement.style;s.setProperty('--brand-h',+h);s.setProperty('--brand-c',h==='272'?.2:.165)}}catch(e){}</script>
+<script src="../assets/site.js" defer></script>
 
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="bar-in">
+<a class="brand" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 76)" class="f1"><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(-40) scale(.68)" fill-opacity=".72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(40) scale(.68)" fill-opacity=".72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="scale(.94)"/></g><circle cx="50" cy="86" r="5.5" fill="currentColor"/></svg>Bloomneo</a>
+<nav aria-label="Pages"><a href="../bloom/">Bloom</a><a href="../appkit/">AppKit</a><a href="../uikit/">UIKit</a><a href="../philosophy/" aria-current="page">Philosophy</a><a href="https://github.com/bloomneo">GitHub</a></nav>
+<button class="icon-btn" id="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+<button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<main id="main">
+<div class="hero hero-doc on-c1">
+<div class="hero-text"><h1>Something has to say no</h1><p>AI writes most of the code now. This is what we think a framework is for when it does.</p></div>
+<div class="art-box"><svg class="art" aria-hidden="true" viewBox="0 0 50 60" preserveAspectRatio="xMidYMid slice"><g transform="translate(0 0)"><g class="tile" style="--t:0"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(10 0)"><g class="tile" style="--t:1"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(20 0)"><g class="tile" style="--t:2"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(30 0)"><g class="tile" style="--t:3"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(40 0)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(0 10)"><g class="tile" style="--t:1"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(10 10)"><g class="tile" style="--t:2"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(20 10)"><g class="tile" style="--t:3"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(30 10)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(40 10)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(0 20)"><g class="tile" style="--t:2"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(10 20)"><g class="tile" style="--t:3"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(20 20)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(30 20)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(40 20)"><g class="tile" style="--t:6"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(0 30)"><g class="tile" style="--t:3"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(10 30)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(20 30)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(30 30)"><g class="tile" style="--t:6"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(40 30)"><g class="tile" style="--t:7"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(0 40)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(10 40)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(20 40)"><g class="tile" style="--t:6"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(30 40)"><g class="tile" style="--t:7"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(40 40)"><g class="tile" style="--t:8"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(0 50)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(10 50)"><g class="tile" style="--t:6"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(20 50)"><g class="tile" style="--t:7"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(30 50)"><g class="tile" style="--t:8"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(40 50)"><g class="tile" style="--t:9"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g></svg></div>
+</div>
 
-<nav>
-  <a href="../" class="nav-brand">
-    <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloomneo"><g transform="translate(50,76)" fill="var(--accent-bright)"><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(-40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="scale(0.94)"/></g><circle cx="50" cy="86" r="5.5" fill="var(--wordmark)"/></svg>
-    Bloom Developer
-  </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="../appkit/">AppKit</a></li>
-    <li><a href="../uikit/">UIKit</a></li>
-    <li><a href="../bloom/">Bloom CLI</a></li>
-    <li><a href="../philosophy/" class="active">Philosophy</a></li>
-    <li><a href="https://github.com/bloomneo" target="_blank">GitHub ↗</a></li>
-  </ul>
-    <button class="theme-toggle" id="themeToggle" type="button"
-            aria-label="Switch between light and dark theme">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-      </svg>
-    </button>
-</nav>
-
-<!-- ── HERO ── -->
-<section class="hero" style="max-width:860px;">
-  <div class="hero-ambient" aria-hidden="true">
-    <div class="hero-bloom hero-bloom-a"></div>
-    <div class="hero-bloom hero-bloom-b"></div>
-    <div class="hero-grid"></div>
-  </div>
-  <div class="hero-badge">Philosophy</div>
-  <h1>Safe, consistent,<br/>maintainable</h1>
-  <p>Bloomneo builds tools for a world where AI writes most of the code: a backend toolkit, design rules with a small set of controls, and the framework that joins them into one application.</p>
+<section class="sec wrap split">
+<h2>Agents write more code than anyone can read</h2>
+<div class="essay">
+<p>In business apps the costliest bugs are silent. A route that skips the permission check. A query that shows one customer another customer’s data. Nothing crashes, so nothing looks wrong.</p>
+<p>Tests written by the agent that wrote the code don’t catch these. Reviewers miss them, because there is too much to read. Documentation doesn’t prevent them either: it is read once, at the start, and the mistake happens later, mid-file.</p>
+<p>So the rules that matter can’t live in a guide. They have to live somewhere that says no.</p>
+</div>
 </section>
 
-<div class="page-wrap" style="padding-top:0;">
+<section class="sec wrap">
+<ul class="big3">
+<li><h3>Safe</h3><p><strong>Trust code you didn’t write.</strong>The compiler, the database and <code>bloom check</code> enforce the rules. A contract without an auth decision is a type error. A customer’s table without protection fails the check. A query with no customer fails instead of showing everybody’s rows.</p></li>
+<li><h3>Consistent</h3><p><strong>One way to do each thing.</strong>There is no second way to send email, run a job or pick a colour, so every file reads like the last one. That does not mean every app looks alike: the design is free, and each app’s own rules keep its pages together.</p></li>
+<li><h3>Maintainable</h3><p><strong>Stays simple as it grows.</strong>Features sit behind contracts, so changing one doesn’t mean reading all of them. The routers live in the packages, so a fix ships with an update instead of a diff in every app.</p></li>
+</ul>
+</section>
 
-  <!-- ── THE PROBLEM ── -->
-  <div class="section">
-    <div class="section-label">The problem</div>
-    <h2>Agents write more code than anyone can read.</h2>
-    <p>In business apps the costliest bugs are silent. A route that skips the permission check. A query that shows one customer another customer's data. Nothing crashes, so nothing looks wrong.</p>
-    <p style="margin-top:1rem;">Tests written by the same agent that wrote the code don't catch these. Reviewers miss them, because there is too much to read. Documentation doesn't prevent them either: it is read once, at the start, and the mistake happens later, mid-file.</p>
-    <p style="margin-top:1rem;">So the rules that matter can't live in a guide. They have to live somewhere that says no.</p>
-  </div>
+<section class="sec wrap split">
+<h2>We build our clients’ apps on it. You can too.</h2>
+<div class="essay"><p>Bloom is how our agency builds client apps, so it has to hold up long after a project is delivered. It is open source, for anyone who builds business apps with AI and has to answer for them later.</p></div>
+</section>
 
-  <!-- ── WHO IT IS FOR ── -->
-  <div class="section">
-    <div class="section-label">Who it is for</div>
-    <h2>We build our clients’ apps on it. You can too.</h2>
-    <p>Bloom is how our agency builds client apps, so it has to hold up long after a project is delivered. It is open source, for anyone who builds business apps with AI and has to answer for them later.</p>
-  </div>
+<section class="sec wrap">
+<div class="head"><h2>How we decide what goes in</h2><p class="lede">Every feature has to make an app safer, more consistent or easier to maintain, for people and agents alike. If it doesn’t, it stays out.</p></div>
+<ul class="tiles">
+<li class="on-c3"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f3"/><path class="f4" transform="rotate(0 5 5)" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></svg><h3>Design is free, the rules are not</h3><p>Every client should look different. Colours and type come from one place, difficult controls are built once, and a check fails when a page breaks the rules.</p></li>
+<li class="on-pine"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="fp"/><path class="f5" transform="rotate(0 5 5)" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></svg><h3>Own what lasts, borrow the rest</h3><p>Tools underneath will change. Your app’s code shouldn’t have to. Apps talk to our small, steady layer, and we change what is under it.</p></li>
+<li class="on-c5"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f5"/><path class="f2" transform="rotate(0 5 5)" d="M0 0a5 5 0 0 1 0 10z"/></svg><h3>Keep the boundary real</h3><p>The frontend calls the backend over HTTP, like any other client. So a phone, a partner or an assistant can call it too.</p></li>
+<li class="on-c1"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f1"/><path class="fp" transform="rotate(0 5 5)" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></svg><h3>One build, every screen</h3><p>Browser, desktop, iPhone and Android come from one source tree. Four projects that look alike on Monday have drifted by Friday.</p></li>
+<li class="on-c4"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f4"/><path class="f3" transform="rotate(0 5 5)" d="M0 0a10 10 0 0 1 10 10h-10z"/></svg><h3>Curate, don’t invent</h3><p>The good patterns already exist, in Laravel, Rails, Supabase, tRPC and shadcn. We pick the proven one and make it the only way.</p></li>
+<li class="on-c5"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f5"/><path class="fw" transform="rotate(0 5 5)" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></svg><h3>Enforce, don’t document</h3><p>A rule that matters is a compile error, a database rule or a failed check. A rule that lives only in prose gets broken as the code grows.</p></li>
+<li class="on-c3"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f3"/><path class="f1" transform="rotate(90 5 5)" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></svg><h3>Name the way out</h3><p>Every rule can be bypassed, by name and with a reason, and it is logged. Searching for the name finds every exception.</p></li>
+<li class="on-pine"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="fp"/><path class="f1" transform="rotate(180 5 5)" d="M0 0a10 10 0 0 1 10 10h-10z"/></svg><h3>Standards over inventions</h3><p>TypeScript, HTTP, Postgres, React. What you learn here is useful everywhere else.</p></li>
+</ul>
+</section>
 
-  <!-- ── THREE FACETS ── -->
-  <div class="section">
-    <div class="section-label">Three facets</div>
-    <h2>What we promise, and how it holds.</h2>
-    <div class="card-grid card-grid-3" style="margin-top:1.25rem;">
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3>Safe</h3>
-        <p><strong>Trust code you didn't write.</strong></p>
-        <p style="margin-top:0.5rem;">The rules are enforced by the compiler, the database and <code>bloom check</code> — not by documentation. A contract without an auth decision is a type error. A tenant table without row-level security fails the check. A query with no tenant fails instead of showing everybody’s rows.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
-        </div>
-        <h3>Consistent</h3>
-        <p><strong>One way to do each thing.</strong></p>
-        <p style="margin-top:0.5rem;">There is no second way to send email, run a job or pick a colour, so every file reads like the last one. That does not mean every app looks alike: the design is free, and each app’s own rules keep its pages together.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
-        <h3>Maintainable</h3>
-        <p><strong>Stays simple as it grows.</strong></p>
-        <p style="margin-top:0.5rem;">Features are isolated behind contracts, so changing one doesn't mean reading all of them. Fixes reach existing apps through packages, not copied templates: the API router and the page router live in AppKit and UIKit, so a fix ships with an update instead of a diff in every app.</p>
-      </div>
-    </div>
-  </div>
+<section class="sec wrap">
+<div class="head"><h2>Version 6 got smaller on purpose</h2><p class="lede">Everything removed has a replacement in the upgrade guides for <a href="../bloom/MIGRATION-6.md">Bloom</a>, <a href="../appkit/MIGRATION-6.md">AppKit</a> and <a href="../uikit/MIGRATION-6.md">UIKit</a>.</p></div>
+<ul class="out">
+<li><strong>Extra backends</strong><span>No event bus, no Mongoose adapter, no database for each organisation, no extra places to send logs. Customers are rows in one Postgres database.</span></li>
+<li><strong>Copied template logic</strong><span>The routers moved out of the app and into the packages. The frozen legacy templates are gone.</span></li>
+<li><strong>Code generators</strong><span>No <code>appkit generate</code>, no <code>uikit generate</code>. Features are files, and you create them.</span></li>
+<li><strong>Ready-made pages and themes</strong><span>No theme gallery, no page headers, tables or sidebars in the package. How they look is the design, and that belongs to each app.</span></li>
+</ul>
+</section>
 
-  <!-- ── PRINCIPLES ── -->
-  <div class="section">
-    <div class="section-label">Principles</div>
-    <h2>How we make decisions</h2>
-    <div class="card-grid" style="margin-top:1.25rem;">
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.4.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg>
-        </div>
-        <h3>Design is free, the rules are not</h3>
-        <p>Every client should look different. Colours, spacing and type come from one place, difficult controls are built once, and a check fails when a page breaks the rules.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 10c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.500-5-6-5 0 3 2.500 5 6 5z"/></svg>
-        </div>
-        <h3>Own what lasts, borrow the rest</h3>
-        <p>Tools underneath will change. Your app’s code shouldn’t have to. So apps talk to our small, steady layer, and we change what is under it.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>
-        </div>
-        <h3>Keep the boundary real</h3>
-        <p>The frontend calls the backend over HTTP, like any other client. So a phone, a partner or an assistant can call it too, and where a file lives tells you where it runs.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><rect x="17" y="9" width="5" height="11" rx="1.2"/><path d="M6 18h7"/></svg>
-        </div>
-        <h3>One build, every screen</h3>
-        <p>Browser, desktop, iPhone and Android come from one source tree. Four projects that look alike on Monday have drifted by Friday.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <h3>Curate, don't invent</h3>
-        <p>The good patterns already exist — in Laravel, Rails, Supabase, tRPC, shadcn. We pick the proven one and make it the only way. Row-level security for tenancy, contracts for routes, tokens for colour.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <h3>Enforce, don't document</h3>
-        <p>A rule that matters is a compile error, a database rule or a failed check. A rule that lives only in prose gets bypassed at the rate the codebase grows.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-        </div>
-        <h3>Named escape hatches</h3>
-        <p>Every rule can be bypassed — only by name, and it's logged. Cross-tenant work is <code>database.bypass('reason', fn)</code>; a public route says <code>auth: 'public'</code>. Searching for the name finds every exception.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="9" y1="20" x2="15" y2="20"/></svg>
-        </div>
-        <h3>Standards over inventions</h3>
-        <p>TypeScript, HTTP, Postgres, React. Schemas are any Standard Schema library; the starter uses Zod. What you learn here is useful everywhere else.</p>
-      </div>
-    </div>
-    <div class="manifesto-block" style="margin-top:1.5rem;">
-      <p><strong>The rule for every feature:</strong> does it make an app safer, more consistent or more maintainable, for people and agents alike? If not, it doesn't go in.</p>
-    </div>
-  </div>
-
-  <!-- ── WHAT WE LEFT OUT ── -->
-  <div class="section">
-    <div class="section-label">What we left out</div>
-    <h2>6.0 got smaller on purpose.</h2>
-    <p style="margin-top:0.5rem;">Everything removed has a replacement in the upgrade guides: <a href="../bloom/MIGRATION-6.md">Bloom</a>, <a href="../appkit/MIGRATION-6.md">AppKit</a>, <a href="../uikit/MIGRATION-6.md">UIKit</a>.</p>
-    <div class="avoids-grid" style="margin-top:1rem;">
-      <div class="avoid-item">
-        <span class="avoid-x">✕</span>
-        <div>
-          <strong>Extra backends</strong>
-          <p>No event bus, no Mongoose adapter, no per-organisation databases, no extra logger transports. Tenants are rows in one Postgres database.</p>
-        </div>
-      </div>
-      <div class="avoid-item">
-        <span class="avoid-x">✕</span>
-        <div>
-          <strong>Copied template logic</strong>
-          <p>The routers moved out of the app and into the packages. The frozen legacy templates and <code>--legacy</code> are gone.</p>
-        </div>
-      </div>
-      <div class="avoid-item">
-        <span class="avoid-x">✕</span>
-        <div>
-          <strong>Code generators</strong>
-          <p>No <code>appkit generate</code>, no <code>uikit generate</code>. Features are files; you create them.</p>
-        </div>
-      </div>
-      <div class="avoid-item">
-        <span class="avoid-x">✕</span>
-        <div>
-          <strong>Ready-made pages and themes</strong>
-          <p>No theme gallery, no page headers, tables or sidebars in the package. How they look is the design, and that belongs to each app.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── NOT FOR EVERYONE ── -->
-  <div class="section">
-    <div class="section-label">Where we are the wrong choice</div>
-    <h2>This is not for everyone</h2>
-    <p style="margin-top:1rem;">Bloomneo is for business apps: accounts, roles, customers whose data must stay apart. If you are building a content site or a small tool with one kind of user, most of these guarantees are weight you don't need.</p>
-    <p style="margin-top:1rem;">And if your team needs a decade of answers and a large hiring pool more than it needs this, use Laravel or NestJS. UIKit works with Laravel too.</p>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Our commitment</div>
-    <div class="manifesto-block">
-      <p>A framework's choices carry leverage in both directions. When one is right, every app built on it is safer. When one is wrong, every app inherits the mistake — so we keep the surface small enough for one person to guarantee.</p>
-      <p>Where we fall short of this page, we will say so before you find it. <strong>Loud when wrong applies to us too.</strong></p>
-      <p class="manifesto-sign">Safe. Consistent. Maintainable.<br/>However much of the code AI writes.</p>
-    </div>
-    <div class="btn-row" style="justify-content:flex-start; margin-top:2rem;">
-      <a href="https://github.com/bloomneo" target="_blank" class="btn btn-primary">Join us on GitHub →</a>
-      <a href="../bloom/" class="btn btn-outline">Start building</a>
-    </div>
-  </div>
-
+<section class="sec wrap split">
+<h2>This is not for everyone</h2>
+<div class="essay">
+<p>Bloomneo is for business apps: accounts, roles, customers whose data must stay apart. For a content site, or a small tool with one kind of user, most of these guarantees are weight you don’t need.</p>
+<p>If your team needs a decade of answers and a large hiring pool more than it needs this, use Laravel or NestJS. UIKit works with Laravel too.</p>
 </div>
+</section>
+
+<section class="sec wrap">
+<div class="field on-pine promise">
+<p class="display">When a framework is right, every app built on it is safer. When it is wrong, every app inherits the mistake. So we keep it small enough for one person to guarantee.</p>
+<p style="margin-top:2rem;max-width:36rem">Where we fall short of this page, we will say so before you find it. Loud when wrong applies to us too.</p>
+<div class="row"><a class="btn" href="../bloom/">Start building</a><a class="btn quiet" href="https://github.com/bloomneo">See the code</a></div>
+</div>
+</section>
+
+</main>
 <footer>
-  <p>© 2026 Bloomneo &nbsp;·&nbsp; <a href="https://github.com/bloomneo" target="_blank">GitHub</a> &nbsp;·&nbsp; <a href="https://www.npmjs.com/org/bloomneo" target="_blank">npm</a></p>
+<div class="foot">
+<div><h2>Start with something that holds</h2><div class="row"><button class="copy" type="button" data-copy="npx @bloomneo/bloom@next create my-app"><span>npx @bloomneo/bloom@next create my-app</span><b>Copy</b></button></div></div>
+<div><h3>Build</h3><ul><li><a href="../bloom/">Bloom</a></li><li><a href="../appkit/">AppKit</a></li><li><a href="../uikit/">UIKit</a></li><li><a href="../bloom/#upgrade">Upgrade to 6</a></li></ul></div>
+<div><h3>For AI agents</h3><ul><li><a href="../llms.txt">llms.txt</a></li><li><a href="../bloom/AGENTS.md">Bloom rules</a></li><li><a href="../appkit/AGENTS.md">AppKit rules</a></li><li><a href="../uikit/skills/bloomneo-uikit/SKILL.md">UIKit rulebook</a></li></ul></div>
+<div><h3>Bloomneo</h3><ul><li><a href="../philosophy/">Philosophy</a></li><li><a href="https://github.com/bloomneo">GitHub</a></li><li><a href="https://www.npmjs.com/org/bloomneo">npm</a></li><li>MIT licence</li></ul></div>
+</div>
+<svg class="garden" aria-hidden="true" viewBox="0 0 280 30" preserveAspectRatio="xMaxYMax slice"><g transform="translate(0 20)"><g class="tile" style="--t:0"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(10 20)"><g class="tile" style="--t:0.35"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(10 10)"><g class="tile" style="--t:3.35"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(20 20)"><g class="tile" style="--t:0.7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(30 20)"><g class="tile" style="--t:1.0499999999999998"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(40 20)"><g class="tile" style="--t:1.4"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(40 10)"><g class="tile" style="--t:4.4"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(50 20)"><g class="tile" style="--t:1.75"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(60 20)"><g class="tile" style="--t:2.0999999999999996"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(60 10)"><g class="tile" style="--t:5.1"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(60 0)"><g class="tile" style="--t:8.1"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(70 20)"><g class="tile" style="--t:2.4499999999999997"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(70 10)"><g class="tile" style="--t:5.449999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(80 20)"><g class="tile" style="--t:2.8"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(90 20)"><g class="tile" style="--t:3.15"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(90 10)"><g class="tile" style="--t:6.15"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(100 20)"><g class="tile" style="--t:3.5"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(110 20)"><g class="tile" style="--t:3.8499999999999996"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(120 20)"><g class="tile" style="--t:4.199999999999999"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(120 10)"><g class="tile" style="--t:7.199999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(130 20)"><g class="tile" style="--t:4.55"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(130 10)"><g class="tile" style="--t:7.55"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(130 0)"><g class="tile" style="--t:10.55"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(140 20)"><g class="tile" style="--t:4.8999999999999995"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(140 10)"><g class="tile" style="--t:7.8999999999999995"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(150 20)"><g class="tile" style="--t:5.25"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(160 20)"><g class="tile" style="--t:5.6"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(160 10)"><g class="tile" style="--t:8.6"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(170 20)"><g class="tile" style="--t:5.949999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(180 20)"><g class="tile" style="--t:6.3"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(190 20)"><g class="tile" style="--t:6.6499999999999995"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(190 10)"><g class="tile" style="--t:9.649999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(200 20)"><g class="tile" style="--t:7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(210 20)"><g class="tile" style="--t:7.35"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(210 10)"><g class="tile" style="--t:10.35"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(220 20)"><g class="tile" style="--t:7.699999999999999"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(220 10)"><g class="tile" style="--t:10.7"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(220 0)"><g class="tile" style="--t:13.7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(230 20)"><g class="tile" style="--t:8.049999999999999"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(230 10)"><g class="tile" style="--t:11.049999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(240 20)"><g class="tile" style="--t:8.399999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(250 20)"><g class="tile" style="--t:8.75"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(250 10)"><g class="tile" style="--t:11.75"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(260 20)"><g class="tile" style="--t:9.1"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(270 20)"><g class="tile" style="--t:9.45"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g></svg>
 </footer>
-
-<script>
-  document.getElementById('navToggle').addEventListener('click', function() {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-</script>
-
-<script>
-  (function () {
-    var btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    var root = document.documentElement;
-
-    btn.addEventListener('click', function () {
-      /* Resolve what is on screen NOW. Without the media-query fallback, the
-         first click on a machine set to dark would "switch" to dark and appear
-         to do nothing. */
-      /* Light is the default, so an absent attribute means light. */
-      var current = root.getAttribute('data-theme') || 'light';
-      var next = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('bloom-theme', next); } catch (e) {}
-    });
-  })();
-</script>
 </body>
 </html>

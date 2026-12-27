@@ -1,0 +1,347 @@
+<section id="parts" data-nav="What it is">
+<h2>Three things that hold, and a page router</h2>
+<div class="facts">
+<div><h3>Settings</h3><p>One stylesheet of named values: colours, corners, sizes, fonts, shadows. Change a value and every page follows.</p></div>
+<div><h3>The check</h3><p>Fails on a colour that is not a setting, and says what to use instead. It does not judge layout.</p></div>
+<div><h3>Controls</h3><p>Buttons, fields, dialogs, menus, toasts. Accessible, and drawn from the settings.</p></div>
+<div><h3>Pages</h3><p>Files become URLs, with loading, errors and “not found” built in.</p></div>
+</div>
+<p>Use one part or all of them. None needs a particular backend. Settings need Tailwind 4, the check needs ESLint 9 or 10, controls need React 19, and the router needs Vite and React Router. The package has 11 dependencies of its own.</p>
+</section>
+
+<section id="themes" data-nav="Settings">
+<h2>The whole look is one stylesheet</h2>
+<p>Move a setting. Every control that uses it follows, and nothing in the page is edited.</p>
+<div class="play">
+<div class="knobs"><label>Colour<input type="range" name="hue" min="0" max="359" value="41"></label><label>Corners<input type="range" name="corner" min="0" max="24" value="14"></label><label>Button height<input type="range" name="size" min="32" max="56" value="44"></label><label>Heading font<select name="font"><option>Bricolage Grotesque</option><option>Inter</option><option>Georgia</option><option>JetBrains Mono</option></select></label><pre aria-live="polite"></pre></div>
+<div class="sample"><form><h3>Invite a teammate</h3><label>Name<input type="text" value="Asha Raman"></label><label>Email<input type="text" value="asha@juniper.example"></label><div class="sw"><span>Can approve orders</span><i aria-hidden="true"></i></div><div class="bt"><button type="button">Send invite</button><button type="button">Cancel</button></div></form></div>
+</div>
+
+    <p>Every setting is also a class: <code>--color-card</code> is <code>bg-card</code>, <code>--radius-card</code> is <code>rounded-card</code>, <code>--spacing-control</code> is <code>h-control</code>. Parts you draw yourself use the same classes, so they match the controls.</p><table>
+      <thead><tr><th>Asked for</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>“Match our brand”</td><td><code>--color-primary</code>, <code>--color-primary-foreground</code> and <code>--color-ring</code>, in light and in dark</td></tr>
+        <tr><td>“Rounder everywhere”</td><td><code>--radius-sm</code>, <code>-md</code>, <code>-lg</code>, <code>-xl</code>. Every other corner follows them</td></tr>
+        <tr><td>“Our font”</td><td><code>--font-sans</code>; for headings <code>--heading-font</code>, <code>--heading-weight</code>, <code>--heading-tracking</code></td></tr>
+        <tr><td>“Bigger buttons”</td><td><code>--spacing-button</code></td></tr>
+        <tr><td>“Softer shadows”</td><td><code>--shadow-card</code>, <code>--shadow-popover</code>, <code>--shadow-dialog</code></td></tr>
+      </tbody>
+    </table>
+<h3>A colour of your own</h3>
+
+<pre><code class="language-css">@theme { --color-highlight: #c8f23a; }   /* now bg-highlight exists */
+.dark  { --color-highlight: #a6cc2b; }</code></pre><p><a href="skills/bloomneo-uikit/rules/theming.md">All the settings →</a></p>
+</section>
+
+<section id="install" data-nav="Install">
+<h2>Add it to the app you have</h2>
+    <p>Three kinds of app are supported and tried: <strong>Laravel</strong> (its React starter kit), <strong>Next.js</strong>, and <strong>React with Vite</strong>. They need React 19 and Tailwind 4. In the app’s folder:</p>
+<pre><code class="language-bash">npx @bloomneo/uikit@next</code></pre><p>It adds the settings, the check and a short guide for AI agents, and leaves your pages and components as they are. Problems the app already has are recorded, so only new ones fail.</p><p>Starting a new app instead? <a href="../bloom/">Bloom</a> creates one with all four parts set up. Coming from 4.x? Read the <a href="MIGRATION-6.md">upgrade guide</a>. An app on 4.x keeps working on 4.x, so move it when you have time.</p>
+</section>
+
+<section id="use-cases" data-nav="What is free, what is not">
+<h2>The design is yours. The rules are not.</h2>
+<ul class="facts">
+<li><h3>Free: how a page looks</h3><p>Layout, headings, empty states, sidebars and dashboards are not in the package, on purpose. They are the design, and that is different in every app.</p></li>
+<li><h3>Held: where a colour comes from</h3><p>Every colour is a setting with a name for its job. Tailwind’s own colours are switched off, so <code>bg-blue-600</code> does nothing.</p></li>
+<li><h3>Free: the brand</h3><p>Your colours, corners, fonts, sizes and shadows. UIKit’s defaults are a neutral starting point, not a look to ship.</p></li>
+<li><h3>Held: how a control behaves</h3><p>Dialogs, menus and selects work with a keyboard, a screen reader and dark mode. Nobody builds those again.</p></li>
+</ul>
+<p>So a rebrand edits two files: the stylesheet and the logo. If a page would need an edit too, that page is wrong.</p>
+</section>
+
+<section id="mistakes" data-nav="Mistakes to avoid">
+<h2>Five mistakes to avoid</h2>
+<ul class="nots">
+<li><span><strong>Never write a fixed colour.</strong> No hex, <code>rgb()</code>, <code>bg-blue-600</code> or <code>dark:</code> colour. If the design needs one the theme lacks, name it in the stylesheet for its job: <code>--color-highlight</code>, not <code>--color-lime</code>.</span></li>
+<li><span><strong>Never restyle one control.</strong> Change the setting, such as <code>--radius-button</code>, and every control follows.</span></li>
+<li><span><strong>Never use <code>onChange</code> on a <code>Select</code>, <code>Checkbox</code> or <code>Switch</code>.</strong> It does nothing there and gives no error. See the table below.</span></li>
+<li><span><strong>Never leave a field without <code>FormField</code>.</strong> It brings the label, the error, the hint and the accessibility.</span></li>
+<li><span><strong>Never build your own dialog, menu, select, tooltip or toast.</strong> How they look is a setting. How they behave is what this package is for.</span></li>
+</ul>
+</section>
+
+<section id="controlled-props" data-nav="Value and handler">
+<h2>The wrong handler fails with no error</h2>
+<table>
+<thead><tr><th>Control</th><th>Value</th><th>Handler</th><th>Receives</th></tr></thead>
+<tbody>
+<tr><td><code>Input</code>, <code>Textarea</code>, <code>PasswordInput</code></td><td><code>value</code></td><td><code>onChange</code></td><td>the event</td></tr>
+<tr><td><code>Select</code>, <code>Tabs</code></td><td><code>value</code></td><td><code>onValueChange</code></td><td>the new value</td></tr>
+<tr><td><code>Checkbox</code>, <code>Switch</code></td><td><code>checked</code></td><td><code>onCheckedChange</code></td><td>true or false</td></tr>
+<tr><td><code>Dialog</code>, <code>Sheet</code>, <code>DropdownMenu</code></td><td><code>open</code></td><td><code>onOpenChange</code></td><td>true or false</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="setup" data-nav="Setup by hand">
+<h2>Three steps</h2>
+    <p><code>npx @bloomneo/uikit@next</code> and <code>bloom create</code> set up the settings and the check for you. This is what they do.</p>
+<pre><code class="language-bash">npm install @bloomneo/uikit@next
+npm install -D eslint @babel/core @babel/eslint-parser</code></pre>
+<h3>1. Settings, in your main stylesheet</h3>
+
+<pre><code class="language-css">@import "tailwindcss";
+@import "@bloomneo/uikit/theme";
+
+:root {
+  --color-primary: #4338ca;
+  --radius-card: 14px;
+  --heading-font: "Fraunces", serif;
+}
+.dark {
+  --color-primary: #8f88ff;
+}</code></pre>
+<h3>2. The check, in eslint.config.js</h3>
+
+<pre><code class="language-javascript">import design from '@bloomneo/uikit/lint';
+export default [...design()];</code></pre>
+<h3>3. Three providers, once, at the root</h3>
+
+<pre><code class="language-tsx">import { ConfirmProvider, ThemeProvider, ToastProvider } from '@bloomneo/uikit';
+
+&lt;ThemeProvider&gt;          {/* light and dark */}
+  &lt;ToastProvider /&gt;      {/* takes no children */}
+  &lt;ConfirmProvider&gt;
+    &lt;App /&gt;
+  &lt;/ConfirmProvider&gt;
+&lt;/ThemeProvider&gt;</code></pre><p>So that dark mode does not flash white as the page loads, copy the one-line script for the <code>&lt;head&gt;</code> from <a href="skills/bloomneo-uikit/SKILL.md">the rulebook</a>, under Setup.</p>
+</section>
+
+<section id="import" data-nav="Imports">
+<h2>Four entries</h2>
+    
+<pre><code class="language-typescript">import { Button, Dialog, FormField, Input, toast } from '@bloomneo/uikit';   // every control
+import { PageRouter } from '@bloomneo/uikit/router';                          // pages from files
+import design from '@bloomneo/uikit/lint';                                    // in eslint.config.js
+// in your stylesheet: @import "@bloomneo/uikit/theme";</code></pre><p>The entries per control, <code>/styles</code>, <code>/hooks</code> and <code>/data</code> from earlier versions are gone.</p>
+</section>
+
+
+<section id="theme" data-nav="Light and dark">
+<h2>One look for each app, in two modes</h2>
+    <p>There are no theme names and no gallery to choose from. An app has one look: values under <code>:root</code>, and <code>.dark</code> for dark. What the visitor chose wins; until then it follows their computer or phone.</p>
+<pre><code class="language-tsx">import { Button, useTheme } from '@bloomneo/uikit';
+
+const { mode, setMode } = useTheme();   // mode is 'light' or 'dark'
+
+&lt;Button variant="ghost" onClick={() =&gt; setMode(mode === 'dark' ? 'light' : 'dark')}&gt;
+  {mode === 'dark' ? 'Light mode' : 'Dark mode'}
+&lt;/Button&gt;</code></pre>
+</section>
+
+<section id="lint" data-nav="The check">
+<h2>A stray colour fails</h2>
+<p>Run <code>npx eslint src</code>. It names each fixed colour and what to write instead.</p><table>
+<thead><tr><th>It fails on</th><th>It warns about</th><th>It leaves alone</th></tr></thead>
+<tbody>
+<tr><td>A colour outside the theme, and a colour named after its looks (<code>bg-moss</code>) instead of its job</td><td>A button or a field given a look of its own</td><td>Layout. That is the design</td></tr>
+</tbody>
+</table><p>It also fails on a button that would submit a form by accident. In an app with old problems, <code>npx eslint src --suppress-all</code> records them, and only new ones fail.</p>
+</section>
+
+<section id="comp-button" data-nav="Button">
+<h2>Button</h2>
+    
+<pre><code class="language-tsx">&lt;Button onClick={save} disabled={saving}&gt;Save&lt;/Button&gt;
+&lt;Button variant="secondary"&gt;Secondary&lt;/Button&gt;      {/* outline, ghost, link, destructive */}
+&lt;Button size="sm"&gt;Small&lt;/Button&gt;                    {/* lg, icon */}
+
+{/* A link that looks like a button: the element goes in `render` */}
+&lt;Button variant="outline" render={&lt;Link to="/events/new" /&gt;}&gt;New event&lt;/Button&gt;
+
+{/* In a form, a button that does not submit says so */}
+&lt;Button type="button" variant="outline" onClick={close}&gt;Cancel&lt;/Button&gt;</code></pre><p><code>render</code> replaces <code>asChild</code> from earlier versions.</p>
+</section>
+
+<section id="comp-forms" data-nav="Fields">
+<h2>Fields</h2>
+    <p><code>FormField</code> gives its one child the id, the label, the error and the required mark.</p>
+<pre><code class="language-tsx">&lt;FormField label="Email" required error={errors.email} helper="We'll never share it"&gt;
+  &lt;Input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} /&gt;
+&lt;/FormField&gt;
+
+&lt;FormField label="Plan"&gt;
+  &lt;Select value={plan} onValueChange={setPlan}&gt;
+    &lt;SelectTrigger className="w-full"&gt;&lt;SelectValue placeholder="Choose a plan" /&gt;&lt;/SelectTrigger&gt;
+    &lt;SelectContent&gt;
+      {plans.map((p) =&gt; &lt;SelectItem key={p.id} value={p.id}&gt;{p.name}&lt;/SelectItem&gt;)}
+    &lt;/SelectContent&gt;
+  &lt;/Select&gt;
+&lt;/FormField&gt;</code></pre>
+</section>
+
+<section id="toast" data-nav="Toast">
+<h2>Toast</h2>
+    
+<pre><code class="language-tsx">toast.success('Saved');
+toast('Archived', {
+  description: 'It is out of the list',
+  action: { label: 'Undo', onClick: restore },
+});
+toast.promise(send(), { loading: 'Sending…', success: 'Sent', error: 'Not sent' });</code></pre>
+</section>
+
+<section id="confirm" data-nav="Confirm">
+<h2>Confirm</h2>
+    <p>Before anything that cannot be undone. The answer is <code>true</code> or <code>false</code>, so there is no open and closed state to keep.</p>
+<pre><code class="language-tsx">const confirm = useConfirm();
+
+if (await confirm({ title: 'Delete this event?', tone: 'destructive' })) await remove(id);
+
+// For the worst ones, the person types a word first
+await confirm({
+  title: 'Delete the account?',
+  description: 'All its data goes with it.',
+  tone: 'destructive',
+  verifyText: 'acme',
+});</code></pre>
+</section>
+
+<section id="dialog" data-nav="Dialog">
+<h2>Dialog</h2>
+    
+<pre><code class="language-tsx">&lt;Dialog open={open} onOpenChange={setOpen}&gt;
+  &lt;DialogTrigger render={&lt;Button variant="outline" /&gt;}&gt;Edit&lt;/DialogTrigger&gt;
+  &lt;DialogContent&gt;
+    &lt;DialogHeader&gt;
+      &lt;DialogTitle&gt;Edit profile&lt;/DialogTitle&gt;
+      &lt;DialogDescription&gt;Everyone on the team sees this.&lt;/DialogDescription&gt;
+    &lt;/DialogHeader&gt;
+    …
+    &lt;DialogFooter&gt;&lt;Button onClick={save}&gt;Save&lt;/Button&gt;&lt;/DialogFooter&gt;
+  &lt;/DialogContent&gt;
+&lt;/Dialog&gt;</code></pre><p><code>DialogTitle</code> is required, because it is what a screen reader says. <code>Sheet</code> is the same from the side of the screen.</p>
+</section>
+
+<section id="router" data-nav="Router">
+<h2>Files become URLs</h2>
+    <p>The list of files stays in the app, because Vite resolves it from the file that calls it. Loading, errors and “not found” are built in. It needs <code>react-router-dom</code>.</p>
+<pre><code class="language-tsx">import { BrowserRouter } from 'react-router-dom';
+import { PageRouter, type RouteLayout } from '@bloomneo/uikit/router';
+
+const pages = import.meta.glob(['./features/*/pages/**/*.{tsx,jsx}', '!**/_*.{tsx,jsx}', '!**/_*/**']);
+const layouts: RouteLayout[] = [
+  { match: (path) =&gt; path.startsWith('/dashboard'), Layout: DashboardLayout },   // renders &lt;Outlet /&gt;
+];
+
+&lt;BrowserRouter&gt;
+  &lt;PageRouter pages={pages} layouts={layouts} onError={reportError} /&gt;
+&lt;/BrowserRouter&gt;</code></pre><table>
+      <thead><tr><th>File</th><th>Address</th></tr></thead>
+      <tbody>
+        <tr><td><code>features/users/pages/index.tsx</code></td><td><code>/users</code></td></tr>
+        <tr><td><code>features/users/pages/[id].tsx</code></td><td><code>/users/:id</code></td></tr>
+        <tr><td><code>features/docs/pages/[...path].tsx</code></td><td><code>/docs/*</code></td></tr>
+        <tr><td><code>features/main/pages/about.tsx</code></td><td><code>/about</code> (<code>main</code> is <code>/</code>)</td></tr>
+        <tr><td>Files and folders that start with <code>_</code></td><td>Not pages</td></tr>
+      </tbody>
+    </table><p><code>preload(pages)</code> loads every page early, so opening one shows no loading state. It is for phone and desktop apps, whose files are on the device.</p>
+</section>
+
+<section id="components" data-nav="Which control">
+<h2>The full set</h2>
+<table>
+<thead><tr><th>Need</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Any field</td><td><code>FormField</code> around it</td></tr>
+<tr><td>Text, long text, password</td><td><code>Input</code>, <code>Textarea</code>, <code>PasswordInput</code></td></tr>
+<tr><td>Pick from a list</td><td><code>Select</code>. With a search box: copy <code>cookbook/combobox.tsx</code></td></tr>
+<tr><td>One of a few, all in view</td><td>Radio inputs in a <code>FormField</code></td></tr>
+<tr><td>Several of a few</td><td>A <code>Checkbox</code> for each, in <code>&lt;FormField group&gt;</code></td></tr>
+<tr><td>On or off, at once</td><td><code>Switch</code></td></tr>
+<tr><td>“Are you sure?”</td><td><code>useConfirm()</code></td></tr>
+<tr><td>Centred window, side panel</td><td><code>Dialog</code>, <code>Sheet</code></td></tr>
+<tr><td>Actions behind a button</td><td><code>DropdownMenu</code></td></tr>
+<tr><td>Hint on hover, content on click</td><td><code>Tooltip</code>; copy <code>cookbook/popover.tsx</code></td></tr>
+<tr><td>Notice that goes away, or stays</td><td><code>toast</code>, <code>Alert</code></td></tr>
+<tr><td>Group, status, panels, rows</td><td><code>Card</code>, <code>Badge</code>, <code>Tabs</code>, <code>Table</code></td></tr>
+<tr><td>Page title, empty state, sidebar</td><td>Your own design, with the settings as classes</td></tr>
+</tbody>
+</table><p>Files in <code>cookbook/</code> come with the package. Copy them into the app and edit them.</p><p><strong>Moved out in 6.0:</strong> <code>DataTable</code>, <code>AppShell</code>, <code>PageHeader</code>, <code>EmptyState</code>, <code>Combobox</code>, <code>Popover</code>, <code>RadioGroup</code>, <code>PermissionGate</code>, <code>useApi</code>, the date and money helpers and the <code>uikit</code> command. The <a href="MIGRATION-6.md">upgrade guide</a> says what to write instead of each, and where to copy the old file from.</p>
+</section>
+
+<section id="cross-platform" data-nav="Where it runs">
+<h2>One set of pages for web, desktop and phone</h2>
+<div class="facts">
+<div><h3>Web</h3><p>Laravel, Next.js, or React with Vite. In Next.js, files that use a control need <code>"use client"</code>.</p></div>
+<div><h3>Desktop</h3><p>The same pages in Electron. Smaller buttons for a mouse are a setting, not other components.</p></div>
+<div><h3>Phone</h3><p>The same pages in Capacitor. Text in a field stays 16px, so iOS does not zoom.</p></div>
+</div>
+<p><a href="../bloom/">Bloom</a> has the desktop and phone wrappers ready.</p>
+</section>
+
+<section id="faq" data-nav="FAQ">
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details>
+<summary>What is @bloomneo/uikit?</summary>
+<div>
+          Design settings, a design check and accessible React controls. AI designs each app its own way, and UIKit keeps every page of that app consistent. There is a page router too. Each part works without the ones after it.
+</div>
+</details>
+<details>
+<summary>Is it a component library?</summary>
+<div>
+          Only a small part of it is. The controls are the ones that are hard to get right, such as dialogs, menus and selects. Page titles, empty states, sidebars and dashboards are left out on purpose, because how they look is your design.
+</div>
+</details>
+<details>
+<summary>What changed in 6.0?</summary>
+<div>
+          UIKit used to give every app the same ready-made parts. Now the look is named settings, a check keeps every page on them, and the package has only the controls that are hard to build. <code>asChild</code> became <code>render</code>, theme names are gone, and it has 11 dependencies instead of 23. React 19 and Tailwind 4 are required. <a href="MIGRATION-6.md">The upgrade guide</a> has a replacement for everything removed.
+</div>
+</details>
+<details>
+<summary>Can I add it to an app that already exists?</summary>
+<div>
+          Yes. Run <code>npx @bloomneo/uikit@next</code> in a Laravel app with its React starter kit, a Next.js app, or a React app with Vite. Your pages stay as they are, and only new problems fail the check.
+</div>
+</details>
+<details>
+<summary>How do I use it with Claude Code or Cursor?</summary>
+<div>
+          The agent needs one file: <code>node_modules/@bloomneo/uikit/skills/bloomneo-uikit/SKILL.md</code>. <code>npx @bloomneo/uikit</code> and <code>bloom create</code> both point it there. Tell the agent whose app it is before the first page: colours, fonts, logo.
+</div>
+</details>
+<details>
+<summary>Can I use it without Tailwind?</summary>
+<div>
+          No. The settings and the controls need Tailwind 4. The prebuilt stylesheet from version 4 is gone.
+</div>
+</details>
+<details>
+<summary>Which themes come with it?</summary>
+<div>
+          None. The defaults are a neutral starting point. An app has one look, and it is yours.
+</div>
+</details>
+<details>
+<summary>What license is UIKit under?</summary>
+<div>
+          MIT. The source is on GitHub at <a href="https://github.com/bloomneo/uikit" target="_blank">github.com/bloomneo/uikit</a>.
+</div>
+</details>
+</div>
+</section>
+
+<section id="ai-docs" data-nav="For AI agents">
+<h2>Machine-readable specs for coding agents</h2>
+<div class="facts">
+<div>
+        
+<h3><code>llms.txt</code></h3>
+<p>What each control takes, read from the types. <a href="llms.txt">View →</a></p>
+</div>
+<div>
+        
+<h3><code>SKILL.md</code></h3>
+<p>The whole rulebook in ten minutes: colours, which control to use, setup. <a href="skills/bloomneo-uikit/SKILL.md">View →</a></p>
+</div>
+<div>
+        
+<h3>Theming</h3>
+<p>Every setting, and what to change when someone asks for “rounder”. <a href="skills/bloomneo-uikit/rules/theming.md">View →</a></p>
+</div>
+</div>
+</section>

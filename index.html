@@ -1,556 +1,192 @@
 <!DOCTYPE html>
+<!-- Built by src/build.mjs. Edit src/, then run it. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bloomneo — build business apps with AI, and keep them right</title>
-  <meta name="description" content="An open framework for business apps: web, desktop and phone from one codebase. AI designs and writes freely; the rules that matter are checked." />
-  <meta name="author" content="Bloomneo" />
-  <link rel="canonical" href="https://dev.bloomneo.com/" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Bloom Developer" />
-  <meta property="og:title" content="Bloomneo — build business apps with AI, and keep them right" />
-  <meta property="og:description" content="An open framework for business apps: web, desktop and phone from one codebase. AI designs and writes freely; the rules that matter are checked." />
-  <meta property="og:url" content="https://dev.bloomneo.com/" />
-  <meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Bloomneo — build business apps with AI, and keep them right" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bloomneo — build business apps with AI, and keep them right" />
-  <meta name="twitter:description" content="An open framework for business apps: web, desktop and phone from one codebase. AI designs and writes freely; the rules that matter are checked." />
-  <meta name="twitter:image" content="https://dev.bloomneo.com/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="Bloomneo — build business apps with AI, and keep them right" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Bloomneo",
-    "url": "https://dev.bloomneo.com/",
-    "logo": "https://dev.bloomneo.com/assets/favicon.svg",
-    "sameAs": [
-      "https://github.com/bloomneo",
-      "https://www.npmjs.com/org/bloomneo"
-    ]
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Bloom Developer",
-    "url": "https://dev.bloomneo.com/",
-    "description": "Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. AppKit (the backend), UIKit (design settings, a check and controls) and the Bloom CLI, released together on one version."
-  }
-  </script>
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is Bloomneo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "An open framework for business apps, in TypeScript. AppKit is the backend, UIKit keeps the design consistent, and Bloom creates the app and checks it. It is how we build our clients’ apps, and it is open for you to use."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do all the apps look the same?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. UIKit has no gallery of themes and no ready-made pages. AI or a designer decides how an app looks; the settings and the check keep every page of that app on the same look."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does bloom check verify?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Every route has an auth decision, every contract is served, every customer’s table is protected by the database, and the three packages are on one version. With --probe it tries to read one customer’s data as another on the running app."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does it keep one customer from seeing another customer’s data?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Postgres does it. Set BLOOM_DB_TENANT=rls, and every query runs with the customer from the login token. Without one, a query on those tables fails. Deliberate work across customers needs a reason, which is logged."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use one package on its own?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. AppKit works in any Express app. UIKit works in Laravel, Next.js, and React with Vite."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I move a Bloom 5 app to 6?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Run npx @bloomneo/bloom@next upgrade in the app. It is a dry run: it lists what it would change and what is left to you. Add --write to apply it. The upgrade guide has the details."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What license is it under?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "MIT, for all three packages. The source is on GitHub at github.com/bloomneo."
-      }
-    }
-  ]
-}
-  </script>
-  <link rel="stylesheet" href="assets/style.css" />
-  <script>
-    /* Applied before paint: reading the stored choice after the stylesheet has
-       painted is what produces the flash of the wrong theme on reload. With no
-       stored choice no attribute is set, and the sheet's default — light —
-       stands. */
-    (function () {
-      try {
-        var t = localStorage.getItem('bloom-theme');
-        if (t === 'light' || t === 'dark') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
-      } catch (e) { /* private mode: fall through to the OS preference */ }
-    })();
-  </script>
-
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('pre.hljs-block code').forEach(el => hljs.highlightElement(el));
-    });
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomneo: let AI write the app, keep it right for years</title>
+<meta name="description" content="An open framework for business apps on web, desktop and phone, from one codebase. AI writes freely, and the rules that matter are checked by the compiler, the database and one command.">
+<link rel="canonical" href="https://dev.bloomneo.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloomneo">
+<meta property="og:title" content="Bloomneo: let AI write the app, keep it right for years">
+<meta property="og:description" content="An open framework for business apps on web, desktop and phone, from one codebase. AI writes freely, and the rules that matter are checked by the compiler, the database and one command.">
+<meta property="og:url" content="https://dev.bloomneo.com/">
+<meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bloomneo: let AI write the app, keep it right for years">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('bloom-theme');if(t==='dark')document.documentElement.dataset.theme=t;var h=sessionStorage.getItem('bloom-hue');if(h){var s=document.documentElement.style;s.setProperty('--brand-h',+h);s.setProperty('--brand-c',h==='272'?.2:.165)}}catch(e){}</script>
+<script src="assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bloomneo","url":"https://dev.bloomneo.com/","logo":"https://dev.bloomneo.com/favicon.svg","sameAs":["https://github.com/bloomneo"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Bloomneo?","acceptedAnswer":{"@type":"Answer","text":"An open framework for business apps, in TypeScript. AppKit is the backend, UIKit keeps the design consistent, and Bloom creates the app and checks it. It is how we build our clients’ apps, and it is open for you to use."}},{"@type":"Question","name":"Do all the apps look the same?","acceptedAnswer":{"@type":"Answer","text":"No. There is no gallery of themes and there are no ready-made pages in UIKit. AI or a designer decides how an app looks. The settings and the check keep every page of that app on the same look."}},{"@type":"Question","name":"How does it keep one customer from seeing another customer’s data?","acceptedAnswer":{"@type":"Answer","text":"Postgres does it. Set BLOOM_DB_TENANT=rls, and every query runs with the customer from the login token. Without one, a query on those tables fails. Work across customers needs a reason, which is logged."}},{"@type":"Question","name":"What does bloom check verify?","acceptedAnswer":{"@type":"Answer","text":"Every route has an auth decision, every contract is served, every customer’s table is protected by the database, and the three packages are on one version. With --probe it tries to read one customer’s data as another on the running app."}},{"@type":"Question","name":"Can I use one package on its own?","acceptedAnswer":{"@type":"Answer","text":"Yes. AppKit works in any Express app. UIKit works in Laravel, Next.js, and React with Vite."}},{"@type":"Question","name":"What do I need to run it?","acceptedAnswer":{"@type":"Answer","text":"Node, and a database once the app has sign-in: SQLite while you build, Postgres when it goes live. In production the database is the only service you must run."}},{"@type":"Question","name":"How do I move a Bloom 5 app to 6?","acceptedAnswer":{"@type":"Answer","text":"Run npx @bloomneo/bloom@next upgrade in the app. It lists what it would change and what is left to you. Add --write to apply it. The upgrade guide has the details."}},{"@type":"Question","name":"What licence is it under?","acceptedAnswer":{"@type":"Answer","text":"MIT, for all three packages. The source is on GitHub."}}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="bar-in">
+<a class="brand" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 76)" class="f1"><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(-40) scale(.68)" fill-opacity=".72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(40) scale(.68)" fill-opacity=".72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="scale(.94)"/></g><circle cx="50" cy="86" r="5.5" fill="currentColor"/></svg>Bloomneo</a>
+<nav aria-label="Pages"><a href="bloom/">Bloom</a><a href="appkit/">AppKit</a><a href="uikit/">UIKit</a><a href="philosophy/">Philosophy</a><a href="https://github.com/bloomneo">GitHub</a></nav>
+<button class="icon-btn" id="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+<button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<main id="main">
+<div class="hero hero-home">
+<div class="hero-text">
+<h1><span>Let AI write the app.</span> <span>Keep it right for years.</span></h1>
+<p>An open framework for business apps on web, desktop and phone. AI writes freely. The rules that matter are checked, so nobody has to remember them.</p>
+<div class="row"><button class="copy" type="button" data-copy="npx @bloomneo/bloom@next create my-app"><span>npx @bloomneo/bloom@next create my-app</span><b>Copy</b></button></div>
+<p class="small">6.0.0 is a release candidate. Keep <code class="nb">@next</code>: without it, npm installs the older stable version.</p>
+</div>
+<svg class="garden" aria-hidden="true" viewBox="0 0 240 70" preserveAspectRatio="xMaxYMax slice"><g transform="translate(0 60)"><g class="tile" style="--t:0"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(10 60)"><g class="tile" style="--t:0.35"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(20 60)"><g class="tile" style="--t:0.7"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(20 50)"><g class="tile" style="--t:3.7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(30 60)"><g class="tile" style="--t:1.0499999999999998"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(40 60)"><g class="tile" style="--t:1.4"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(40 50)"><g class="tile" style="--t:4.4"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(50 60)"><g class="tile" style="--t:1.75"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(60 60)"><g class="tile" style="--t:2.0999999999999996"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(70 60)"><g class="tile" style="--t:2.4499999999999997"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(70 50)"><g class="tile" style="--t:5.449999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(80 60)"><g class="tile" style="--t:2.8"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(80 50)"><g class="tile" style="--t:5.8"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(80 40)"><g class="tile" style="--t:8.8"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(90 60)"><g class="tile" style="--t:3.15"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(90 50)"><g class="tile" style="--t:6.15"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(100 60)"><g class="tile" style="--t:3.5"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(110 60)"><g class="tile" style="--t:3.8499999999999996"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(110 50)"><g class="tile" style="--t:6.85"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(120 60)"><g class="tile" style="--t:4.199999999999999"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(120 50)"><g class="tile" style="--t:7.199999999999999"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(120 40)"><g class="tile" style="--t:10.2"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(130 60)"><g class="tile" style="--t:4.55"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(130 50)"><g class="tile" style="--t:7.55"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(140 60)"><g class="tile" style="--t:4.8999999999999995"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(140 50)"><g class="tile" style="--t:7.8999999999999995"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(140 40)"><g class="tile" style="--t:10.899999999999999"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(140 30)"><g class="tile" style="--t:13.899999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(150 60)"><g class="tile" style="--t:5.25"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(150 50)"><g class="tile" style="--t:8.25"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(150 40)"><g class="tile" style="--t:11.25"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(160 60)"><g class="tile" style="--t:5.6"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(160 50)"><g class="tile" style="--t:8.6"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(160 40)"><g class="tile" style="--t:11.6"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(160 30)"><g class="tile" style="--t:14.6"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(160 20)"><g class="tile" style="--t:17.6"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(170 60)"><g class="tile" style="--t:5.949999999999999"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(170 50)"><g class="tile" style="--t:8.95"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(170 40)"><g class="tile" style="--t:11.95"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(170 30)"><g class="tile" style="--t:14.95"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(180 60)"><g class="tile" style="--t:6.3"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(180 50)"><g class="tile" style="--t:9.3"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(180 40)"><g class="tile" style="--t:12.3"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(190 60)"><g class="tile" style="--t:6.6499999999999995"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(190 50)"><g class="tile" style="--t:9.649999999999999"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(190 40)"><g class="tile" style="--t:12.649999999999999"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(190 30)"><g class="tile" style="--t:15.649999999999999"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(190 20)"><g class="tile" style="--t:18.65"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(200 60)"><g class="tile" style="--t:7"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(200 50)"><g class="tile" style="--t:10"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(200 40)"><g class="tile" style="--t:13"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(200 30)"><g class="tile" style="--t:16"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(200 20)"><g class="tile" style="--t:19"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(200 10)"><g class="tile" style="--t:22"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(210 60)"><g class="tile" style="--t:7.35"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(210 50)"><g class="tile" style="--t:10.35"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(210 40)"><g class="tile" style="--t:13.35"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(210 30)"><g class="tile" style="--t:16.35"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(220 60)"><g class="tile" style="--t:7.699999999999999"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(220 50)"><g class="tile" style="--t:10.7"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(220 40)"><g class="tile" style="--t:13.7"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(220 30)"><g class="tile" style="--t:16.7"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(220 20)"><g class="tile" style="--t:19.7"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(220 10)"><g class="tile" style="--t:22.7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(230 60)"><g class="tile" style="--t:8.049999999999999"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(230 50)"><g class="tile" style="--t:11.049999999999999"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(230 40)"><g class="tile" style="--t:14.049999999999999"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(230 30)"><g class="tile" style="--t:17.049999999999997"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(230 20)"><g class="tile" style="--t:20.049999999999997"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(230 10)"><g class="tile" style="--t:23.049999999999997"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(230 0)"><g class="tile" style="--t:26.049999999999997"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g></svg>
+</div>
 
-<nav>
-  <a href="./" class="nav-brand">
-    <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloomneo"><g transform="translate(50,76)" fill="var(--accent-bright)"><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(-40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="scale(0.94)"/></g><circle cx="50" cy="86" r="5.5" fill="var(--wordmark)"/></svg>
-    Bloom Developer
-  </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="appkit/">AppKit</a></li>
-    <li><a href="uikit/">UIKit</a></li>
-    <li><a href="bloom/">Bloom CLI</a></li>
-    <li><a href="philosophy/">Philosophy</a></li>
-    <li><a href="https://github.com/bloomneo" target="_blank">GitHub ↗</a></li>
-  </ul>
-    <button class="theme-toggle" id="themeToggle" type="button"
-            aria-label="Switch between light and dark theme">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-      </svg>
-    </button>
-</nav>
-
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-ambient" aria-hidden="true">
-    <div class="hero-bloom hero-bloom-a"></div>
-    <div class="hero-bloom hero-bloom-b"></div>
-    <div class="hero-grid"></div>
-  </div>
-  <div class="hero-package" style="justify-content:center;">
-    <span class="pkg-name">Bloomneo 6</span>
-    <span class="pkg-version">Open source · MIT</span>
-  </div>
-  <h1>Let AI write the app.<br/>Keep it right for years.</h1>
-  <p>Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. One codebase runs on web, desktop and phone. The rules that matter are checked by the compiler, the database and <code>bloom check</code>, so nobody has to remember them.</p>
-  <div class="btn-row">
-    <a href="bloom/" class="btn btn-primary">Start building →</a>
-    <a href="philosophy/" class="btn btn-outline">Read the philosophy</a>
-  </div>
+<section class="sec wrap">
+<p class="display belief"><span style="--w:0">AI</span> <span style="--w:1">can</span> <span style="--w:2">write</span> <span style="--w:3">an</span> <span style="--w:4">app</span> <span style="--w:5">in</span> <span style="--w:6">an</span> <span style="--w:7">afternoon.</span> <span style="--w:8">Keeping</span> <span style="--w:9">it</span> <span style="--w:10">safe,</span> <span style="--w:11">consistent</span> <span style="--w:12">and</span> <span style="--w:13">easy</span> <span style="--w:14">to</span> <span style="--w:15">change</span> <span style="--w:16">for</span> <span style="--w:17">the</span> <span style="--w:18">next</span> <span style="--w:19">ten</span> <span style="--w:20">years</span> <span style="--w:21">is</span> <span style="--w:22">the</span> <span style="--w:23">framework’s</span> <span style="--w:24">job.</span></p>
 </section>
 
-<div class="page-wrap" style="padding-top:0;">
-
-  <!-- RELEASE NOTE -->
-  <div class="release-note" role="note">
-    <strong>Version 6 is a release candidate.</strong> This site describes 6.0.0-rc.5. Until 6.0.0 is out, keep <code>@next</code> in the commands: without it, npm installs the older stable version, which works differently.
-  </div>
-
-
-  <!-- ── THE PROBLEM ── -->
-  <div class="section" id="problem">
-    <div class="section-label">The problem</div>
-    <h2>The costliest bugs are silent.</h2>
-    <p>AI agents write more code than anyone can read. In a business app the expensive mistakes don't crash: a route that skips the permission check, a query that shows one customer another customer's data. Tests written by the agent that wrote the code don't catch them. Reviewers miss them.</p>
-    <p style="margin-top:1rem;">So Bloomneo doesn't ask anyone to remember the rules. It makes breaking them fail.</p>
-  </div>
-
-  <!-- ── THREE FACETS ── -->
-  <div class="section" id="facets">
-    <div class="section-label">Three facets</div>
-    <h2>Safe. Consistent. Maintainable.</h2>
-    <div class="card-grid card-grid-3" style="margin-top:1.25rem;">
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3>Safe</h3>
-        <p><strong>Trust code you didn't write.</strong> A contract without an auth decision doesn't compile. Postgres row-level security keeps each tenant's rows apart. <code>bloom check</code> fails the build when either slips.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
-        </div>
-        <h3>Consistent</h3>
-        <p><strong>Every app its own design, every page on it.</strong> AI is free to design. Colours, sizes and type come from one stylesheet, hard controls are built once, and a check fails on a stray colour.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
-        <h3>Maintainable</h3>
-        <p><strong>Stays simple as it grows.</strong> Features are isolated behind route contracts. The routers live in the packages, not in copied template code, so a fix reaches an app with a package update.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── CONTRACTS ── -->
-  <div class="section" id="contracts">
-    <div class="section-label">Route contracts</div>
-    <h2>Declare a route once.</h2>
-    <p style="margin-bottom:1rem;">Method, path, schemas and <code>auth</code> in one place. The server enforces it and the web client is typed from it. Leave out <code>auth</code> and it doesn't compile — public routes say <code>auth: 'public'</code>.</p>
-    <pre class="hljs-block"><code class="language-typescript">// src/contracts/products.contract.ts
-import { z } from 'zod';
-import { defineRoute } from '@bloomneo/bloom';
-
-export const listProducts = defineRoute({
-  method: 'GET',
-  path: '/api/products',
-  query: z.object({ page: z.coerce.number().default(1) }),
-  response: z.array(z.object({ id: z.string(), name: z.string() })),
-  auth: 'user',
-});
-
-// src/api/features/products/products.route.ts
-import { route, contractRouter } from '@bloomneo/appkit/server';
-
-export default await contractRouter([
-  route(listProducts, ({ query, user }) =&gt; productService.list(user, query.page)),
-]);
-
-// src/web — typed end to end
-const products = await client.call(listProducts, { query: { page: 2 } });</code></pre>
-    <p style="margin-top:1rem;"><code>route()</code> applies the auth decision, the tenant context and input validation from the contract. The handler only returns the body.</p>
-  </div>
-
-  <!-- ── BLOOM CHECK ── -->
-  <div class="section" id="check">
-    <div class="section-label">bloom check</div>
-    <h2>Rules that fail the build.</h2>
-    <p style="margin-bottom:1rem;">One command verifies what documentation can only ask for. Every finding names the file, the rule and the fix.</p>
-    <pre class="hljs-block"><code class="language-bash">npx bloom check            # every route has an auth decision, every contract is served,
-                           # tenant tables have row-level security, versions are in step
-npx bloom check --json     # for CI and agents
-npx bloom check --strict   # warnings fail too
-npx bloom check --probe http://localhost:3000   # read tenant A's rows as tenant B
-npx bloom manifest         # bloom.manifest.json + the API section of AGENTS.md</code></pre>
-    <p style="margin-top:1rem; margin-bottom:1rem;">New apps ship a GitHub Actions workflow that runs it on every pull request and push to <code>main</code>:</p>
-    <pre class="hljs-block"><code class="language-yaml"># .github/workflows/bloom-check.yml
-- uses: actions/checkout@v4
-- uses: bloomneo/bloom@v6
-  with:
-    strict: true</code></pre>
-  </div>
-
-  <!-- ── THREE TIERS ── -->
-  <div class="section" id="tiers">
-    <div class="section-label">What's in the box</div>
-    <h2>What every app starts with.</h2>
-    <div class="values-grid" style="margin-top:1.25rem;">
-      <div class="value-item">
-        <div class="value-title">Guarantees</div>
-        <p>An auth decision on every route. Customers kept apart by Postgres itself. One kind of error. An audit log, and a logged reason for every deliberate exception.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-title">The backend, done one way</div>
-        <p>Sign-in with passwords, authenticator codes, Google, Microsoft and Apple. Jobs, email, files, cache, logs and rate limits. In production the database is the only service you must run.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-title">An app people can use</div>
-        <p>Sign-in, users, a dashboard and an admin console, designed and working on day one, in a look you replace with your client’s.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-title">Web, desktop and phone</div>
-        <p>The same pages in the browser, in an app for Mac, Windows and Linux, and in an app for iPhone and Android.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-title">Claude and ChatGPT</div>
-        <p>People can connect the assistant they use. It acts as them, so it can never do more than they can.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-title">Tests that ask awkward questions</div>
-        <p><code>npm test</code> uses the app in a real browser. In an admin app it also asks for one client’s data as another.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── PACKAGES ── -->
-  <div class="section" id="packages">
-    <div class="section-label">The packages</div>
-    <h2>Three packages. One version.</h2>
-    <p style="margin-bottom:1.5rem;">They are released together, and <code>bloom check</code> warns when an app’s versions drift apart. AppKit and UIKit also work on their own.</p>
-    <div class="card-grid card-grid-3">
-      <a href="appkit/" class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/>
-            <line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
-          </svg>
-        </div>
-        <div class="card-tag">@bloomneo/appkit</div>
-        <h3>AppKit</h3>
-        <p>The backend parts that must not vary: sign-in, keeping customers apart, errors, jobs, email, files and logs.</p>
-      </a>
-      <a href="uikit/" class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
-          </svg>
-        </div>
-        <div class="card-tag">@bloomneo/uikit</div>
-        <h3>UIKit</h3>
-        <p>Design settings, a check and accessible controls. Let AI design freely, and keep every page consistent. Also for Laravel and Next.js.</p>
-      </a>
-      <a href="bloom/" class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
-          </svg>
-        </div>
-        <div class="card-tag">@bloomneo/bloom</div>
-        <h3>Bloom</h3>
-        <p>Creates the app for web, desktop and phone, declares its routes once, and checks that it stays right.</p>
-      </a>
-    </div>
-  </div>
-
-  <!-- ── QUICK START ── -->
-  <div class="section" id="quick-start">
-    <div class="section-label">Quick start</div>
-    <pre class="hljs-block"><code class="language-bash">npm install -g @bloomneo/bloom@next
-
-bloom create my-app adminapp   # sign-in, users, admin console
-cd my-app
-npx prisma db push             # SQLite by default; Postgres + BLOOM_DB_TENANT=rls for production
-npm run db:seed && npm run db:seed:admin
-npm run dev                    # API on :3000, web on :5173
-npx bloom check</code></pre>
-    <p style="margin-top:1rem;">On Bloom 5? <code>npx @bloomneo/bloom@next upgrade</code> shows what it would change and what is left to you. Add <code>--write</code> to apply it.</p>
-  </div>
-
-  <!-- ── TEMPLATES ── -->
-  <div class="section" id="templates">
-    <div class="section-label">One starter</div>
-    <h2>One base app, plus layers.</h2>
-    <p style="margin-bottom:1rem;">Every preset is the same base with layers added. Flags add layers to any preset: <code>bloom create my-app --auth --mobile</code>.</p>
-    <div class="template-list">
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-green">basicapp</span>
-          <span class="template-name">Web app</span>
-          <span class="template-desc">Web and API, pages from files</span>
-        </div>
-        <code class="template-cmd">bloom create my-app</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-yellow">userapp</span>
-          <span class="template-name">Sign-in and users</span>
-          <span class="template-desc">Sign-in, registration, users, profile, dashboard</span>
-        </div>
-        <code class="template-cmd">bloom create my-app userapp</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-yellow">adminapp</span>
-          <span class="template-name">Admin console</span>
-          <span class="template-desc">userapp with an overview, demo clients, audit log and settings</span>
-        </div>
-        <code class="template-cmd">bloom create my-app adminapp</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-yellow">desktop-userapp</span>
-          <span class="template-name">Desktop</span>
-          <span class="template-desc">userapp as an app for Mac, Windows and Linux</span>
-        </div>
-        <code class="template-cmd">bloom create my-app desktop-userapp</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-green">mobile-userapp</span>
-          <span class="template-name">Phone</span>
-          <span class="template-desc">userapp as an app for iPhone and Android</span>
-        </div>
-        <code class="template-cmd">bloom create my-app mobile-userapp</code>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── PRINCIPLES ── -->
-  <div class="section" id="principles">
-    <div class="section-label">Principles</div>
-    <h2>How we decide what goes in.</h2>
-    <ul class="use-case-grid" style="margin-top:1.25rem;">
-      <li><strong>Design is free, the rules are not.</strong><span>Every client should look different. Every page of one app should not.</span></li>
-      <li><strong>Own what lasts, borrow the rest.</strong><span>Tools underneath will change. Your app’s code shouldn’t have to.</span></li>
-      <li><strong>Curate, don't invent.</strong><span>Pick the proven pattern and make it the only way.</span></li>
-      <li><strong>Enforce, don't document.</strong><span>A rule that matters is a compile error, a database rule or a failed check.</span></li>
-      <li><strong>Named escape hatches.</strong><span>Every rule can be bypassed — only by name, with a reason, and it's logged.</span></li>
-      <li><strong>Standards over inventions.</strong><span>TypeScript, HTTP, Postgres, React.</span></li>
-    </ul>
-    <p style="margin-top:1.5rem;"><a href="philosophy/">Read the philosophy →</a></p>
-  </div>
-
-  <!-- ── AI DOCS ── -->
-  <div class="section" id="ai-docs">
-    <div class="section-label">For people and agents</div>
-    <h2>The same rules, read from one place.</h2>
-    <p style="margin-bottom:1.25rem;">Documentation helps an agent start right. It is not what keeps the app right — the checks are. But what an agent reads should match the code, so it is generated.</p>
-    <div class="card-grid card-grid-3">
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-          </svg>
-        </div>
-        <h3><code>bloom manifest</code></h3>
-        <p>Writes <code>bloom.manifest.json</code> and the API section of your <code>AGENTS.md</code> from your contracts. <code>bloom check</code> fails when they drift.</p>
-      </div>
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polyline points="9 12 11 14 15 10"/>
-          </svg>
-        </div>
-        <h3><code>llms.txt</code> + <code>AGENTS.md</code></h3>
-        <p>Every package ships its API reference and its always-do / never-do rules inside the npm tarball.</p>
-      </div>
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-          </svg>
-        </div>
-        <h3>Synced <code>docs/</code></h3>
-        <p>A new app copies the installed packages' docs into <code>docs/</code> on every <code>npm install</code>, so they match the versions you run.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── FAQ ── -->
-  <div class="section" id="faq">
-    <div class="section-label">FAQ</div>
-    <h2>Frequently asked questions</h2>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>What is Bloomneo?</summary>
-        <div class="faq-item-body">
-          An open framework for business apps, in TypeScript. <strong>AppKit</strong> is the backend, <strong>UIKit</strong> keeps the design consistent, and <strong>Bloom</strong> creates the app and checks it. It is how we build our clients’ apps, and it is open for you to use.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Do all the apps look the same?</summary>
-        <div class="faq-item-body">
-          No. UIKit has no gallery of themes and no ready-made pages. AI or a designer decides how an app looks; the settings and the check keep every page of that app on the same look.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>What does bloom check verify?</summary>
-        <div class="faq-item-body">
-          Every route has an auth decision, every contract is served, every customer’s table is protected by the database, and the three packages are on one version. With <code>--probe</code> it tries to read one customer’s data as another on the running app.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>How does it keep one customer from seeing another customer’s data?</summary>
-        <div class="faq-item-body">
-          Postgres does it. Set <code>BLOOM_DB_TENANT=rls</code>, and every query runs with the customer from the login token. Without one, a query on those tables fails. Deliberate work across customers needs a reason, which is logged.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I use one package on its own?</summary>
-        <div class="faq-item-body">
-          Yes. <strong>AppKit</strong> works in any Express app. <strong>UIKit</strong> works in Laravel, Next.js, and React with Vite.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>How do I move a Bloom 5 app to 6?</summary>
-        <div class="faq-item-body">
-          Run <code>npx @bloomneo/bloom@next upgrade</code> in the app. It is a dry run: it lists what it would change and what is left to you. Add <code>--write</code> to apply it. The <a href="bloom/MIGRATION-6.md">upgrade guide</a> has the details.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>What license is it under?</summary>
-        <div class="faq-item-body">
-          MIT, for all three packages. The source is on GitHub at <a href="https://github.com/bloomneo" target="_blank">github.com/bloomneo</a>.
-        </div>
-      </details>
-    </div>
-  </div>
-
+<section class="sec wrap" id="no">
+<div class="head"><h2>It says no, so you don’t have to</h2><p class="lede">Three mistakes an AI agent makes in a business app. None of them crash. Bloomneo stops each one before it ships, and says how to fix it.</p></div>
+<div class="no">
+<div class="picks" role="tablist" aria-label="Mistakes" aria-orientation="vertical">
+<button role="tab" id="t1" aria-controls="p1" aria-selected="true"><strong>Nobody said who may call it</strong><span>Every address on the server names who may use it. Leave the line out and the app does not compile.</span></button>
+<button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><strong>It forgot whose data this is</strong><span>With several customers in one app, a query that doesn’t know its customer throws. It never returns everybody’s rows.</span></button>
+<button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><strong>It picked a blue of its own</strong><span>Colours come from the app’s own settings. A stray one fails the check, so the fortieth page still matches the first.</span></button>
 </div>
+<div class="stage">
+<div role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="stage-top"><span>src/contracts/orders.contract.ts</span><button type="button">Fix it</button></div>
+<pre data-when="broken" tabindex="0"><span class="tk">export</span> <span class="tk">const</span> listOrders = <span class="tf">defineRoute</span>({
+  method: <span class="ts">'GET'</span>,
+  path: <span class="ts">'/api/orders'</span>,
+  response: z.<span class="tf">array</span>(Order),
+<span class="ln-bad">});</span></pre>
+<pre data-when="fixed" hidden tabindex="0"><span class="tk">export</span> <span class="tk">const</span> listOrders = <span class="tf">defineRoute</span>({
+  method: <span class="ts">'GET'</span>,
+  path: <span class="ts">'/api/orders'</span>,
+  response: z.<span class="tf">array</span>(Order),
+<span class="ln-good">  auth: <span class="ts">'user'</span>,</span>
+});</pre>
+<div class="says" data-when="broken"><b>Does not compile</b>error TS2345: Property 'auth' is missing in type '{ method: "GET"; path: "/api/orders"; … }' but required in type 'RouteContract'.</div>
+<div class="says ok" data-when="fixed" hidden><b>Compiles</b>Only people who are signed in can call it. The server enforces that, and the web page gets its types from the same lines.</div>
+</div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<div class="stage-top"><span>src/api/features/orders/orders.report.ts</span><button type="button">Fix it</button></div>
+<pre data-when="broken" tabindex="0"><span class="tc">// runs at night, for nobody in particular</span>
+<span class="tk">const</span> db = <span class="tk">await</span> databaseClass.<span class="tf">get</span>();
+
+<span class="ln-bad"><span class="tk">const</span> orders = <span class="tk">await</span> db.order.<span class="tf">findMany</span>();</span></pre>
+<pre data-when="fixed" hidden tabindex="0"><span class="tc">// runs at night, across every customer on purpose</span>
+<span class="ln-good"><span class="tk">const</span> orders = <span class="tk">await</span> databaseClass.<span class="tf">bypass</span>(</span>
+<span class="ln-good">  <span class="ts">'nightly sales report'</span>,</span>
+<span class="ln-good">  (all) =<span class="tn">&gt;</span> all.order.<span class="tf">findMany</span>(),</span>
+<span class="ln-good">);</span></pre>
+<div class="says" data-when="broken"><b>Throws</b>Order.findMany ran outside a tenant. Run it in database.tenant(req, fn), behind database.context(), or in database.bypass('reason', fn).</div>
+<div class="says ok" data-when="fixed" hidden><b>Allowed, and written down</b>The reason is logged. Searching the code for “bypass(” finds every place that crosses customers.</div>
+</div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+<div class="stage-top"><span>src/web/features/orders/pages/index.tsx</span><button type="button">Fix it</button></div>
+<pre data-when="broken" tabindex="0"><span class="tk">function</span> <span class="tf">Paid</span>() {
+  <span class="tk">return</span> (
+<span class="ln-bad">    <span class="tn">&lt;span</span> className=<span class="ts">"bg-blue-600"</span>&gt;Paid<span class="tn">&lt;/span</span><span class="tn">&gt;</span></span>
+  );
+}</pre>
+<pre data-when="fixed" hidden tabindex="0"><span class="tk">function</span> <span class="tf">Paid</span>() {
+  <span class="tk">return</span> (
+<span class="ln-good">    <span class="tn">&lt;span</span> className=<span class="ts">"bg-success"</span>&gt;Paid<span class="tn">&lt;/span</span><span class="tn">&gt;</span></span>
+  );
+}</pre>
+<div class="says" data-when="broken"><b>Fails the check</b>"bg-blue-600" is a fixed colour: it will not change in dark mode or with the brand. Use a theme colour. If the design needs one the theme lacks, add it to the theme file and use its name.</div>
+<div class="says ok" data-when="fixed" hidden><b>Passes</b>It follows the brand and dark mode, here and on every page made after it.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec wrap" id="screens">
+<div class="field on-c3 screens">
+<div class="head" style="margin:0"><h2>Written once, at home on every screen</h2><p class="lede" style="color:inherit">One set of pages is the website, the app for Mac, Windows and Linux, and the app for iPhone and Android. The phone gets tabs and sheets of its own.</p></div>
+<div class="devices">
+<figure class="d-web rise"><div class="window"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>juniper.example</span></div><img class="shot" width="1600" height="1000" loading="lazy" decoding="async" data-base="assets/shots/" data-shot="home" src="assets/shots/home-41-light.webp" alt="The dashboard in a browser"></div></figure>
+<figure class="d-app rise"><div class="window"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img class="shot" width="1600" height="1000" loading="lazy" decoding="async" data-base="assets/shots/" data-shot="overview" src="assets/shots/overview-41-light.webp" alt="The admin overview in a desktop window"></div></figure>
+<figure class="d-phone rise"><div class="phone"><img width="640" height="1313" loading="lazy" decoding="async" data-base="assets/shots/" data-shot="p-home" src="assets/shots/p-home-41-light.webp" alt="The dashboard on a phone"></div></figure>
+</div>
+</div>
+</section>
+
+<section class="sec wrap" id="day-one">
+<div class="head"><h2>Working on day one</h2><p class="lede">These are screens from a new app, straight after <code>bloom create</code>, with a sample name and sample people. Your own features go beside them.</p></div>
+<div class="bento">
+<div class="field on-c1 w7 bleed"><h3>Everyone, and what they may do</h3><p>Invite people, set their role, switch an account off.</p><div class="pic"><img class="shot" width="1600" height="1000" loading="lazy" decoding="async" data-base="assets/shots/" data-shot="users" src="assets/shots/users-41-light.webp" alt="The users page, with names, roles and when each last signed in"></div></div>
+<div class="field on-pine w5"><h3>Sign-in, finished</h3><p>Passwords, authenticator codes, Google, Microsoft and Apple. Reset and confirm by email.</p><div class="pic"><div class="phone rise"><img width="640" height="1313" loading="lazy" decoding="async" data-base="assets/shots/" data-shot="p-welcome" src="assets/shots/p-welcome-41-light.webp" alt="The welcome screen on a phone"></div></div></div>
+<div class="field on-c5 w5 bleed"><h3>Who changed what</h3><p>An audit log from the first day, not after the first argument.</p><div class="pic"><img class="shot" width="1600" height="1000" loading="lazy" decoding="async" data-base="assets/shots/" data-shot="audit" src="assets/shots/audit-41-light.webp" alt="The audit log, grouped by day"></div></div>
+<div class="field on-soft w7 bleed"><h3>Open to Claude and ChatGPT</h3><p>People connect the assistant they already use. It signs in as them, so it can never do more than they can.</p><div class="pic"><img class="shot" width="1600" height="1000" loading="lazy" decoding="async" data-base="assets/shots/" data-shot="assistants" src="assets/shots/assistants-41-light.webp" alt="The assistants page, with Claude and ChatGPT connected"></div></div>
+</div>
+</section>
+
+<section class="sec wrap" id="look">
+<div class="field hue">
+<div><h2>Then make it look like you</h2><p class="lede">A new app starts in our colours. Pick another and watch this whole site follow, the way every page of your app would. It is one line in one file.</p>
+<div class="swatches" role="group" aria-label="Brand colour">
+<button type="button" data-hue="41" style="--h:41" aria-pressed="true" aria-label="Orange"></button><button type="button" data-hue="68" style="--h:68" aria-pressed="false" aria-label="Amber"></button><button type="button" data-hue="155" style="--h:155" aria-pressed="false" aria-label="Green"></button><button type="button" data-hue="195" style="--h:195" aria-pressed="false" aria-label="Teal"></button><button type="button" data-hue="272" style="--h:272" aria-pressed="false" aria-label="Indigo"></button><button type="button" data-hue="350" style="--h:350" aria-pressed="false" aria-label="Pink"></button>
+</div>
+<output>--brand-h: 41;  /* orange */</output></div>
+<img class="shot" width="1600" height="1000" loading="lazy" decoding="async" data-base="assets/shots/" data-shot="login" src="assets/shots/login-41-light.webp" alt="The sign-in page, in the colour you picked">
+</div>
+</section>
+
+<section class="sec wrap" id="packages">
+<div class="field on-pine petals">
+<h2>Three packages, one flower</h2>
+<svg class="sprout" viewBox="0 0 460 330" role="img" aria-label="AppKit and UIKit are the outer petals, Bloom is the middle one, and your app is the seed they grow from.">
+<g transform="translate(230 262)"><g class="p p-appkit" data-p="appkit"><path class="f5" transform="rotate(-52) scale(3.1)" d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0"/></g><g class="p p-uikit" data-p="uikit"><path class="f3" transform="rotate(52) scale(3.1)" d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0"/></g><g class="p p-bloom" data-p="bloom"><path class="f1" transform="scale(3.8)" d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0"/></g></g>
+<circle class="fw" cx="230" cy="290" r="15"/>
+<g fill="currentColor" font-family="Bricolage Grotesque, sans-serif" font-weight="600" font-size="21" letter-spacing="-.4"><text x="66" y="112" text-anchor="end">AppKit</text><text x="394" y="112">UIKit</text><text x="258" y="24">Bloom</text><text x="256" y="297" font-size="17">your app</text></g>
+</svg>
+<div class="trio">
+<a href="appkit/" data-p="appkit"><h3>AppKit</h3><code class="nb">@bloomneo/appkit</code><p>The backend parts that must not vary: sign-in, keeping customers apart, errors, jobs, email, files and logs.</p></a>
+<a href="bloom/" data-p="bloom"><h3>Bloom</h3><code class="nb">@bloomneo/bloom</code><p>Creates the app, declares each route once, and checks that all of it stays right.</p></a>
+<a href="uikit/" data-p="uikit"><h3>UIKit</h3><code class="nb">@bloomneo/uikit</code><p>Design settings, a check, and controls that work with a keyboard. Also for Laravel and Next.js.</p></a>
+</div>
+</div>
+</section>
+
+<section class="sec wrap" id="start">
+<div class="head"><h2>Pick what you need</h2><p class="lede">Every app is the same base with layers on top. Add one now or start small.</p></div>
+<div class="compose">
+<div class="layers"><label><input type="checkbox" checked disabled><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f1"/><path class="fs" transform="rotate(0 5 5)" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></svg><strong>The base</strong><small>Website and API in one project, pages from files</small></label><label><input type="checkbox" value="auth" checked><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f2"/><path class="f3" transform="rotate(0 5 5)" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></svg><strong>Sign-in</strong><small>Passwords, authenticator codes, Google, Microsoft, Apple</small></label><label><input type="checkbox" value="admin" checked><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f1"/><path class="f4" transform="rotate(0 5 5)" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></svg><strong>Admin console</strong><small>Overview, users, demo clients, audit log, settings</small></label><label><input type="checkbox" value="assistant"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f5"/><path class="f2" transform="rotate(0 5 5)" d="M0 0a10 10 0 0 1 10 10h-10z"/></svg><strong>Claude and ChatGPT</strong><small>People use the app from their own assistant</small></label><label><input type="checkbox" value="desktop"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="f3"/><path class="f4" transform="rotate(0 5 5)" d="M0 0a5 5 0 0 1 0 10z"/></svg><strong>Desktop</strong><small>An app for Mac, Windows and Linux</small></label><label><input type="checkbox" value="mobile"><svg aria-hidden="true" viewBox="0 0 10 10"><rect width="10" height="10" class="fp"/><path class="f3" transform="rotate(0 5 5)" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></svg><strong>Phone</strong><small>An app for iPhone and Android</small></label></div>
+<div class="term"><pre aria-live="polite">npx @bloomneo/bloom@next create my-app --admin</pre><button type="button">Copy the commands</button></div>
+</div>
+</section>
+
+<section class="sec wrap" id="faq">
+<div class="faq">
+<h2>Fair questions</h2>
+<div>
+<details><summary><span>What is Bloomneo?</span></summary><div>An open framework for business apps, in TypeScript. AppKit is the backend, UIKit keeps the design consistent, and Bloom creates the app and checks it. It is how we build our clients’ apps, and it is open for you to use.</div></details>
+<details><summary><span>Do all the apps look the same?</span></summary><div>No. There is no gallery of themes and there are no ready-made pages in UIKit. AI or a designer decides how an app looks. The settings and the check keep every page of that app on the same look.</div></details>
+<details><summary><span>How does it keep one customer from seeing another customer’s data?</span></summary><div>Postgres does it. Set <code class="nb">BLOOM_DB_TENANT=rls</code>, and every query runs with the customer from the login token. Without one, a query on those tables fails. Work across customers needs a reason, which is logged.</div></details>
+<details><summary><span>What does <code>bloom check</code> verify?</span></summary><div>Every route has an auth decision, every contract is served, every customer’s table is protected by the database, and the three packages are on one version. With <code class="nb">--probe</code> it tries to read one customer’s data as another on the running app.</div></details>
+<details><summary><span>Can I use one package on its own?</span></summary><div>Yes. AppKit works in any Express app. UIKit works in Laravel, Next.js, and React with Vite.</div></details>
+<details><summary><span>What do I need to run it?</span></summary><div>Node, and a database once the app has sign-in: SQLite while you build, Postgres when it goes live. In production the database is the only service you must run.</div></details>
+<details><summary><span>How do I move a Bloom 5 app to 6?</span></summary><div>Run <code>npx @bloomneo/bloom@next upgrade</code> in the app. It lists what it would change and what is left to you. Add <code class="nb">--write</code> to apply it. The <a href="bloom/MIGRATION-6.md">upgrade guide</a> has the details.</div></details>
+<details><summary><span>What licence is it under?</span></summary><div>MIT, for all three packages. The source is on <a href="https://github.com/bloomneo">GitHub</a>.</div></details>
+</div>
+</div>
+</section>
+
+</main>
 <footer>
-  <p>© 2026 Bloomneo &nbsp;·&nbsp; <a href="appkit/">AppKit</a> &nbsp;·&nbsp; <a href="uikit/">UIKit</a> &nbsp;·&nbsp; <a href="bloom/">Bloom</a> &nbsp;·&nbsp; <a href="philosophy/">Philosophy</a> &nbsp;·&nbsp; <a href="https://github.com/bloomneo" target="_blank">GitHub</a> &nbsp;·&nbsp; <a href="https://www.npmjs.com/org/bloomneo" target="_blank">npm</a> &nbsp;·&nbsp; MIT</p>
+<div class="foot">
+<div><h2>Start with something that holds</h2><div class="row"><button class="copy" type="button" data-copy="npx @bloomneo/bloom@next create my-app"><span>npx @bloomneo/bloom@next create my-app</span><b>Copy</b></button></div></div>
+<div><h3>Build</h3><ul><li><a href="bloom/">Bloom</a></li><li><a href="appkit/">AppKit</a></li><li><a href="uikit/">UIKit</a></li><li><a href="bloom/#upgrade">Upgrade to 6</a></li></ul></div>
+<div><h3>For AI agents</h3><ul><li><a href="llms.txt">llms.txt</a></li><li><a href="bloom/AGENTS.md">Bloom rules</a></li><li><a href="appkit/AGENTS.md">AppKit rules</a></li><li><a href="uikit/skills/bloomneo-uikit/SKILL.md">UIKit rulebook</a></li></ul></div>
+<div><h3>Bloomneo</h3><ul><li><a href="philosophy/">Philosophy</a></li><li><a href="https://github.com/bloomneo">GitHub</a></li><li><a href="https://www.npmjs.com/org/bloomneo">npm</a></li><li>MIT licence</li></ul></div>
+</div>
+<svg class="garden" aria-hidden="true" viewBox="0 0 280 30" preserveAspectRatio="xMaxYMax slice"><g transform="translate(0 20)"><g class="tile" style="--t:0"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(10 20)"><g class="tile" style="--t:0.35"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(10 10)"><g class="tile" style="--t:3.35"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(20 20)"><g class="tile" style="--t:0.7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(30 20)"><g class="tile" style="--t:1.0499999999999998"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(40 20)"><g class="tile" style="--t:1.4"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(40 10)"><g class="tile" style="--t:4.4"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(50 20)"><g class="tile" style="--t:1.75"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(60 20)"><g class="tile" style="--t:2.0999999999999996"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(60 10)"><g class="tile" style="--t:5.1"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(60 0)"><g class="tile" style="--t:8.1"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(70 20)"><g class="tile" style="--t:2.4499999999999997"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(70 10)"><g class="tile" style="--t:5.449999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(80 20)"><g class="tile" style="--t:2.8"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(90 20)"><g class="tile" style="--t:3.15"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(90 10)"><g class="tile" style="--t:6.15"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(100 20)"><g class="tile" style="--t:3.5"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(110 20)"><g class="tile" style="--t:3.8499999999999996"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(120 20)"><g class="tile" style="--t:4.199999999999999"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(120 10)"><g class="tile" style="--t:7.199999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(130 20)"><g class="tile" style="--t:4.55"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(130 10)"><g class="tile" style="--t:7.55"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(130 0)"><g class="tile" style="--t:10.55"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(140 20)"><g class="tile" style="--t:4.8999999999999995"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(140 10)"><g class="tile" style="--t:7.8999999999999995"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(150 20)"><g class="tile" style="--t:5.25"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(160 20)"><g class="tile" style="--t:5.6"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(160 10)"><g class="tile" style="--t:8.6"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(170 20)"><g class="tile" style="--t:5.949999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(180 20)"><g class="tile" style="--t:6.3"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(190 20)"><g class="tile" style="--t:6.6499999999999995"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(190 10)"><g class="tile" style="--t:9.649999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(200 20)"><g class="tile" style="--t:7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(210 20)"><g class="tile" style="--t:7.35"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(210 10)"><g class="tile" style="--t:10.35"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(220 20)"><g class="tile" style="--t:7.699999999999999"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(220 10)"><g class="tile" style="--t:10.7"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(220 0)"><g class="tile" style="--t:13.7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(230 20)"><g class="tile" style="--t:8.049999999999999"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(230 10)"><g class="tile" style="--t:11.049999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(240 20)"><g class="tile" style="--t:8.399999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(250 20)"><g class="tile" style="--t:8.75"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(250 10)"><g class="tile" style="--t:11.75"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(260 20)"><g class="tile" style="--t:9.1"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(270 20)"><g class="tile" style="--t:9.45"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g></svg>
 </footer>
-
-<script>
-  document.getElementById('navToggle').addEventListener('click', function() {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-</script>
-
-<script>
-  (function () {
-    var btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    var root = document.documentElement;
-
-    btn.addEventListener('click', function () {
-      /* Resolve what is on screen NOW. Without the media-query fallback, the
-         first click on a machine set to dark would "switch" to dark and appear
-         to do nothing. */
-      /* Light is the default, so an absent attribute means light. */
-      var current = root.getAttribute('data-theme') || 'light';
-      var next = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('bloom-theme', next); } catch (e) {}
-    });
-  })();
-</script>
 </body>
 </html>

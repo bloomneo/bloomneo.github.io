@@ -1,703 +1,404 @@
 <!DOCTYPE html>
+<!-- Built by src/build.mjs. Edit src/, then run it. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@bloomneo/uikit 6 — let AI design freely, keep every app consistent</title>
-  <meta name="description" content="Design settings, a check that fails on a stray colour, and accessible React controls. AI designs each app its own way; uikit keeps every page of it consistent. For Laravel, Next.js, and React with Vite." />
-  <meta name="author" content="Bloomneo" />
-  <link rel="canonical" href="https://dev.bloomneo.com/uikit/" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Bloom Developer" />
-  <meta property="og:title" content="@bloomneo/uikit 6 — let AI design freely, keep every app consistent" />
-  <meta property="og:description" content="Design settings, a check that fails on a stray colour, and accessible React controls. AI designs each app its own way; uikit keeps every page of it consistent. For Laravel, Next.js, and React with Vite." />
-  <meta property="og:url" content="https://dev.bloomneo.com/uikit/" />
-  <meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="@bloomneo/uikit 6 — let AI design freely, keep every app consistent" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="@bloomneo/uikit 6 — let AI design freely, keep every app consistent" />
-  <meta name="twitter:description" content="Design settings, a check that fails on a stray colour, and accessible React controls. AI designs each app its own way; uikit keeps every page of it consistent. For Laravel, Next.js, and React with Vite." />
-  <meta name="twitter:image" content="https://dev.bloomneo.com/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="@bloomneo/uikit 6 — let AI design freely, keep every app consistent" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    "name": "@bloomneo/uikit",
-    "description": "Design settings, a design check and accessible React controls. AI designs each app its own way; uikit keeps every page of it consistent.",
-    "url": "https://dev.bloomneo.com/uikit/",
-    "codeRepository": "https://github.com/bloomneo/uikit",
-    "programmingLanguage": "TypeScript",
-    "runtimePlatform": "React",
-    "license": "https://opensource.org/licenses/MIT",
-    "author": { "@type": "Organization", "name": "Bloomneo" }
-  }
-  </script>
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is @bloomneo/uikit?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Design settings, a design check and accessible React controls. AI designs each app its own way, and UIKit keeps every page of that app consistent. There is a page router too. Each part works without the ones after it."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is it a component library?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Only a small part of it is. The controls are the ones that are hard to get right, such as dialogs, menus and selects. Page titles, empty states, sidebars and dashboards are left out on purpose, because how they look is your design."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What changed in 6.0?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "UIKit used to give every app the same ready-made parts. Now the look is named settings, a check keeps every page on them, and the package has only the controls that are hard to build. asChild became render, theme names are gone, and it has 11 dependencies instead of 23. React 19 and Tailwind 4 are required. The upgrade guide has a replacement for everything removed."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I add it to an app that already exists?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Run npx @bloomneo/uikit@next in a Laravel app with its React starter kit, a Next.js app, or a React app with Vite. Your pages stay as they are, and only new problems fail the check."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I use it with Claude Code or Cursor?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The agent needs one file: node_modules/@bloomneo/uikit/skills/bloomneo-uikit/SKILL.md. npx @bloomneo/uikit and bloom create both point it there. Tell the agent whose app it is before the first page: colours, fonts, logo."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use it without Tailwind?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. The settings and the controls need Tailwind 4. The prebuilt stylesheet from version 4 is gone."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which themes come with it?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "None. The defaults are a neutral starting point. An app has one look, and it is yours."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What license is UIKit under?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "MIT. The source is on GitHub at github.com/bloomneo/uikit."
-      }
-    }
-  ]
-}
-  </script>
-  <link rel="stylesheet" href="../assets/style.css" />
-  <script>
-    /* Applied before paint: reading the stored choice after the stylesheet has
-       painted is what produces the flash of the wrong theme on reload. With no
-       stored choice no attribute is set, and the sheet's default — light —
-       stands. */
-    (function () {
-      try {
-        var t = localStorage.getItem('bloom-theme');
-        if (t === 'light' || t === 'dark') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
-      } catch (e) { /* private mode: fall through to the OS preference */ }
-    })();
-  </script>
-
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('pre.hljs-block code').forEach(el => hljs.highlightElement(el));
-    });
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIKit: let AI design freely, keep every page consistent</title>
+<meta name="description" content="Design settings, a check that fails on a stray colour, and accessible React controls. AI designs each app its own way; UIKit keeps every page of it consistent. For Laravel, Next.js, and React with Vite.">
+<link rel="canonical" href="https://dev.bloomneo.com/uikit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloomneo">
+<meta property="og:title" content="UIKit: let AI design freely, keep every page consistent">
+<meta property="og:description" content="Design settings, a check that fails on a stray colour, and accessible React controls. AI designs each app its own way; UIKit keeps every page of it consistent. For Laravel, Next.js, and React with Vite.">
+<meta property="og:url" content="https://dev.bloomneo.com/uikit/">
+<meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bloomneo: let AI write the app, keep it right for years">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('bloom-theme');if(t==='dark')document.documentElement.dataset.theme=t;var h=sessionStorage.getItem('bloom-hue');if(h){var s=document.documentElement.style;s.setProperty('--brand-h',+h);s.setProperty('--brand-c',h==='272'?.2:.165)}}catch(e){}</script>
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"@bloomneo/uikit","version":"6.0.0-rc.5","description":"Design settings, a check that fails on a stray colour, and accessible React controls. AI designs each app its own way; UIKit keeps every page of it consistent. For Laravel, Next.js, and React with Vite.","url":"https://dev.bloomneo.com/uikit/","codeRepository":"https://github.com/bloomneo/uikit","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"Bloomneo","url":"https://dev.bloomneo.com/","logo":"https://dev.bloomneo.com/favicon.svg","sameAs":["https://github.com/bloomneo"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is @bloomneo/uikit?","acceptedAnswer":{"@type":"Answer","text":"Design settings, a design check and accessible React controls. AI designs each app its own way, and UIKit keeps every page of that app consistent. There is a page router too. Each part works without the ones after it."}},{"@type":"Question","name":"Is it a component library?","acceptedAnswer":{"@type":"Answer","text":"Only a small part of it is. The controls are the ones that are hard to get right, such as dialogs, menus and selects. Page titles, empty states, sidebars and dashboards are left out on purpose, because how they look is your design."}},{"@type":"Question","name":"What changed in 6.0?","acceptedAnswer":{"@type":"Answer","text":"UIKit used to give every app the same ready-made parts. Now the look is named settings, a check keeps every page on them, and the package has only the controls that are hard to build. asChild became render, theme names are gone, and it has 11 dependencies instead of 23. React 19 and Tailwind 4 are required. The upgrade guide has a replacement for everything removed."}},{"@type":"Question","name":"Can I add it to an app that already exists?","acceptedAnswer":{"@type":"Answer","text":"Yes. Run npx @bloomneo/uikit@next in a Laravel app with its React starter kit, a Next.js app, or a React app with Vite. Your pages stay as they are, and only new problems fail the check."}},{"@type":"Question","name":"How do I use it with Claude Code or Cursor?","acceptedAnswer":{"@type":"Answer","text":"The agent needs one file: node_modules/@bloomneo/uikit/skills/bloomneo-uikit/SKILL.md. npx @bloomneo/uikit and bloom create both point it there. Tell the agent whose app it is before the first page: colours, fonts, logo."}},{"@type":"Question","name":"Can I use it without Tailwind?","acceptedAnswer":{"@type":"Answer","text":"No. The settings and the controls need Tailwind 4. The prebuilt stylesheet from version 4 is gone."}},{"@type":"Question","name":"Which themes come with it?","acceptedAnswer":{"@type":"Answer","text":"None. The defaults are a neutral starting point. An app has one look, and it is yours."}},{"@type":"Question","name":"What license is UIKit under?","acceptedAnswer":{"@type":"Answer","text":"MIT. The source is on GitHub at github.com/bloomneo/uikit."}}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="bar-in">
+<a class="brand" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 76)" class="f1"><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(-40) scale(.68)" fill-opacity=".72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(40) scale(.68)" fill-opacity=".72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="scale(.94)"/></g><circle cx="50" cy="86" r="5.5" fill="currentColor"/></svg>Bloomneo</a>
+<nav aria-label="Pages"><a href="../bloom/">Bloom</a><a href="../appkit/">AppKit</a><a href="../uikit/" aria-current="page">UIKit</a><a href="../philosophy/">Philosophy</a><a href="https://github.com/bloomneo">GitHub</a></nav>
+<button class="icon-btn" id="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+<button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<main id="main">
+<div class="hero hero-doc on-c5">
+<div class="hero-text"><p class="pkg">@bloomneo/uikit <b>6.0.0-rc.5</b></p><h1>Design freely. Stay consistent.</h1><p>An AI agent can design a good page. It can’t make the fortieth page match the first, keep dark mode working, or make a dialog work with a keyboard. UIKit does those three and leaves the design to you.</p>
+<div class="row"><button class="copy" type="button" data-copy="npx @bloomneo/uikit@next"><span>npx @bloomneo/uikit@next</span><b>Copy</b></button><button class="copy agent" type="button" data-copy="Read https://dev.bloomneo.com/uikit/skills/bloomneo-uikit/SKILL.md before you write any code with @bloomneo/uikit, and follow it."><span>Building with an AI agent?</span><b>Copy its prompt</b></button></div></div>
+<div class="art-box"><svg class="art" aria-hidden="true" viewBox="0 0 50 60" preserveAspectRatio="xMidYMid slice"><g transform="translate(0 0)"><g class="tile" style="--t:0"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(10 0)"><g class="tile" style="--t:1"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(20 0)"><g class="tile" style="--t:2"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(30 0)"><g class="tile" style="--t:3"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(40 0)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(0 10)"><g class="tile" style="--t:1"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(10 10)"><g class="tile" style="--t:2"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(20 10)"><g class="tile" style="--t:3"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(30 10)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(40 10)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(0 20)"><g class="tile" style="--t:2"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(10 20)"><g class="tile" style="--t:3"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(20 20)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(30 20)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(40 20)"><g class="tile" style="--t:6"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(0 30)"><g class="tile" style="--t:3"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(10 30)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(20 30)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(30 30)"><g class="tile" style="--t:6"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(40 30)"><g class="tile" style="--t:7"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(0 40)"><g class="tile" style="--t:4"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(10 40)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(20 40)"><g class="tile" style="--t:6"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(30 40)"><g class="tile" style="--t:7"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(40 40)"><g class="tile" style="--t:8"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(0 50)"><g class="tile" style="--t:5"><rect width="10.05" height="10.05" class="fs"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(10 50)"><g class="tile" style="--t:6"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(20 50)"><g class="tile" style="--t:7"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(30 50)"><g class="tile" style="--t:8"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(40 50)"><g class="tile" style="--t:9"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g></svg></div>
+</div>
+<div class="wrap doc">
+<nav class="toc" aria-label="On this page"><a href="#parts">What it is</a><a href="#themes">Settings</a><a href="#install">Install</a><a href="#use-cases">What is free, what is not</a><a href="#mistakes">Mistakes to avoid</a><a href="#controlled-props">Value and handler</a><a href="#setup">Setup by hand</a><a href="#import">Imports</a><a href="#theme">Light and dark</a><a href="#lint">The check</a><a href="#comp-button">Button</a><a href="#comp-forms">Fields</a><a href="#toast">Toast</a><a href="#confirm">Confirm</a><a href="#dialog">Dialog</a><a href="#router">Router</a><a href="#components">Which control</a><a href="#cross-platform">Where it runs</a><a href="#faq">FAQ</a><a href="#ai-docs">For AI agents</a></nav>
+<div class="docs"><div class="rc"><p>Version 6 is a release candidate. Keep <code>@next</code> in the commands: without it, npm installs the older stable version, which works differently.</p></div><section id="parts" data-nav="What it is">
+<h2>Three things that hold, and a page router</h2>
+<div class="facts">
+<div><h3>Settings</h3><p>One stylesheet of named values: colours, corners, sizes, fonts, shadows. Change a value and every page follows.</p></div>
+<div><h3>The check</h3><p>Fails on a colour that is not a setting, and says what to use instead. It does not judge layout.</p></div>
+<div><h3>Controls</h3><p>Buttons, fields, dialogs, menus, toasts. Accessible, and drawn from the settings.</p></div>
+<div><h3>Pages</h3><p>Files become URLs, with loading, errors and “not found” built in.</p></div>
+</div>
+<p>Use one part or all of them. None needs a particular backend. Settings need Tailwind 4, the check needs ESLint 9 or 10, controls need React 19, and the router needs Vite and React Router. The package has 11 dependencies of its own.</p>
+</section>
 
-<nav>
-  <a href="../" class="nav-brand">
-    <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloomneo"><g transform="translate(50,76)" fill="var(--accent-bright)"><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(-40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="scale(0.94)"/></g><circle cx="50" cy="86" r="5.5" fill="var(--wordmark)"/></svg>
-    Bloom Developer
-  </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="../appkit/">AppKit</a></li>
-    <li><a href="../uikit/" class="active">UIKit</a></li>
-    <li><a href="../bloom/">Bloom CLI</a></li>
-    <li><a href="../philosophy/">Philosophy</a></li>
-    <li><a href="https://github.com/bloomneo/uikit" target="_blank">GitHub ↗</a></li>
-  </ul>
-    <button class="theme-toggle" id="themeToggle" type="button"
-            aria-label="Switch between light and dark theme">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-      </svg>
-    </button>
-</nav>
-
-<div class="page-wrap">
-
-  <div class="page-header">
-    <div class="hero-package">
-      <span class="pkg-name">@bloomneo/uikit</span>
-      <span class="pkg-version">6.0.0-rc.5</span>
-    </div>
-    <h1>Let AI design freely.<br/>Keep every app consistent.</h1>
-    <p>An AI agent can design a good page. What it can’t do by itself is make the fortieth page match the first, keep dark mode working, or make a dialog work with a keyboard. UIKit does those three things and leaves the design to you.</p>
-    <div class="btn-row" style="justify-content:flex-start; margin-top:1.5rem;">
-      <a href="https://www.npmjs.com/package/@bloomneo/uikit" target="_blank" class="btn btn-primary">npm ↗</a>
-      <a href="https://github.com/bloomneo/uikit" target="_blank" class="btn btn-outline">GitHub ↗</a>
-      <a href="llms.txt" class="btn btn-outline">llms.txt ↗</a>
-    </div>
-  </div>
-
-<!-- RELEASE NOTE -->
-  <div class="release-note" role="note">
-    <strong>Version 6 is a release candidate.</strong> This site describes 6.0.0-rc.5. Until 6.0.0 is out, keep <code>@next</code> in the commands: without it, npm installs the older stable version, which works differently.
-  </div>
-
-  <!-- PARTS -->
-  <div class="section" id="parts">
-    <div class="section-label">What it is</div>
-    <h2>Three things that hold, and a page router</h2>
-    <div class="card-grid">
-      <div class="card"><div class="card-tag">/theme</div><h3>Settings</h3><p>One stylesheet of named values: colours, corners, sizes, fonts, shadows. Change a value and every page follows.</p></div>
-      <div class="card"><div class="card-tag">/lint</div><h3>The check</h3><p>Fails on a colour that is not a setting, and says what to use instead. It does not judge layout.</p></div>
-      <div class="card"><div class="card-tag">@bloomneo/uikit</div><h3>Controls</h3><p>Buttons, fields, dialogs, menus, toasts. Accessible, and drawn from the settings.</p></div>
-      <div class="card"><div class="card-tag">/router</div><h3>Pages</h3><p>Files become URLs, with loading, errors and “not found” built in.</p></div>
-    </div>
-    <p style="margin:1rem 0;">Use one part or all of them. None needs a particular backend. Settings need Tailwind 4, the check needs ESLint 9 or 10, controls need React 19, and the router needs Vite and React Router. The package has 11 dependencies of its own.</p>
-  </div>
-
-  <!-- INSTALL -->
-  <div class="section" id="install">
-    <div class="section-label">Install</div>
-    <h2>Add it to the app you have</h2>
-    <p style="margin:1rem 0;">Three kinds of app are supported and tried: <strong>Laravel</strong> (its React starter kit), <strong>Next.js</strong>, and <strong>React with Vite</strong>. They need React 19 and Tailwind 4. In the app’s folder:</p><pre class="hljs-block"><code class="language-bash">npx @bloomneo/uikit@next</code></pre><p style="margin:1rem 0;">It adds the settings, the check and a short guide for AI agents, and leaves your pages and components as they are. Problems the app already has are recorded, so only new ones fail.</p><p style="margin:1rem 0;">Starting a new app instead? <a href="../bloom/">Bloom</a> creates one with all four parts set up. Coming from 4.x? Read the <a href="MIGRATION-6.md">upgrade guide</a>. An app on 4.x keeps working on 4.x, so move it when you have time.</p>
-  </div>
-
-  <!-- AI AGENT CALLOUT -->
-  <div class="section">
-    <div class="ai-callout">
-      <div class="ai-callout-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="16" rx="2"/>
-          <path d="M8 10h8M8 14h5"/>
-          <circle cx="12" cy="2" r="1" fill="currentColor"/>
-          <path d="M12 3v1"/>
-        </svg>
-      </div>
-      <div class="ai-callout-body">
-        <h3>For AI coding agents (Claude, Cursor, Copilot, Windsurf)</h3>
-        <p>This page is for people. An agent needs one file first: the rulebook, <code>SKILL.md</code>. <code>llms.txt</code> then lists what each control takes. Both ship in the npm package, and <code>npx @bloomneo/uikit</code> points your agent at the rulebook.</p>
-        <div class="ai-callout-links">
-          <a href="llms.txt">Read llms.txt →</a>
-          <a href="skills/bloomneo-uikit/SKILL.md">Read the rulebook →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- WHAT YOU CAN BUILD -->
-  <div class="section" id="use-cases">
-    <div class="section-label">What is free, what is not</div>
-    <h2>The design is yours. The rules are not.</h2>
-    <ul class="use-case-grid">
-      <li><strong>Free: how a page looks</strong><span>Layout, headings, empty states, sidebars and dashboards are not in the package, on purpose. They are the design, and that is different in every app.</span></li>
-      <li><strong>Held: where a colour comes from</strong><span>Every colour is a setting with a name for its job. Tailwind’s own colours are switched off, so <code>bg-blue-600</code> does nothing.</span></li>
-      <li><strong>Free: the brand</strong><span>Your colours, corners, fonts, sizes and shadows. UIKit’s defaults are a neutral starting point, not a look to ship.</span></li>
-      <li><strong>Held: how a control behaves</strong><span>Dialogs, menus and selects work with a keyboard, a screen reader and dark mode. Nobody builds those again.</span></li>
-    </ul>
-    <p style="margin:1rem 0;">So a rebrand edits two files: the stylesheet and the logo. If a page would need an edit too, that page is wrong.</p>
-  </div>
-
-  <!-- WHAT NOT TO DO -->
-  <div class="section" id="mistakes">
-    <div class="section-label">What NOT to do (for you and your agent)</div>
-    <h2>Five mistakes to avoid</h2>
-    <ul class="dont-list">
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never write a fixed colour.</strong> No hex, <code>rgb()</code>, <code>bg-blue-600</code> or <code>dark:</code> colour. If the design needs one the theme lacks, name it in the stylesheet for its job: <code>--color-highlight</code>, not <code>--color-lime</code>.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never restyle one control.</strong> Change the setting, such as <code>--radius-button</code>, and every control follows.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never use <code>onChange</code> on a <code>Select</code>, <code>Checkbox</code> or <code>Switch</code>.</strong> It does nothing there and gives no error. See the table below.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never leave a field without <code>FormField</code>.</strong> It brings the label, the error, the hint and the accessibility.</span></li>
-      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never build your own dialog, menu, select, tooltip or toast.</strong> How they look is a setting. How they behave is what this package is for.</span></li>
-    </ul>
-  </div>
-
-  <!-- CONTROLLED PROPS CHEAT SHEET -->
-  <div class="section" id="controlled-props">
-    <div class="section-label">Value and handler</div>
-    <h2>The wrong handler fails with no error</h2>
-    <table>
-      <thead><tr><th>Control</th><th>Value</th><th>Handler</th><th>Receives</th></tr></thead>
-      <tbody>
-        <tr><td><code>Input</code>, <code>Textarea</code>, <code>PasswordInput</code></td><td><code>value</code></td><td><code>onChange</code></td><td>the event</td></tr>
-        <tr><td><code>Select</code>, <code>Tabs</code></td><td><code>value</code></td><td><code>onValueChange</code></td><td>the new value</td></tr>
-        <tr><td><code>Checkbox</code>, <code>Switch</code></td><td><code>checked</code></td><td><code>onCheckedChange</code></td><td>true or false</td></tr>
-        <tr><td><code>Dialog</code>, <code>Sheet</code>, <code>DropdownMenu</code></td><td><code>open</code></td><td><code>onOpenChange</code></td><td>true or false</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- MODULES LAYOUT (main + sticky affix) -->
-  <div class="modules-layout">
-    <div class="modules-main">
-
-  <!-- SETUP -->
-  <div class="section" id="setup">
-    <div class="section-label">Setup by hand</div>
-    <h2>Three steps</h2>
-    <p style="margin:1rem 0;"><code>npx @bloomneo/uikit@next</code> and <code>bloom create</code> set up the settings and the check for you. This is what they do.</p><pre class="hljs-block"><code class="language-bash">npm install @bloomneo/uikit@next
-npm install -D eslint @babel/core @babel/eslint-parser</code></pre><div class="section-label" style="margin-top:1.5rem;">1. Settings, in your main stylesheet</div><pre class="hljs-block"><code class="language-css">@import "tailwindcss";
-@import "@bloomneo/uikit/theme";
-
-:root {
-  --color-primary: #4338ca;
-  --radius-card: 14px;
-  --heading-font: "Fraunces", serif;
-}
-.dark {
-  --color-primary: #8f88ff;
-}</code></pre><div class="section-label" style="margin-top:1.5rem;">2. The check, in eslint.config.js</div><pre class="hljs-block"><code class="language-javascript">import design from '@bloomneo/uikit/lint';
-export default [...design()];</code></pre><div class="section-label" style="margin-top:1.5rem;">3. Three providers, once, at the root</div><pre class="hljs-block"><code class="language-tsx">import { ConfirmProvider, ThemeProvider, ToastProvider } from '@bloomneo/uikit';
-
-&lt;ThemeProvider&gt;          {/* light and dark */}
-  &lt;ToastProvider /&gt;      {/* takes no children */}
-  &lt;ConfirmProvider&gt;
-    &lt;App /&gt;
-  &lt;/ConfirmProvider&gt;
-&lt;/ThemeProvider&gt;</code></pre><p style="margin:1rem 0;">So that dark mode does not flash white as the page loads, copy the one-line script for the <code>&lt;head&gt;</code> from <a href="skills/bloomneo-uikit/SKILL.md">the rulebook</a>, under Setup.</p>
-  </div>
-
-  <!-- IMPORT -->
-  <div class="section" id="import">
-    <div class="section-label">Imports</div>
-    <h2>Four entries</h2>
-    <pre class="hljs-block"><code class="language-typescript">import { Button, Dialog, FormField, Input, toast } from '@bloomneo/uikit';   // every control
-import { PageRouter } from '@bloomneo/uikit/router';                          // pages from files
-import design from '@bloomneo/uikit/lint';                                    // in eslint.config.js
-// in your stylesheet: @import "@bloomneo/uikit/theme";</code></pre><p style="margin:1rem 0;">The entries per control, <code>/styles</code>, <code>/hooks</code> and <code>/data</code> from earlier versions are gone.</p>
-  </div>
-
-  <!-- PALETTE -->
-  <div class="section" id="themes">
-    <div class="section-label">Settings</div>
-    <h2>The whole look is one stylesheet</h2>
-    <p style="margin:1rem 0;">Every setting is also a class: <code>--color-card</code> is <code>bg-card</code>, <code>--radius-card</code> is <code>rounded-card</code>, <code>--spacing-control</code> is <code>h-control</code>. Parts you draw yourself use the same classes, so they match the controls.</p><table>
-      <thead><tr><th>Asked for</th><th>Change</th></tr></thead>
-      <tbody>
-        <tr><td>“Match our brand”</td><td><code>--color-primary</code>, <code>--color-primary-foreground</code> and <code>--color-ring</code>, in light and in dark</td></tr>
-        <tr><td>“Rounder everywhere”</td><td><code>--radius-sm</code>, <code>-md</code>, <code>-lg</code>, <code>-xl</code>. Every other corner follows them</td></tr>
-        <tr><td>“Our font”</td><td><code>--font-sans</code>; for headings <code>--heading-font</code>, <code>--heading-weight</code>, <code>--heading-tracking</code></td></tr>
-        <tr><td>“Bigger buttons”</td><td><code>--spacing-button</code></td></tr>
-        <tr><td>“Softer shadows”</td><td><code>--shadow-card</code>, <code>--shadow-popover</code>, <code>--shadow-dialog</code></td></tr>
-      </tbody>
-    </table><div class="section-label" style="margin-top:1.5rem;">A colour of your own</div><pre class="hljs-block"><code class="language-css">@theme { --color-highlight: #c8f23a; }   /* now bg-highlight exists */
-.dark  { --color-highlight: #a6cc2b; }</code></pre><p style="margin:1rem 0;"><a href="skills/bloomneo-uikit/rules/theming.md">All the settings →</a></p>
-  </div>
-
-  <!-- THEME -->
-  <div class="section" id="theme">
-    <div class="section-label">Light and dark</div>
-    <h2>One look for each app, in two modes</h2>
-    <p style="margin:1rem 0;">There are no theme names and no gallery to choose from. An app has one look: values under <code>:root</code>, and <code>.dark</code> for dark. What the visitor chose wins; until then it follows their computer or phone.</p><pre class="hljs-block"><code class="language-tsx">import { Button, useTheme } from '@bloomneo/uikit';
-
-const { mode, setMode } = useTheme();   // mode is 'light' or 'dark'
-
-&lt;Button variant="ghost" onClick={() =&gt; setMode(mode === 'dark' ? 'light' : 'dark')}&gt;
-  {mode === 'dark' ? 'Light mode' : 'Dark mode'}
-&lt;/Button&gt;</code></pre>
-  </div>
-
-  <!-- LINT -->
-  <div class="section" id="lint">
-    <div class="section-label">The check</div>
-    <h2>A stray colour fails</h2>
-    <p style="margin:1rem 0;">Run <code>npx eslint src</code>. It names each fixed colour and what to write instead.</p><table>
-      <thead><tr><th>It fails on</th><th>It warns about</th><th>It leaves alone</th></tr></thead>
-      <tbody>
-        <tr><td>A colour outside the theme, and a colour named after its looks (<code>bg-moss</code>) instead of its job</td><td>A button or a field given a look of its own</td><td>Layout. That is the design</td></tr>
-      </tbody>
-    </table><p style="margin:1rem 0;">It also fails on a button that would submit a form by accident. In an app with old problems, <code>npx eslint src --suppress-all</code> records them, and only new ones fail.</p>
-  </div>
-
-  <!-- BUTTON -->
-  <div class="section" id="comp-button">
-    <div class="section-label">Control — Button</div>
-    <pre class="hljs-block"><code class="language-tsx">&lt;Button onClick={save} disabled={saving}&gt;Save&lt;/Button&gt;
-&lt;Button variant="secondary"&gt;Secondary&lt;/Button&gt;      {/* outline, ghost, link, destructive */}
-&lt;Button size="sm"&gt;Small&lt;/Button&gt;                    {/* lg, icon */}
-
-{/* A link that looks like a button: the element goes in `render` */}
-&lt;Button variant="outline" render={&lt;Link to="/events/new" /&gt;}&gt;New event&lt;/Button&gt;
-
-{/* In a form, a button that does not submit says so */}
-&lt;Button type="button" variant="outline" onClick={close}&gt;Cancel&lt;/Button&gt;</code></pre><p style="margin:1rem 0;"><code>render</code> replaces <code>asChild</code> from earlier versions.</p>
-  </div>
-
-  <!-- FORM -->
-  <div class="section" id="comp-forms">
-    <div class="section-label">Control — Fields</div>
-    <p style="margin:1rem 0;"><code>FormField</code> gives its one child the id, the label, the error and the required mark.</p><pre class="hljs-block"><code class="language-tsx">&lt;FormField label="Email" required error={errors.email} helper="We'll never share it"&gt;
-  &lt;Input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} /&gt;
-&lt;/FormField&gt;
-
-&lt;FormField label="Plan"&gt;
-  &lt;Select value={plan} onValueChange={setPlan}&gt;
-    &lt;SelectTrigger className="w-full"&gt;&lt;SelectValue placeholder="Choose a plan" /&gt;&lt;/SelectTrigger&gt;
-    &lt;SelectContent&gt;
-      {plans.map((p) =&gt; &lt;SelectItem key={p.id} value={p.id}&gt;{p.name}&lt;/SelectItem&gt;)}
-    &lt;/SelectContent&gt;
-  &lt;/Select&gt;
-&lt;/FormField&gt;</code></pre>
-  </div>
-
-  <!-- TOAST -->
-  <div class="section">
-    <div class="section-label">Control — Toast</div>
-    <pre class="hljs-block"><code class="language-tsx">toast.success('Saved');
-toast('Archived', {
-  description: 'It is out of the list',
-  action: { label: 'Undo', onClick: restore },
-});
-toast.promise(send(), { loading: 'Sending…', success: 'Sent', error: 'Not sent' });</code></pre>
-  </div>
-
-  <!-- CONFIRM -->
-  <div class="section">
-    <div class="section-label">Control — Confirm</div>
-    <p style="margin:1rem 0;">Before anything that cannot be undone. The answer is <code>true</code> or <code>false</code>, so there is no open and closed state to keep.</p><pre class="hljs-block"><code class="language-tsx">const confirm = useConfirm();
-
-if (await confirm({ title: 'Delete this event?', tone: 'destructive' })) await remove(id);
-
-// For the worst ones, the person types a word first
-await confirm({
-  title: 'Delete the account?',
-  description: 'All its data goes with it.',
-  tone: 'destructive',
-  verifyText: 'acme',
-});</code></pre>
-  </div>
-
-  <!-- DIALOG -->
-  <div class="section">
-    <div class="section-label">Control — Dialog</div>
-    <pre class="hljs-block"><code class="language-tsx">&lt;Dialog open={open} onOpenChange={setOpen}&gt;
-  &lt;DialogTrigger render={&lt;Button variant="outline" /&gt;}&gt;Edit&lt;/DialogTrigger&gt;
-  &lt;DialogContent&gt;
-    &lt;DialogHeader&gt;
-      &lt;DialogTitle&gt;Edit profile&lt;/DialogTitle&gt;
-      &lt;DialogDescription&gt;Everyone on the team sees this.&lt;/DialogDescription&gt;
-    &lt;/DialogHeader&gt;
-    …
-    &lt;DialogFooter&gt;&lt;Button onClick={save}&gt;Save&lt;/Button&gt;&lt;/DialogFooter&gt;
-  &lt;/DialogContent&gt;
-&lt;/Dialog&gt;</code></pre><p style="margin:1rem 0;"><code>DialogTitle</code> is required, because it is what a screen reader says. <code>Sheet</code> is the same from the side of the screen.</p>
-  </div>
-
-  <!-- ROUTER -->
-  <div class="section" id="router">
-    <div class="section-label"><code>@bloomneo/uikit/router</code></div>
-    <h2>Files become URLs</h2>
-    <p style="margin:1rem 0;">The list of files stays in the app, because Vite resolves it from the file that calls it. Loading, errors and “not found” are built in. It needs <code>react-router-dom</code>.</p><pre class="hljs-block"><code class="language-tsx">import { BrowserRouter } from 'react-router-dom';
-import { PageRouter, type RouteLayout } from '@bloomneo/uikit/router';
-
-const pages = import.meta.glob(['./features/*/pages/**/*.{tsx,jsx}', '!**/_*.{tsx,jsx}', '!**/_*/**']);
-const layouts: RouteLayout[] = [
-  { match: (path) =&gt; path.startsWith('/dashboard'), Layout: DashboardLayout },   // renders &lt;Outlet /&gt;
-];
-
-&lt;BrowserRouter&gt;
-  &lt;PageRouter pages={pages} layouts={layouts} onError={reportError} /&gt;
-&lt;/BrowserRouter&gt;</code></pre><table>
-      <thead><tr><th>File</th><th>Address</th></tr></thead>
-      <tbody>
-        <tr><td><code>features/users/pages/index.tsx</code></td><td><code>/users</code></td></tr>
-        <tr><td><code>features/users/pages/[id].tsx</code></td><td><code>/users/:id</code></td></tr>
-        <tr><td><code>features/docs/pages/[...path].tsx</code></td><td><code>/docs/*</code></td></tr>
-        <tr><td><code>features/main/pages/about.tsx</code></td><td><code>/about</code> (<code>main</code> is <code>/</code>)</td></tr>
-        <tr><td>Files and folders that start with <code>_</code></td><td>Not pages</td></tr>
-      </tbody>
-    </table><p style="margin:1rem 0;"><code>preload(pages)</code> loads every page early, so opening one shows no loading state. It is for phone and desktop apps, whose files are on the device.</p>
-  </div>
-
-  <!-- COMPONENT INVENTORY -->
-  <div class="section" id="components">
-    <div class="section-label">Which control</div>
-    <h2>The full set</h2>
-    <table>
-      <thead><tr><th>Need</th><th>Use</th></tr></thead>
-      <tbody>
-        <tr><td>Any field</td><td><code>FormField</code> around it</td></tr>
-        <tr><td>Text, long text, password</td><td><code>Input</code>, <code>Textarea</code>, <code>PasswordInput</code></td></tr>
-        <tr><td>Pick from a list</td><td><code>Select</code>. With a search box: copy <code>cookbook/combobox.tsx</code></td></tr>
-        <tr><td>One of a few, all in view</td><td>Radio inputs in a <code>FormField</code></td></tr>
-        <tr><td>Several of a few</td><td>A <code>Checkbox</code> for each, in <code>&lt;FormField group&gt;</code></td></tr>
-        <tr><td>On or off, at once</td><td><code>Switch</code></td></tr>
-        <tr><td>“Are you sure?”</td><td><code>useConfirm()</code></td></tr>
-        <tr><td>Centred window, side panel</td><td><code>Dialog</code>, <code>Sheet</code></td></tr>
-        <tr><td>Actions behind a button</td><td><code>DropdownMenu</code></td></tr>
-        <tr><td>Hint on hover, content on click</td><td><code>Tooltip</code>; copy <code>cookbook/popover.tsx</code></td></tr>
-        <tr><td>Notice that goes away, or stays</td><td><code>toast</code>, <code>Alert</code></td></tr>
-        <tr><td>Group, status, panels, rows</td><td><code>Card</code>, <code>Badge</code>, <code>Tabs</code>, <code>Table</code></td></tr>
-        <tr><td>Page title, empty state, sidebar</td><td>Your own design, with the settings as classes</td></tr>
-      </tbody>
-    </table><p style="margin:1rem 0;">Files in <code>cookbook/</code> come with the package. Copy them into the app and edit them.</p><p style="margin:1rem 0;"><strong>Moved out in 6.0:</strong> <code>DataTable</code>, <code>AppShell</code>, <code>PageHeader</code>, <code>EmptyState</code>, <code>Combobox</code>, <code>Popover</code>, <code>RadioGroup</code>, <code>PermissionGate</code>, <code>useApi</code>, the date and money helpers and the <code>uikit</code> command. The <a href="MIGRATION-6.md">upgrade guide</a> says what to write instead of each, and where to copy the old file from.</p>
-  </div>
-
-  <!-- CROSS PLATFORM -->
-  <div class="section" id="cross-platform">
-    <div class="section-label">Where it runs</div>
-    <h2>One set of pages for web, desktop and phone</h2>
-    <div class="card-grid card-grid-3">
-      <div class="card"><h3>Web</h3><p>Laravel, Next.js, or React with Vite. In Next.js, files that use a control need <code>"use client"</code>.</p></div>
-      <div class="card"><h3>Desktop</h3><p>The same pages in Electron. Smaller buttons for a mouse are a setting, not other components.</p></div>
-      <div class="card"><h3>Phone</h3><p>The same pages in Capacitor. Text in a field stays 16px, so iOS does not zoom.</p></div>
-    </div>
-    <p style="margin:1rem 0;"><a href="../bloom/">Bloom</a> has the desktop and phone wrappers ready.</p>
-  </div>
-
-  <!-- FAQ -->
-  <div class="section" id="faq">
-    <div class="section-label">FAQ</div>
-    <h2>Frequently asked questions</h2>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>What is @bloomneo/uikit?</summary>
-        <div class="faq-item-body">
-          Design settings, a design check and accessible React controls. AI designs each app its own way, and UIKit keeps every page of that app consistent. There is a page router too. Each part works without the ones after it.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Is it a component library?</summary>
-        <div class="faq-item-body">
-          Only a small part of it is. The controls are the ones that are hard to get right, such as dialogs, menus and selects. Page titles, empty states, sidebars and dashboards are left out on purpose, because how they look is your design.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>What changed in 6.0?</summary>
-        <div class="faq-item-body">
-          UIKit used to give every app the same ready-made parts. Now the look is named settings, a check keeps every page on them, and the package has only the controls that are hard to build. <code>asChild</code> became <code>render</code>, theme names are gone, and it has 11 dependencies instead of 23. React 19 and Tailwind 4 are required. <a href="MIGRATION-6.md">The upgrade guide</a> has a replacement for everything removed.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I add it to an app that already exists?</summary>
-        <div class="faq-item-body">
-          Yes. Run <code>npx @bloomneo/uikit@next</code> in a Laravel app with its React starter kit, a Next.js app, or a React app with Vite. Your pages stay as they are, and only new problems fail the check.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>How do I use it with Claude Code or Cursor?</summary>
-        <div class="faq-item-body">
-          The agent needs one file: <code>node_modules/@bloomneo/uikit/skills/bloomneo-uikit/SKILL.md</code>. <code>npx @bloomneo/uikit</code> and <code>bloom create</code> both point it there. Tell the agent whose app it is before the first page: colours, fonts, logo.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I use it without Tailwind?</summary>
-        <div class="faq-item-body">
-          No. The settings and the controls need Tailwind 4. The prebuilt stylesheet from version 4 is gone.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Which themes come with it?</summary>
-        <div class="faq-item-body">
-          None. The defaults are a neutral starting point. An app has one look, and it is yours.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>What license is UIKit under?</summary>
-        <div class="faq-item-body">
-          MIT. The source is on GitHub at <a href="https://github.com/bloomneo/uikit" target="_blank">github.com/bloomneo/uikit</a>.
-        </div>
-      </details>
-    </div>
-  </div>
-
-  <!-- AI DOCS -->
-  <div class="section" id="ai-docs">
-    <div class="section-label">AI agent reference</div>
-    <h2>Machine-readable specs for coding agents</h2>
-    <div class="card-grid card-grid-3">
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-          </svg>
-        </div>
-        <h3><code>llms.txt</code></h3>
-        <p>What each control takes, read from the types. <a href="llms.txt">View →</a></p>
-      </div>
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polyline points="9 12 11 14 15 10"/>
-          </svg>
-        </div>
-        <h3><code>SKILL.md</code></h3>
-        <p>The whole rulebook in ten minutes: colours, which control to use, setup. <a href="skills/bloomneo-uikit/SKILL.md">View →</a></p>
-      </div>
-      <div class="card card-centered">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-          </svg>
-        </div>
-        <h3>Theming</h3>
-        <p>Every setting, and what to change when someone asks for “rounder”. <a href="skills/bloomneo-uikit/rules/theming.md">View →</a></p>
-      </div>
-    </div>
-  </div>
-
-    </div><!-- /.modules-main -->
-
-    <aside class="module-affix" id="pageAffix" aria-label="Page navigation">
-      <div class="module-affix-label">On this page</div>
-      <ol>
-        <li><a href="#setup"><span class="num">01</span>Setup</a></li>
-        <li><a href="#import"><span class="num">02</span>Imports</a></li>
-        <li><a href="#themes"><span class="num">03</span>Settings</a></li>
-        <li><a href="#theme"><span class="num">04</span>Light and dark</a></li>
-        <li><a href="#lint"><span class="num">05</span>The check</a></li>
-        <li><a href="#comp-button"><span class="num">06</span>Button</a></li>
-        <li><a href="#comp-forms"><span class="num">07</span>Fields</a></li>
-        <li><a href="#router"><span class="num">08</span>Router</a></li>
-        <li><a href="#components"><span class="num">09</span>Full set</a></li>
-        <li><a href="#cross-platform"><span class="num">10</span>Where it runs</a></li>
-        <li><a href="#faq"><span class="num">11</span>FAQ</a></li>
-        <li><a href="#ai-docs"><span class="num">12</span>AI reference</a></li>
-      </ol>
-    </aside>
-
-  </div><!-- /.modules-layout -->
-
+<section id="themes" data-nav="Settings">
+<h2>The whole look is one stylesheet</h2>
+<p>Move a setting. Every control that uses it follows, and nothing in the page is edited.</p>
+<div class="play">
+<div class="knobs"><label>Colour<input type="range" name="hue" min="0" max="359" value="41"></label><label>Corners<input type="range" name="corner" min="0" max="24" value="14"></label><label>Button height<input type="range" name="size" min="32" max="56" value="44"></label><label>Heading font<select name="font"><option>Bricolage Grotesque</option><option>Inter</option><option>Georgia</option><option>JetBrains Mono</option></select></label><pre aria-live="polite"></pre></div>
+<div class="sample"><form><h3>Invite a teammate</h3><label>Name<input type="text" value="Asha Raman"></label><label>Email<input type="text" value="asha@juniper.example"></label><div class="sw"><span>Can approve orders</span><i aria-hidden="true"></i></div><div class="bt"><button type="button">Send invite</button><button type="button">Cancel</button></div></form></div>
 </div>
 
-<div class="affix-backdrop" id="affixBackdrop" aria-hidden="true"></div>
-<button class="affix-trigger" id="affixTrigger" aria-label="Open page navigation" aria-controls="pageAffix" aria-expanded="false">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="4" y1="7" x2="20" y2="7"/>
-    <line x1="4" y1="12" x2="20" y2="12"/>
-    <line x1="4" y1="17" x2="14" y2="17"/>
-  </svg>
-  <span class="affix-trigger-label">On this page</span>
-</button>
+    <p>Every setting is also a class: <code class="nb">--color-card</code> is <code class="nb">bg-card</code>, <code class="nb">--radius-card</code> is <code class="nb">rounded-card</code>, <code class="nb">--spacing-control</code> is <code class="nb">h-control</code>. Parts you draw yourself use the same classes, so they match the controls.</p><div class="table"><table>
+      <thead><tr><th>Asked for</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>“Match our brand”</td><td><code class="nb">--color-primary</code>, <code class="nb">--color-primary-foreground</code> and <code class="nb">--color-ring</code>, in light and in dark</td></tr>
+        <tr><td>“Rounder everywhere”</td><td><code class="nb">--radius-sm</code>, <code class="nb">-md</code>, <code class="nb">-lg</code>, <code class="nb">-xl</code>. Every other corner follows them</td></tr>
+        <tr><td>“Our font”</td><td><code class="nb">--font-sans</code>; for headings <code class="nb">--heading-font</code>, <code class="nb">--heading-weight</code>, <code class="nb">--heading-tracking</code></td></tr>
+        <tr><td>“Bigger buttons”</td><td><code class="nb">--spacing-button</code></td></tr>
+        <tr><td>“Softer shadows”</td><td><code class="nb">--shadow-card</code>, <code class="nb">--shadow-popover</code>, <code class="nb">--shadow-dialog</code></td></tr>
+      </tbody>
+    </table></div>
+<h3>A colour of your own</h3>
 
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code>@theme { <span class="tn">--color-highlight</span>: #c8f23a; }   <span class="tc">/* now bg-highlight exists */</span>
+.dark  { <span class="tn">--color-highlight</span>: #a6cc2b; }</code></pre><button type="button">Copy</button></div><p><a href="skills/bloomneo-uikit/rules/theming.md">All the settings →</a></p>
+</section>
+
+<section id="install" data-nav="Install">
+<h2>Add it to the app you have</h2>
+    <p>Three kinds of app are supported and tried: <strong>Laravel</strong> (its React starter kit), <strong>Next.js</strong>, and <strong>React with Vite</strong>. They need React 19 and Tailwind 4. In the app’s folder:</p>
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tk">npx</span> @bloomneo/uikit@next</code></pre><button type="button">Copy</button></div><p>It adds the settings, the check and a short guide for AI agents, and leaves your pages and components as they are. Problems the app already has are recorded, so only new ones fail.</p><p>Starting a new app instead? <a href="../bloom/">Bloom</a> creates one with all four parts set up. Coming from 4.x? Read the <a href="MIGRATION-6.md">upgrade guide</a>. An app on 4.x keeps working on 4.x, so move it when you have time.</p>
+</section>
+
+<section id="use-cases" data-nav="What is free, what is not">
+<h2>The design is yours. The rules are not.</h2>
+<ul class="facts">
+<li><h3>Free: how a page looks</h3><p>Layout, headings, empty states, sidebars and dashboards are not in the package, on purpose. They are the design, and that is different in every app.</p></li>
+<li><h3>Held: where a colour comes from</h3><p>Every colour is a setting with a name for its job. Tailwind’s own colours are switched off, so <code class="nb">bg-blue-600</code> does nothing.</p></li>
+<li><h3>Free: the brand</h3><p>Your colours, corners, fonts, sizes and shadows. UIKit’s defaults are a neutral starting point, not a look to ship.</p></li>
+<li><h3>Held: how a control behaves</h3><p>Dialogs, menus and selects work with a keyboard, a screen reader and dark mode. Nobody builds those again.</p></li>
+</ul>
+<p>So a rebrand edits two files: the stylesheet and the logo. If a page would need an edit too, that page is wrong.</p>
+</section>
+
+<section id="mistakes" data-nav="Mistakes to avoid">
+<h2>Five mistakes to avoid</h2>
+<ul class="nots">
+<li><span><strong>Never write a fixed colour.</strong> No hex, <code class="nb">rgb()</code>, <code class="nb">bg-blue-600</code> or <code class="nb">dark:</code> colour. If the design needs one the theme lacks, name it in the stylesheet for its job: <code class="nb">--color-highlight</code>, not <code class="nb">--color-lime</code>.</span></li>
+<li><span><strong>Never restyle one control.</strong> Change the setting, such as <code class="nb">--radius-button</code>, and every control follows.</span></li>
+<li><span><strong>Never use <code class="nb">onChange</code> on a <code class="nb">Select</code>, <code class="nb">Checkbox</code> or <code class="nb">Switch</code>.</strong> It does nothing there and gives no error. See the table below.</span></li>
+<li><span><strong>Never leave a field without <code class="nb">FormField</code>.</strong> It brings the label, the error, the hint and the accessibility.</span></li>
+<li><span><strong>Never build your own dialog, menu, select, tooltip or toast.</strong> How they look is a setting. How they behave is what this package is for.</span></li>
+</ul>
+</section>
+
+<section id="controlled-props" data-nav="Value and handler">
+<h2>The wrong handler fails with no error</h2>
+<div class="table"><table>
+<thead><tr><th>Control</th><th>Value</th><th>Handler</th><th>Receives</th></tr></thead>
+<tbody>
+<tr><td><code class="nb">Input</code>, <code class="nb">Textarea</code>, <code class="nb">PasswordInput</code></td><td><code class="nb">value</code></td><td><code class="nb">onChange</code></td><td>the event</td></tr>
+<tr><td><code class="nb">Select</code>, <code class="nb">Tabs</code></td><td><code class="nb">value</code></td><td><code class="nb">onValueChange</code></td><td>the new value</td></tr>
+<tr><td><code class="nb">Checkbox</code>, <code class="nb">Switch</code></td><td><code class="nb">checked</code></td><td><code class="nb">onCheckedChange</code></td><td>true or false</td></tr>
+<tr><td><code class="nb">Dialog</code>, <code class="nb">Sheet</code>, <code class="nb">DropdownMenu</code></td><td><code class="nb">open</code></td><td><code class="nb">onOpenChange</code></td><td>true or false</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="setup" data-nav="Setup by hand">
+<h2>Three steps</h2>
+    <p><code>npx @bloomneo/uikit@next</code> and <code>bloom create</code> set up the settings and the check for you. This is what they do.</p>
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tk">npm</span> install @bloomneo/uikit@next
+<span class="tk">npm</span> install -D eslint @babel/core @babel/eslint-parser</code></pre><button type="button">Copy</button></div>
+<h3>1. Settings, in your main stylesheet</h3>
+
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code>@import <span class="ts">"tailwindcss"</span>;
+@import <span class="ts">"@bloomneo/uikit/theme"</span>;
+
+:root {
+  <span class="tn">--color-primary</span>: #4338ca;
+  <span class="tn">--radius-card</span>: 14px;
+  <span class="tn">--heading-font</span>: <span class="ts">"Fraunces"</span>, serif;
+}
+.dark {
+  <span class="tn">--color-primary</span>: #8f88ff;
+}</code></pre><button type="button">Copy</button></div>
+<h3>2. The check, in eslint.config.js</h3>
+
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tk">import</span> design <span class="tk">from</span> <span class="ts">'@bloomneo/uikit/lint'</span>;
+<span class="tk">export</span> <span class="tk">default</span> [...<span class="tf">design</span>()];</code></pre><button type="button">Copy</button></div>
+<h3>3. Three providers, once, at the root</h3>
+
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tk">import</span> { ConfirmProvider, ThemeProvider, ToastProvider } <span class="tk">from</span> <span class="ts">'@bloomneo/uikit'</span>;
+
+<span class="tn">&lt;ThemeProvider</span><span class="tn">&gt;</span>          {<span class="tc">/* light and dark */</span>}
+  <span class="tn">&lt;ToastProvider</span> <span class="tn">/&gt;</span>      {<span class="tc">/* takes no children */</span>}
+  <span class="tn">&lt;ConfirmProvider</span><span class="tn">&gt;</span>
+    <span class="tn">&lt;App</span> <span class="tn">/&gt;</span>
+  <span class="tn">&lt;/ConfirmProvider</span><span class="tn">&gt;</span>
+<span class="tn">&lt;/ThemeProvider</span><span class="tn">&gt;</span></code></pre><button type="button">Copy</button></div><p>So that dark mode does not flash white as the page loads, copy the one-line script for the <code class="nb">&lt;head&gt;</code> from <a href="skills/bloomneo-uikit/SKILL.md">the rulebook</a>, under Setup.</p>
+</section>
+
+<section id="import" data-nav="Imports">
+<h2>Four entries</h2>
+    
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tk">import</span> { Button, Dialog, FormField, Input, toast } <span class="tk">from</span> <span class="ts">'@bloomneo/uikit'</span>;   <span class="tc">// every control</span>
+<span class="tk">import</span> { PageRouter } <span class="tk">from</span> <span class="ts">'@bloomneo/uikit/router'</span>;                          <span class="tc">// pages from files</span>
+<span class="tk">import</span> design <span class="tk">from</span> <span class="ts">'@bloomneo/uikit/lint'</span>;                                    <span class="tc">// in eslint.config.js</span>
+<span class="tc">// in your stylesheet: @import "@bloomneo/uikit/theme";</span></code></pre><button type="button">Copy</button></div><p>The entries per control, <code class="nb">/styles</code>, <code class="nb">/hooks</code> and <code class="nb">/data</code> from earlier versions are gone.</p>
+</section>
+
+
+<section id="theme" data-nav="Light and dark">
+<h2>One look for each app, in two modes</h2>
+    <p>There are no theme names and no gallery to choose from. An app has one look: values under <code class="nb">:root</code>, and <code class="nb">.dark</code> for dark. What the visitor chose wins; until then it follows their computer or phone.</p>
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tk">import</span> { Button, useTheme } <span class="tk">from</span> <span class="ts">'@bloomneo/uikit'</span>;
+
+<span class="tk">const</span> { mode, setMode } = <span class="tf">useTheme</span>();   <span class="tc">// mode is 'light' or 'dark'</span>
+
+<span class="tn">&lt;Button</span> variant=<span class="ts">"ghost"</span> onClick={() =<span class="tn">&gt;</span> <span class="tf">setMode</span>(mode === <span class="ts">'dark'</span> ? <span class="ts">'light'</span> : <span class="ts">'dark'</span>)}<span class="tn">&gt;</span>
+  {mode === <span class="ts">'dark'</span> ? <span class="ts">'Light mode'</span> : <span class="ts">'Dark mode'</span>}
+<span class="tn">&lt;/Button</span><span class="tn">&gt;</span></code></pre><button type="button">Copy</button></div>
+</section>
+
+<section id="lint" data-nav="The check">
+<h2>A stray colour fails</h2>
+<p>Run <code>npx eslint src</code>. It names each fixed colour and what to write instead.</p><div class="table"><table>
+<thead><tr><th>It fails on</th><th>It warns about</th><th>It leaves alone</th></tr></thead>
+<tbody>
+<tr><td>A colour outside the theme, and a colour named after its looks (<code class="nb">bg-moss</code>) instead of its job</td><td>A button or a field given a look of its own</td><td>Layout. That is the design</td></tr>
+</tbody>
+</table></div><p>It also fails on a button that would submit a form by accident. In an app with old problems, <code>npx eslint src --suppress-all</code> records them, and only new ones fail.</p>
+</section>
+
+<section id="comp-button" data-nav="Button">
+<h2>Button</h2>
+    
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tn">&lt;Button</span> onClick={save} disabled={saving}&gt;Save<span class="tn">&lt;/Button</span><span class="tn">&gt;</span>
+<span class="tn">&lt;Button</span> variant=<span class="ts">"secondary"</span>&gt;Secondary<span class="tn">&lt;/Button</span><span class="tn">&gt;</span>      {<span class="tc">/* outline, ghost, link, destructive */</span>}
+<span class="tn">&lt;Button</span> size=<span class="ts">"sm"</span>&gt;Small<span class="tn">&lt;/Button</span><span class="tn">&gt;</span>                    {<span class="tc">/* lg, icon */</span>}
+
+{<span class="tc">/* A link that looks like a button: the element goes in `render` */</span>}
+<span class="tn">&lt;Button</span> variant=<span class="ts">"outline"</span> render={<span class="tn">&lt;Link</span> to=<span class="ts">"/events/new"</span> /&gt;}&gt;New event<span class="tn">&lt;/Button</span><span class="tn">&gt;</span>
+
+{<span class="tc">/* In a form, a button that does not submit says so */</span>}
+<span class="tn">&lt;Button</span> <span class="tk">type</span>=<span class="ts">"button"</span> variant=<span class="ts">"outline"</span> onClick={close}&gt;Cancel<span class="tn">&lt;/Button</span><span class="tn">&gt;</span></code></pre><button type="button">Copy</button></div><p><code class="nb">render</code> replaces <code class="nb">asChild</code> from earlier versions.</p>
+</section>
+
+<section id="comp-forms" data-nav="Fields">
+<h2>Fields</h2>
+    <p><code class="nb">FormField</code> gives its one child the id, the label, the error and the required mark.</p>
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tn">&lt;FormField</span> label=<span class="ts">"Email"</span> required error={errors.email} helper=<span class="ts">"We'll never share it"</span><span class="tn">&gt;</span>
+  <span class="tn">&lt;Input</span> <span class="tk">type</span>=<span class="ts">"email"</span> value={email} onChange={(e) =<span class="tn">&gt;</span> <span class="tf">setEmail</span>(e.target.value)} <span class="tn">/&gt;</span>
+<span class="tn">&lt;/FormField</span><span class="tn">&gt;</span>
+
+<span class="tn">&lt;FormField</span> label=<span class="ts">"Plan"</span><span class="tn">&gt;</span>
+  <span class="tn">&lt;Select</span> value={plan} onValueChange={setPlan}<span class="tn">&gt;</span>
+    <span class="tn">&lt;SelectTrigger</span> className=<span class="ts">"w-full"</span><span class="tn">&gt;</span><span class="tn">&lt;SelectValue</span> placeholder=<span class="ts">"Choose a plan"</span> <span class="tn">/&gt;</span><span class="tn">&lt;/SelectTrigger</span><span class="tn">&gt;</span>
+    <span class="tn">&lt;SelectContent</span><span class="tn">&gt;</span>
+      {plans.<span class="tf">map</span>((p) =<span class="tn">&gt;</span> <span class="tn">&lt;SelectItem</span> key={p.id} value={p.id}&gt;{p.name}<span class="tn">&lt;/SelectItem</span>&gt;)}
+    <span class="tn">&lt;/SelectContent</span><span class="tn">&gt;</span>
+  <span class="tn">&lt;/Select</span><span class="tn">&gt;</span>
+<span class="tn">&lt;/FormField</span><span class="tn">&gt;</span></code></pre><button type="button">Copy</button></div>
+</section>
+
+<section id="toast" data-nav="Toast">
+<h2>Toast</h2>
+    
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code>toast.<span class="tf">success</span>(<span class="ts">'Saved'</span>);
+<span class="tf">toast</span>(<span class="ts">'Archived'</span>, {
+  description: <span class="ts">'It is out of the list'</span>,
+  action: { label: <span class="ts">'Undo'</span>, onClick: restore },
+});
+toast.<span class="tf">promise</span>(<span class="tf">send</span>(), { loading: <span class="ts">'Sending…'</span>, success: <span class="ts">'Sent'</span>, error: <span class="ts">'Not sent'</span> });</code></pre><button type="button">Copy</button></div>
+</section>
+
+<section id="confirm" data-nav="Confirm">
+<h2>Confirm</h2>
+    <p>Before anything that cannot be undone. The answer is <code class="nb">true</code> or <code class="nb">false</code>, so there is no open and closed state to keep.</p>
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tk">const</span> confirm = <span class="tf">useConfirm</span>();
+
+<span class="tk">if</span> (<span class="tk">await</span> <span class="tf">confirm</span>({ title: <span class="ts">'Delete this event?'</span>, tone: <span class="ts">'destructive'</span> })) <span class="tk">await</span> <span class="tf">remove</span>(id);
+
+<span class="tc">// For the worst ones, the person types a word first</span>
+<span class="tk">await</span> <span class="tf">confirm</span>({
+  title: <span class="ts">'Delete the account?'</span>,
+  description: <span class="ts">'All its data goes with it.'</span>,
+  tone: <span class="ts">'destructive'</span>,
+  verifyText: <span class="ts">'acme'</span>,
+});</code></pre><button type="button">Copy</button></div>
+</section>
+
+<section id="dialog" data-nav="Dialog">
+<h2>Dialog</h2>
+    
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tn">&lt;Dialog</span> open={open} onOpenChange={setOpen}<span class="tn">&gt;</span>
+  <span class="tn">&lt;DialogTrigger</span> render={<span class="tn">&lt;Button</span> variant=<span class="ts">"outline"</span> /&gt;}&gt;Edit<span class="tn">&lt;/DialogTrigger</span><span class="tn">&gt;</span>
+  <span class="tn">&lt;DialogContent</span><span class="tn">&gt;</span>
+    <span class="tn">&lt;DialogHeader</span><span class="tn">&gt;</span>
+      <span class="tn">&lt;DialogTitle</span>&gt;Edit profile<span class="tn">&lt;/DialogTitle</span><span class="tn">&gt;</span>
+      <span class="tn">&lt;DialogDescription</span>&gt;Everyone on the team sees this.<span class="tn">&lt;/DialogDescription</span><span class="tn">&gt;</span>
+    <span class="tn">&lt;/DialogHeader</span><span class="tn">&gt;</span>
+    …
+    <span class="tn">&lt;DialogFooter</span><span class="tn">&gt;</span><span class="tn">&lt;Button</span> onClick={save}&gt;Save<span class="tn">&lt;/Button</span><span class="tn">&gt;</span><span class="tn">&lt;/DialogFooter</span><span class="tn">&gt;</span>
+  <span class="tn">&lt;/DialogContent</span><span class="tn">&gt;</span>
+<span class="tn">&lt;/Dialog</span><span class="tn">&gt;</span></code></pre><button type="button">Copy</button></div><p><code class="nb">DialogTitle</code> is required, because it is what a screen reader says. <code class="nb">Sheet</code> is the same from the side of the screen.</p>
+</section>
+
+<section id="router" data-nav="Router">
+<h2>Files become URLs</h2>
+    <p>The list of files stays in the app, because Vite resolves it from the file that calls it. Loading, errors and “not found” are built in. It needs <code class="nb">react-router-dom</code>.</p>
+<div class="codebox" tabindex="-1"><pre tabindex="0"><code><span class="tk">import</span> { BrowserRouter } <span class="tk">from</span> <span class="ts">'react-router-dom'</span>;
+<span class="tk">import</span> { PageRouter, <span class="tk">type</span> RouteLayout } <span class="tk">from</span> <span class="ts">'@bloomneo/uikit/router'</span>;
+
+<span class="tk">const</span> pages = <span class="tk">import</span>.meta.<span class="tf">glob</span>([<span class="ts">'./features/*/pages/**/*.{tsx,jsx}'</span>, <span class="ts">'!**/_*.{tsx,jsx}'</span>, <span class="ts">'!**/_*/**'</span>]);
+<span class="tk">const</span> layouts: RouteLayout[] = [
+  { match: (path) =<span class="tn">&gt;</span> path.<span class="tf">startsWith</span>(<span class="ts">'/dashboard'</span>), Layout: DashboardLayout },   <span class="tc">// renders &lt;Outlet /&gt;</span>
+];
+
+<span class="tn">&lt;BrowserRouter</span><span class="tn">&gt;</span>
+  <span class="tn">&lt;PageRouter</span> pages={pages} layouts={layouts} onError={reportError} <span class="tn">/&gt;</span>
+<span class="tn">&lt;/BrowserRouter</span><span class="tn">&gt;</span></code></pre><button type="button">Copy</button></div><div class="table"><table>
+      <thead><tr><th>File</th><th>Address</th></tr></thead>
+      <tbody>
+        <tr><td><code>features/users/pages/index.tsx</code></td><td><code class="nb">/users</code></td></tr>
+        <tr><td><code>features/users/pages/[id].tsx</code></td><td><code class="nb">/users/:id</code></td></tr>
+        <tr><td><code>features/docs/pages/[...path].tsx</code></td><td><code class="nb">/docs/*</code></td></tr>
+        <tr><td><code>features/main/pages/about.tsx</code></td><td><code class="nb">/about</code> (<code class="nb">main</code> is <code class="nb">/</code>)</td></tr>
+        <tr><td>Files and folders that start with <code class="nb">_</code></td><td>Not pages</td></tr>
+      </tbody>
+    </table></div><p><code class="nb">preload(pages)</code> loads every page early, so opening one shows no loading state. It is for phone and desktop apps, whose files are on the device.</p>
+</section>
+
+<section id="components" data-nav="Which control">
+<h2>The full set</h2>
+<div class="table"><table>
+<thead><tr><th>Need</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Any field</td><td><code class="nb">FormField</code> around it</td></tr>
+<tr><td>Text, long text, password</td><td><code class="nb">Input</code>, <code class="nb">Textarea</code>, <code class="nb">PasswordInput</code></td></tr>
+<tr><td>Pick from a list</td><td><code class="nb">Select</code>. With a search box: copy <code class="nb">cookbook/combobox.tsx</code></td></tr>
+<tr><td>One of a few, all in view</td><td>Radio inputs in a <code class="nb">FormField</code></td></tr>
+<tr><td>Several of a few</td><td>A <code class="nb">Checkbox</code> for each, in <code>&lt;FormField group&gt;</code></td></tr>
+<tr><td>On or off, at once</td><td><code class="nb">Switch</code></td></tr>
+<tr><td>“Are you sure?”</td><td><code class="nb">useConfirm()</code></td></tr>
+<tr><td>Centred window, side panel</td><td><code class="nb">Dialog</code>, <code class="nb">Sheet</code></td></tr>
+<tr><td>Actions behind a button</td><td><code class="nb">DropdownMenu</code></td></tr>
+<tr><td>Hint on hover, content on click</td><td><code class="nb">Tooltip</code>; copy <code class="nb">cookbook/popover.tsx</code></td></tr>
+<tr><td>Notice that goes away, or stays</td><td><code class="nb">toast</code>, <code class="nb">Alert</code></td></tr>
+<tr><td>Group, status, panels, rows</td><td><code class="nb">Card</code>, <code class="nb">Badge</code>, <code class="nb">Tabs</code>, <code class="nb">Table</code></td></tr>
+<tr><td>Page title, empty state, sidebar</td><td>Your own design, with the settings as classes</td></tr>
+</tbody>
+</table></div><p>Files in <code class="nb">cookbook/</code> come with the package. Copy them into the app and edit them.</p><p><strong>Moved out in 6.0:</strong> <code class="nb">DataTable</code>, <code class="nb">AppShell</code>, <code class="nb">PageHeader</code>, <code class="nb">EmptyState</code>, <code class="nb">Combobox</code>, <code class="nb">Popover</code>, <code class="nb">RadioGroup</code>, <code class="nb">PermissionGate</code>, <code class="nb">useApi</code>, the date and money helpers and the <code class="nb">uikit</code> command. The <a href="MIGRATION-6.md">upgrade guide</a> says what to write instead of each, and where to copy the old file from.</p>
+</section>
+
+<section id="cross-platform" data-nav="Where it runs">
+<h2>One set of pages for web, desktop and phone</h2>
+<div class="facts">
+<div><h3>Web</h3><p>Laravel, Next.js, or React with Vite. In Next.js, files that use a control need <code>"use client"</code>.</p></div>
+<div><h3>Desktop</h3><p>The same pages in Electron. Smaller buttons for a mouse are a setting, not other components.</p></div>
+<div><h3>Phone</h3><p>The same pages in Capacitor. Text in a field stays 16px, so iOS does not zoom.</p></div>
+</div>
+<p><a href="../bloom/">Bloom</a> has the desktop and phone wrappers ready.</p>
+</section>
+
+<section id="faq" data-nav="FAQ">
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details>
+<summary><span>What is @bloomneo/uikit?</span></summary>
+<div>
+          Design settings, a design check and accessible React controls. AI designs each app its own way, and UIKit keeps every page of that app consistent. There is a page router too. Each part works without the ones after it.
+</div>
+</details>
+<details>
+<summary><span>Is it a component library?</span></summary>
+<div>
+          Only a small part of it is. The controls are the ones that are hard to get right, such as dialogs, menus and selects. Page titles, empty states, sidebars and dashboards are left out on purpose, because how they look is your design.
+</div>
+</details>
+<details>
+<summary><span>What changed in 6.0?</span></summary>
+<div>
+          UIKit used to give every app the same ready-made parts. Now the look is named settings, a check keeps every page on them, and the package has only the controls that are hard to build. <code class="nb">asChild</code> became <code class="nb">render</code>, theme names are gone, and it has 11 dependencies instead of 23. React 19 and Tailwind 4 are required. <a href="MIGRATION-6.md">The upgrade guide</a> has a replacement for everything removed.
+</div>
+</details>
+<details>
+<summary><span>Can I add it to an app that already exists?</span></summary>
+<div>
+          Yes. Run <code>npx @bloomneo/uikit@next</code> in a Laravel app with its React starter kit, a Next.js app, or a React app with Vite. Your pages stay as they are, and only new problems fail the check.
+</div>
+</details>
+<details>
+<summary><span>How do I use it with Claude Code or Cursor?</span></summary>
+<div>
+          The agent needs one file: <code>node_modules/@bloomneo/uikit/skills/bloomneo-uikit/SKILL.md</code>. <code>npx @bloomneo/uikit</code> and <code>bloom create</code> both point it there. Tell the agent whose app it is before the first page: colours, fonts, logo.
+</div>
+</details>
+<details>
+<summary><span>Can I use it without Tailwind?</span></summary>
+<div>
+          No. The settings and the controls need Tailwind 4. The prebuilt stylesheet from version 4 is gone.
+</div>
+</details>
+<details>
+<summary><span>Which themes come with it?</span></summary>
+<div>
+          None. The defaults are a neutral starting point. An app has one look, and it is yours.
+</div>
+</details>
+<details>
+<summary><span>What license is UIKit under?</span></summary>
+<div>
+          MIT. The source is on GitHub at <a href="https://github.com/bloomneo/uikit" target="_blank">github.com/bloomneo/uikit</a>.
+</div>
+</details>
+</div>
+</section>
+
+<section id="ai-docs" data-nav="For AI agents">
+<h2>Machine-readable specs for coding agents</h2>
+<div class="facts">
+<div>
+        
+<h3><code class="nb">llms.txt</code></h3>
+<p>What each control takes, read from the types. <a href="llms.txt">View →</a></p>
+</div>
+<div>
+        
+<h3><code class="nb">SKILL.md</code></h3>
+<p>The whole rulebook in ten minutes: colours, which control to use, setup. <a href="skills/bloomneo-uikit/SKILL.md">View →</a></p>
+</div>
+<div>
+        
+<h3>Theming</h3>
+<p>Every setting, and what to change when someone asks for “rounder”. <a href="skills/bloomneo-uikit/rules/theming.md">View →</a></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
 <footer>
-  <p>© 2026 Bloomneo &nbsp;·&nbsp; <a href="https://github.com/bloomneo/uikit" target="_blank">GitHub</a> &nbsp;·&nbsp; <a href="https://www.npmjs.com/package/@bloomneo/uikit" target="_blank">npm</a> &nbsp;·&nbsp; <a href="llms.txt">llms.txt</a></p>
+<div class="foot">
+<div><h2>Start with something that holds</h2><div class="row"><button class="copy" type="button" data-copy="npx @bloomneo/bloom@next create my-app"><span>npx @bloomneo/bloom@next create my-app</span><b>Copy</b></button></div></div>
+<div><h3>Build</h3><ul><li><a href="../bloom/">Bloom</a></li><li><a href="../appkit/">AppKit</a></li><li><a href="../uikit/">UIKit</a></li><li><a href="../bloom/#upgrade">Upgrade to 6</a></li></ul></div>
+<div><h3>For AI agents</h3><ul><li><a href="../llms.txt">llms.txt</a></li><li><a href="../bloom/AGENTS.md">Bloom rules</a></li><li><a href="../appkit/AGENTS.md">AppKit rules</a></li><li><a href="../uikit/skills/bloomneo-uikit/SKILL.md">UIKit rulebook</a></li></ul></div>
+<div><h3>Bloomneo</h3><ul><li><a href="../philosophy/">Philosophy</a></li><li><a href="https://github.com/bloomneo">GitHub</a></li><li><a href="https://www.npmjs.com/org/bloomneo">npm</a></li><li>MIT licence</li></ul></div>
+</div>
+<svg class="garden" aria-hidden="true" viewBox="0 0 280 30" preserveAspectRatio="xMaxYMax slice"><g transform="translate(0 20)"><g class="tile" style="--t:0"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(10 20)"><g class="tile" style="--t:0.35"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(10 10)"><g class="tile" style="--t:3.35"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(20 20)"><g class="tile" style="--t:0.7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(30 20)"><g class="tile" style="--t:1.0499999999999998"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(40 20)"><g class="tile" style="--t:1.4"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(40 10)"><g class="tile" style="--t:4.4"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(50 20)"><g class="tile" style="--t:1.75"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(60 20)"><g class="tile" style="--t:2.0999999999999996"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(60 10)"><g class="tile" style="--t:5.1"><rect width="10.05" height="10.05" class="fp"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(60 0)"><g class="tile" style="--t:8.1"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(70 20)"><g class="tile" style="--t:2.4499999999999997"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(70 10)"><g class="tile" style="--t:5.449999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(80 20)"><g class="tile" style="--t:2.8"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(90 20)"><g class="tile" style="--t:3.15"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(90 10)"><g class="tile" style="--t:6.15"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(100 20)"><g class="tile" style="--t:3.5"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(110 20)"><g class="tile" style="--t:3.8499999999999996"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(120 20)"><g class="tile" style="--t:4.199999999999999"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(120 10)"><g class="tile" style="--t:7.199999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(130 20)"><g class="tile" style="--t:4.55"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(130 10)"><g class="tile" style="--t:7.55"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(130 0)"><g class="tile" style="--t:10.55"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(140 20)"><g class="tile" style="--t:4.8999999999999995"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(140 10)"><g class="tile" style="--t:7.8999999999999995"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(150 20)"><g class="tile" style="--t:5.25"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(160 20)"><g class="tile" style="--t:5.6"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(160 10)"><g class="tile" style="--t:8.6"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(170 20)"><g class="tile" style="--t:5.949999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(180 20)"><g class="tile" style="--t:6.3"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(190 20)"><g class="tile" style="--t:6.6499999999999995"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(190 10)"><g class="tile" style="--t:9.649999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(200 20)"><g class="tile" style="--t:7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(210 20)"><g class="tile" style="--t:7.35"><rect width="10.05" height="10.05" class="f1"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fp" d="M0 0a10 10 0 0 1 10 10h-10z"/></g></g></g></g><g transform="translate(210 10)"><g class="tile" style="--t:10.35"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(220 20)"><g class="tile" style="--t:7.699999999999999"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(180 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(220 10)"><g class="tile" style="--t:10.7"><rect width="10.05" height="10.05" class="f3"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f4" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(220 0)"><g class="tile" style="--t:13.7"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(230 20)"><g class="tile" style="--t:8.049999999999999"><rect width="10.05" height="10.05" class="f5"/><g transform="rotate(270 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f2" d="M0 0a5 5 0 0 1 0 10z"/></g></g></g></g><g transform="translate(230 10)"><g class="tile" style="--t:11.049999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(240 20)"><g class="tile" style="--t:8.399999999999999"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f1" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(250 20)"><g class="tile" style="--t:8.75"><rect width="10.05" height="10.05" class="f2"/><g transform="rotate(90 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fs" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g><g transform="translate(250 10)"><g class="tile" style="--t:11.75"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f3" d="M5 0a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></g></g></g></g><g transform="translate(260 20)"><g class="tile" style="--t:9.1"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="fw" d="M2.5 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 1 0-5z"/></g></g></g></g><g transform="translate(270 20)"><g class="tile" style="--t:9.45"><g transform="rotate(0 5 5)"><g class="turn"><rect width="10" height="10" fill="transparent"/><path class="f5" d="M0 0h5a5 5 0 0 1 5 5v5h-5a5 5 0 0 1-5-5z"/></g></g></g></g></svg>
 </footer>
-
-<script>
-  document.getElementById('navToggle').addEventListener('click', function() {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-
-  // Mobile affix toggle (bottom sheet)
-  (function () {
-    const affix = document.getElementById('pageAffix');
-    const trigger = document.getElementById('affixTrigger');
-    const backdrop = document.getElementById('affixBackdrop');
-    if (!affix || !trigger || !backdrop) return;
-    const open = () => {
-      affix.classList.add('open');
-      backdrop.classList.add('open');
-      trigger.setAttribute('aria-expanded', 'true');
-    };
-    const close = () => {
-      affix.classList.remove('open');
-      backdrop.classList.remove('open');
-      trigger.setAttribute('aria-expanded', 'false');
-    };
-    trigger.addEventListener('click', () => {
-      affix.classList.contains('open') ? close() : open();
-    });
-    backdrop.addEventListener('click', close);
-    affix.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  })();
-
-  // Page affix scrollspy
-  (function () {
-    const affix = document.getElementById('pageAffix');
-    if (!affix) return;
-    const links = affix.querySelectorAll('a');
-    const byId = {};
-    const targetIds = [];
-    links.forEach(a => {
-      const id = a.getAttribute('href').slice(1);
-      byId[id] = a;
-      targetIds.push(id);
-    });
-    const sections = targetIds.map(id => document.getElementById(id)).filter(Boolean);
-    const setActive = (id) => {
-      links.forEach(a => a.classList.remove('active'));
-      if (byId[id]) byId[id].classList.add('active');
-    };
-    const io = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter(e => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
-    sections.forEach(s => io.observe(s));
-  })();
-</script>
-
-<script>
-  (function () {
-    var btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    var root = document.documentElement;
-
-    btn.addEventListener('click', function () {
-      /* Resolve what is on screen NOW. Without the media-query fallback, the
-         first click on a machine set to dark would "switch" to dark and appear
-         to do nothing. */
-      /* Light is the default, so an absent attribute means light. */
-      var current = root.getAttribute('data-theme') || 'light';
-      var next = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('bloom-theme', next); } catch (e) {}
-    });
-  })();
-</script>
 </body>
 </html>
