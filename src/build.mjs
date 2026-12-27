@@ -143,9 +143,7 @@ const LAYERS = [
   ['desktop', 'Desktop', 'An app for Mac, Windows and Linux', 3, 'f3', 'f4'],
   ['mobile', 'Phone', 'An app for iPhone and Android', 0, 'fp', 'f3'],
 ];
-const BELIEF = 'AI can write an app in an afternoon. Keeping it safe, consistent and easy to change for the next ten years is the framework’s job.';
 const make = (up) => ({
-  belief: `<p class="display belief">${BELIEF.split(' ').map((w, i) => `<span style="--w:${i}">${w}</span>`).join(' ')}</p>`,
   VERSION, TAG,
   rc: RC_NOTE,
   heroGarden: garden([1, 1, 2, 1, 2, 1, 1, 2, 3, 2, 1, 2, 3, 2, 4, 3, 5, 4, 3, 5, 6, 4, 6, 7]),
