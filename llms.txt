@@ -7,21 +7,26 @@
 ## What is Bloomneo?
 
 Bloomneo makes business apps safe, consistent and maintainable, however much of
-the code AI writes. The rules that matter are enforced by the compiler, the
-database and `bloom check` — not by documentation.
+the code AI writes, on web, desktop and phone from one codebase. The rules that
+matter are checked by the compiler, the database and `bloom check`.
+
+Version 6 is a release candidate (6.0.0-rc.5). Install it with `@next`; a plain
+`npm install` still gives version 5 of bloom and appkit, and 4 of uikit.
 
 - **@bloomneo/appkit** — Express backend: `@bloomneo/appkit/server` (feature
   router, contract routes), Postgres row-level security, one error format, and
   one way each to do auth, jobs, email, storage, cache, logging, rate limiting
   and config.
-- **@bloomneo/uikit** — React components for business apps, `AppShell`, the
-  page router (`@bloomneo/uikit/router`), contract data hooks
-  (`@bloomneo/uikit/data`) and a locked semantic-token palette.
+- **@bloomneo/uikit** — design settings (`@bloomneo/uikit/theme`), a check for
+  colours outside them (`@bloomneo/uikit/lint`), accessible controls, and a
+  page router (`@bloomneo/uikit/router`). It has no ready-made pages, tables or
+  app shell: each app owns those, in its own design. Works in Laravel, Next.js
+  and React with Vite too.
 - **@bloomneo/bloom** — route contracts (`defineRoute`, `createClient`), the
   starter, and the CLI: `bloom create`, `bloom check`, `bloom manifest`,
   `bloom upgrade`.
 
-The three release together on one version (6.x). `bloom check` warns when an
+The three release together on one version. `bloom check` warns when an
 app's versions are out of step.
 
 ## Package references
@@ -31,6 +36,9 @@ app's versions are out of step.
 | `@bloomneo/appkit` | [appkit/llms.txt](appkit/llms.txt) | [appkit/AGENTS.md](appkit/AGENTS.md) |
 | `@bloomneo/uikit`  | [uikit/llms.txt](uikit/llms.txt)   | [uikit/AGENTS.md](uikit/AGENTS.md)   |
 | `@bloomneo/bloom`  | [bloom/llms.txt](bloom/llms.txt)   | [bloom/AGENTS.md](bloom/AGENTS.md)   |
+
+Moving from the version before: [bloom](bloom/MIGRATION-6.md),
+[appkit](appkit/MIGRATION-6.md), [uikit](uikit/MIGRATION-6.md).
 
 ## Route contracts
 
@@ -52,7 +60,7 @@ export const listProducts = defineRoute({
 
 Serve it with `route(contract, handler)` inside `contractRouter([...])` from
 `@bloomneo/appkit/server`. Call it with `client.call(contract, input)` from a
-`createClient` client, or `useQuery` / `useMutation` from `@bloomneo/uikit/data`.
+`createClient` client.
 
 ## bloom check
 
@@ -61,15 +69,15 @@ npx bloom check            # route auth, served contracts, row-level security, v
 npx bloom check --json     # for CI and agents
 npx bloom check --strict   # warnings fail too
 npx bloom manifest         # bloom.manifest.json + the generated API section of AGENTS.md
-npx @bloomneo/bloom@6 upgrade           # Bloom 5 → 6, dry run
-npx @bloomneo/bloom@6 upgrade --write   # apply (clean git tree)
+npx @bloomneo/bloom@next upgrade           # Bloom 5 → 6, dry run
+npx @bloomneo/bloom@next upgrade --write   # apply (clean git tree)
 ```
 
 ## Tenancy
 
 Postgres with `BLOOM_DB_TENANT=rls`: every query runs with the caller's tenant
-from the login token (`tenantId` claim). A query with no tenant context returns
-no rows. Cross-tenant work: `database.bypass('reason', fn)` — the reason is
+from the login token (`tenantId` claim). Without a tenant, a query on those
+tables throws. Cross-tenant work: `database.bypass('reason', fn)` — the reason is
 required and logged. SQLite (`DATABASE_URL=file:./dev.db`) is the zero-setup
 default for new apps.
 
@@ -84,39 +92,34 @@ const error    = errorClass.get();
 const logger   = loggerClass.get('api');
 ```
 
-## The one import rule (UIKit)
+## Design rules (UIKit)
 
-```ts
-import { Button, DataTable, FormField, AppShell, toast } from '@bloomneo/uikit';
-```
-
-Tailwind's default palette is removed: `bg-blue-600` compiles to nothing; use
-semantic tokens (`bg-primary`, `bg-card`, `text-muted-foreground`,
-`border-border`). In the app's own CSS:
+In the app's own CSS, then set the app's own colours, fonts and corners:
 
 ```css
 @import "tailwindcss";
 @import "@bloomneo/uikit/theme";
 ```
 
+Use the settings (`bg-primary`, `bg-card`, `text-muted-foreground`,
+`border-border`), never a colour of your own in a page. `npm run lint` fails on
+one. Read [the design skill](uikit/skills/bloomneo-uikit/SKILL.md) before
+building pages.
+
 ## Quick start
 
 ```bash
-npm install -g @bloomneo/bloom
+npm install -g @bloomneo/bloom@next
 
 bloom create my-app                  # basicapp: web + API
 bloom create my-app userapp          # + sign-in, users, dashboard
-bloom create my-app adminapp         # + admin console: users, audit log, settings
-bloom create my-app desktop-basicapp # Electron
-bloom create my-app mobile-basicapp  # iOS + Android via Capacitor
+bloom create my-app adminapp         # + admin console
+bloom create my-app desktop-userapp  # userapp for Mac, Windows and Linux
+bloom create my-app mobile-userapp   # userapp for iPhone and Android
+bloom create my-app --admin --assistant   # any layers together
 ```
 
-## Required env vars
-
-```bash
-BLOOM_AUTH_SECRET=<min 32 chars>   # signs every JWT; needed for any non-public route
-DATABASE_URL=...                   # Prisma; Postgres in production
-```
+`bloom create` writes the app's `.env` with new secrets.
 
 ## What NOT to do
 

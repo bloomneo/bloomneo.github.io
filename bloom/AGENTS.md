@@ -1,26 +1,30 @@
 # AGENTS.md — @bloomneo/bloom
 
-> Rules for AI coding agents using `bloom` (v6.0.0-alpha.0) to scaffold full-stack
+> Rules for AI coding agents using `bloom` (v6.0.0-rc.5) to scaffold full-stack
 > applications that combine `@bloomneo/appkit` (Express backend) and
 > `@bloomneo/uikit` (React frontend) via Feature-Based Component Architecture
 > (FBCA). All three packages release together: a new app pins appkit, uikit
-> and bloom to the same `^6.0.0-alpha.0`.
+> and bloom to the same caret range.
 >
 > Read this FIRST. If the project is already scaffolded, also read
-> `docs/appkit.md` + `docs/appkit-agents.md` + `docs/uikit.md` + `docs/uikit-agents.md`
+> `docs/appkit.md` + `docs/appkit-agents.md` + `docs/uikit.md`, and `.claude/skills/bloomneo-uikit/SKILL.md`
 > (created automatically by the scaffold's postinstall).
 
 ## What bloom IS
 
-A **scaffolding CLI** (plus the route-contract API below). It:
+A **scaffolding CLI**, the **route-contract API** apps import, and the
+commands that keep an app honest afterwards (`bloom check`, `bloom manifest`,
+`bloom upgrade`). `bloom create`:
 
 1. Copies the `app` base into a new project, then applies the layers the
-   preset or flags ask for (`auth`, `admin`, `desktop`, `mobile`)
+   preset or flags ask for (`auth`, `admin`, `desktop`, `mobile`, `assistant`)
 2. Replaces `{{PROJECT_NAME}}` placeholders and writes `.env` with secrets
    unique to the project
 3. Runs `npm install` (unless `--skip-install` is passed)
 4. The scaffolded project's postinstall hydrates `docs/` and `.claude/skills/`
    with the currently-installed appkit + uikit agent docs and skills
+5. Writes `bloom.manifest.json` and the generated API section of the app's
+   AGENTS.md (skipped with `--skip-install`)
 
 ## The starter (6.0)
 
@@ -33,8 +37,12 @@ What `bloom create` writes, and where each piece comes from:
 | Route contracts | `src/contracts/*.contract.ts` (`defineRoute`), shared by web and API | `@bloomneo/bloom` |
 | Typed client | `src/web/shared/client.ts` (`createClient`) | `@bloomneo/bloom` |
 | File-based pages, lazy loading, 404, error boundary | `main.tsx`: `<PageRouter pages={pages} layouts={layouts} onError={…} />`; the glob in `src/web/pages.ts` | `@bloomneo/uikit/router` |
-| Signed-in shell (auth layer) | `shared/DashboardLayoutRoute.tsx`: `<AuthGuard><AppShell …/></AuthGuard>`, nav from `shared/nav.*.ts` | `AppShell` from `@bloomneo/uikit` |
-| Verification | `npx bloom check` | `@bloomneo/bloom` |
+| Signed-in shell (auth layer) | `shared/DashboardLayoutRoute.tsx`: `<AuthGuard><AppShell …/></AuthGuard>`, nav from each `features/<name>/nav.ts` and layer `shared/nav.*.ts` | the app's own `shared/app-shell.tsx` |
+| Checks in a browser | `npm test`: `tests/`, settings in `tests/test.env` | `@playwright/test` |
+| Design check | `npm run lint`: `eslint.config.js` | `design()` from `@bloomneo/uikit/lint` |
+| Request ids on every log line | `server.ts`: `app.use(requestId())` | `@bloomneo/appkit/server` |
+| Verification | `npx bloom check`; `.github/workflows/bloom-check.yml` runs it on every push and PR | `@bloomneo/bloom` (the `bloomneo/bloom@v6` action) |
+| The app's API for agents | `bloom.manifest.json` + the generated section in AGENTS.md (`npx bloom manifest`) | `@bloomneo/bloom` |
 
 The app no longer carries its own api-router or page-router; don't add one
 back.
@@ -84,19 +92,25 @@ const invoice = await api.call(getInvoice, { params: { id } });   // typed
 Run it in an app's root after every change. Each finding has a code, a
 location, the rule and the fix; exit code 1 means something must change.
 
-| Code | Meaning |
-|---|---|
-| `ROUTE_NO_AUTH_DECISION` | A route file has no auth guard and doesn't declare `export const isPublic = true` |
-| `RLS_TABLE_UNPROTECTED` | With `BLOOM_DB_TENANT=rls`: a table with the tenant column lacks enabled + forced row-level security and a policy |
-| `RLS_NOT_CHECKED` | The database check couldn't run (no `DATABASE_URL` or no Prisma client) |
-| `VERSIONS_OUT_OF_STEP` | appkit, uikit and bloom (6.x) aren't on one version |
-| `CONTRACTS_NONE` | Info: no routes are declared as contracts yet |
-| `CONTRACT_NOT_SERVED` | A contract in `src/**/*.contract.ts` has no `route(contract, handler)` in `src/api` |
-| `TENANT_CROSS_TENANT_*` | With `--probe`: one tenant read (or changed) another tenant's row on the running app |
-| `PROBE_INCONCLUSIVE` | With `--probe`: the probe couldn't log in or found nothing to probe. Not a pass |
-| `PROBE_NOT_RUN` | With `--probe`: `@bloomneo/appkit` isn't installed in the app |
-| `MANIFEST_STALE` | `bloom.manifest.json` or the generated AGENTS.md / llms.txt section no longer matches the code |
-| `MANIFEST_NOT_BUILT` | Warning: the app has a manifest but it couldn't be rebuilt (e.g. no `tsx`) |
+| Code | Severity | Meaning |
+|---|---|---|
+| `ROUTE_NO_AUTH_DECISION` | error | A route file has no auth guard and doesn't declare `export const isPublic = true` |
+| `CONTRACT_NOT_SERVED` | error | A contract in `src/**/*.contract.ts` has no `route(contract, handler)` in `src/api` |
+| `CONTRACTS_NONE` | info | No routes are declared as contracts yet |
+| `EXAMPLE_LEFT_IN` | info | The app has its own features and still has the starter's Greetings example |
+| `TENANT_COLUMN_NAME` | error | With `BLOOM_DB_TENANT=rls` or `auto`: a model has a required `tenantId` whose column is not `BLOOM_DB_TENANT_COLUMN` (`tenant_id`), so nothing filters it. Fix: `tenantId String @map("tenant_id")` |
+| `RLS_TABLE_UNPROTECTED` | error | With `BLOOM_DB_TENANT=rls`: a table with the tenant column lacks enabled + forced row-level security and a policy |
+| `RLS_CHILD_UNPROTECTED` | error | With `BLOOM_DB_TENANT=rls`: a table reaching a tenant table through a foreign key (child, grandchild) has no policy. Fix: `rlsPolicyStatements({ table, via: { parent, foreignKey } })`; exempt deliberately shared tables with `BLOOM_DB_RLS_EXEMPT=a,b` |
+| (root table) | error | `BLOOM_DB_TENANT_ROOT=customers` names the tenant table itself (its tenant is its own `id`); it must have RLS (`rlsPolicyStatements({ table, column: 'id' })`), reported as `RLS_TABLE_UNPROTECTED`, and tables pointing at it count as tenant data |
+| `RLS_NOT_CHECKED` | warning | The database check couldn't run (no `DATABASE_URL` or no Prisma client) |
+| `VERSIONS_OUT_OF_STEP` | warning | appkit, uikit and bloom (6.x) aren't on one version |
+| `MANIFEST_STALE` | error | `bloom.manifest.json` or the generated AGENTS.md / llms.txt section no longer matches the code |
+| `MANIFEST_NOT_BUILT` | warning | The app has a manifest but it couldn't be rebuilt (e.g. no `tsx`) |
+| `TENANT_CROSS_TENANT_READ` | error | With `--probe`: one tenant read another tenant's row on the running app |
+| `TENANT_CROSS_TENANT_WRITE` | error | With `--probe`: one tenant changed another tenant's row (PATCH) |
+| `TENANT_CROSS_TENANT_DELETE` | error | With `--probe --destructive`: one tenant deleted another tenant's row |
+| `PROBE_INCONCLUSIVE` | error | With `--probe`: the probe couldn't log in or found nothing to probe. Not a pass |
+| `PROBE_NOT_RUN` | warning | With `--probe`: `@bloomneo/appkit` isn't installed in the app |
 
 `--strict` makes warnings fail too. `--no-db` skips the database check.
 
@@ -104,7 +118,7 @@ location, the rule and the fix; exit code 1 means something must change.
 `[{"label","email","password"}]`, two users in different tenants) against the
 app running locally at `<url>`, and replays every id one tenant sees as the
 other (appkit's `verifyClass`): GET, plus a PATCH carrying only `{ "__appkitVerify": true }`.
-`--destructive` also replays DELETE. Use a disposable database.
+`--destructive` also replays DELETE. Use a disposable database. The app's frontend key is sent automatically; `--probe-exclude a,b` skips features that can't answer in a test environment (anything that reaches real servers).
 
 ## `bloom upgrade`
 
@@ -113,10 +127,10 @@ tree required, `--force` overrides); `--to <version>` picks the version
 (default: this bloom's); `--json` for agents. Edits: version pins (+ `zod`,
 `tsx`, `@types/express`), `server.ts` onto `createApiRouter` from
 `@bloomneo/appkit/server`, a `bloom check` workflow. Everything else is
-listed by code with file, count and fix (`REMOVED_*`, `UPGRADE_REQ_ANY`,
-`UPGRADE_MIDDLEWARE_CAST`, `UPGRADE_OLD_API_ROUTER`, `UPGRADE_PAGE_ROUTER`,
-`UPGRADE_FROM_APPKIT_4`, `UPGRADE_FROM_UIKIT_2`, ...). Rerunning after
-`--write` plans no edits.
+listed by code with file, count and fix: `UPGRADE_*` for the app's own code
+and skipped majors, `REMOVED_*` for removed appkit / uikit APIs and env vars.
+Every code is in the table in [`MIGRATION-6.md`](./MIGRATION-6.md#what-bloom-upgrade-reports).
+Rerunning after `--write` plans no edits.
 
 ## `bloom manifest`
 
@@ -148,18 +162,24 @@ In CI: new apps ship `.github/workflows/bloom-check.yml`, which runs the
 bloom create <project-name> [template]   Scaffold a new project
 bloom create . [template]                Scaffold into the current directory
 bloom start                              Run a scaffolded project's prod server (requires prior build)
-bloom check [--json] [--strict] [--no-db] [--probe <url>]  Verify the app (run in the app root; CI and agents: --json)
+bloom check [--json] [--strict] [--no-db] [--probe <url>] [--destructive]
+                                         Verify the app (run in the app root; CI and agents: --json)
 bloom manifest [--check]                 Write bloom.manifest.json + the generated AGENTS.md API section
-bloom upgrade [--write] [--to <ver>]     Move a Bloom 5 app to 6 (dry run unless --write)
+bloom upgrade [--write] [--to <ver>] [--json]
+                                         Move a Bloom 5 app to 6 (dry run unless --write)
 bloom --help | -h | help                 Show usage
 bloom --version | -v | version           Print installed bloom version
 ```
 
-Global flags:
+`bloom create` flags:
 
 ```
+--auth           Add the auth layer (users, sign-in, Prisma)
+--admin          Add the admin layer (implies --auth)
+--desktop        Add the Electron wrapper
+--mobile         Add the Capacitor wrapper
 --verbose        Debug logging during scaffold
---skip-install   Scaffold files only; skip npm install (for CI / dry-run)
+--skip-install   Scaffold files only; skip npm install (for CI / dry-run; alias --no-install)
 ```
 
 ## Template picker (decision tree)
@@ -174,12 +194,14 @@ Every preset is the `app` base plus layers. Flags add layers to any preset.
 | Desktop app | `bloom create x desktop-basicapp` | desktop | — | Electron wraps the same web build and API |
 | Desktop app with auth | `bloom create x desktop-userapp` | auth, desktop | Prisma | |
 | iOS + Android app | `bloom create x mobile-basicapp` | mobile | — | Capacitor wraps the same web build; the API runs on a server |
+| Phone app with auth | `bloom create x mobile-userapp` | auth, mobile | Prisma | Tabs, sheets and a welcome screen of its own |
 | Any combination | `bloom create x --auth --mobile` | as flagged | | `--admin` implies `--auth` |
 
 Picking notes:
 - **For "fullstack with auth," prefer `userapp` (or `adminapp`) over `basicapp`.**
 - **Mobile builds call the API over HTTP.** Deploy the API somewhere the
-  phone can reach and point `VITE_API_URL` at it.
+  phone can reach and set `VITE_API_URL` to it before the build. Other builds
+  leave it unset: a production build calls the API on its own address.
 
 ## Always do
 
@@ -196,8 +218,15 @@ Picking notes:
 4. For `userapp`, run `npx prisma db push` + edit `.env` before
    `npm run dev`.
 5. Keep `@bloomneo/appkit`, `@bloomneo/uikit` and `@bloomneo/bloom` on
-   the same version (`^6.0.0-alpha.0` today). `bloom check` reports
+   the same 6.x version. `bloom check` reports
    `VERSIONS_OUT_OF_STEP` when they drift.
+6. Desktop layer: after a change to `prisma/schema.prisma`, run
+   `npm run build:desktop`, read the new file in `electron/migrations/` and commit
+   it. Never edit or delete one that has been released.
+7. Mobile layer: set `VITE_API_URL` in `.env` first. The phone's frame is
+   `shared/phone-shell.tsx` and `shared/phone-auth.tsx`; pages are shared with the website, so
+   style them for the phone in `mobile.css` under `[data-phone]`. Preview: `/?phone` in dev. A bar fixed to an edge of the
+   screen needs its rule in `src/web/styles/mobile.css`.
 
 ## Never do
 
@@ -215,7 +244,10 @@ Picking notes:
 5. Never pin appkit, uikit or bloom to `latest`. The templates pin one
    caret range for all three — breaking changes in the ecosystem need a
    coordinated release, not silent drift via `latest`.
-6. Never write an API route without an auth decision: a contract's `auth`,
+6. Never ship an app in the starter's look. Set the owner's colours, fonts,
+   logo and landing page first: `src/web/styles/brand.css`, `public/logo.svg`,
+   `src/web/shared/brand.ts`, `features/main/pages/index.tsx`.
+7. Never write an API route without an auth decision: a contract's `auth`,
    an `auth.require…()` guard, or `export const isPublic = true`.
 
 ## FBCA (Feature-Based Component Architecture)
@@ -231,7 +263,7 @@ src/web/features/
 │   │   ├── about.tsx           → /welcome/about
 │   │   └── [id].tsx            → /welcome/:id (dynamic)
 │   ├── components/             (local to this feature)
-│   └── services/               (API calls; uses uikit's useApi)
+│   └── services/               (API calls; uses shared/client.ts)
 └── admin/
     ├── pages/
     │   └── [...path].tsx       → /admin/* (catch-all)
@@ -256,8 +288,7 @@ my-app/
 ├── docs/
 │   ├── appkit.md                — @bloomneo/appkit llms.txt (API ref)
 │   ├── appkit-agents.md         — @bloomneo/appkit AGENTS.md (rules)
-│   ├── uikit.md                 — @bloomneo/uikit llms.txt (API ref)
-│   └── uikit-agents.md          — @bloomneo/uikit AGENTS.md (rules)
+│   └── uikit.md                 — @bloomneo/uikit llms.txt (API ref; its rules are the skill)
 ├── .claude/skills/
 │   ├── appkit/                  — overview skill
 │   ├── appkit-auth/             — per-module skills
@@ -278,7 +309,9 @@ skill in `.claude/skills/`. That's the canonical reading order.
 
 - **[`llms.txt`](./llms.txt)** — machine-readable command + template
   reference
-- **[`README.md`](./README.md)** — human-facing quickstart
-- **[`CHANGELOG.md`](./CHANGELOG.md)** — release history
+- **[`README.md`](https://github.com/bloomneo/bloom/blob/next/README.md)** — human-facing quickstart
+- **[`MIGRATION-6.md`](./MIGRATION-6.md)** — 5 → 6: removals, replacements,
+  `bloom upgrade` codes
+- **[`CHANGELOG.md`](https://github.com/bloomneo/bloom/blob/next/CHANGELOG.md)** — release history
 - **appkit + uikit docs** — ship inside the scaffold's `node_modules`
   and are copied into `docs/` on every `npm install`

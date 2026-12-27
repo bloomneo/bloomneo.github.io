@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Philosophy — Bloom Developer</title>
-  <meta name="description" content="Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. The three facets, the three tiers and the principles behind them." />
+  <meta name="description" content="Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes. What it promises, who it is for, and the principles behind it." />
   <link rel="stylesheet" href="../assets/style.css" />
   <script>
     /* Applied before paint: reading the stored choice after the stylesheet has
@@ -27,7 +27,7 @@
 
 <nav>
   <a href="../" class="nav-brand">
-    <svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="bloomneo"><g transform="translate(50,50)"><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(0)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(60)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(120)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(180)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(240)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(300)"/></g></svg>
+    <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloomneo"><g transform="translate(50,76)" fill="var(--accent-bright)"><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(-40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="scale(0.94)"/></g><circle cx="50" cy="86" r="5.5" fill="var(--wordmark)"/></svg>
     Bloom Developer
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
@@ -65,7 +65,7 @@
   </div>
   <div class="hero-badge">Philosophy</div>
   <h1>Safe, consistent,<br/>maintainable</h1>
-  <p>Bloomneo makes business apps safe, consistent and maintainable, however much of the code AI writes.</p>
+  <p>Bloomneo builds tools for a world where AI writes most of the code: a backend toolkit, design rules with a small set of controls, and the framework that joins them into one application.</p>
 </section>
 
 <div class="page-wrap" style="padding-top:0;">
@@ -79,6 +79,13 @@
     <p style="margin-top:1rem;">So the rules that matter can't live in a guide. They have to live somewhere that says no.</p>
   </div>
 
+  <!-- ── WHO IT IS FOR ── -->
+  <div class="section">
+    <div class="section-label">Who it is for</div>
+    <h2>We build our clients’ apps on it. You can too.</h2>
+    <p>Bloom is how our agency builds client apps, so it has to hold up long after a project is delivered. It is open source, for anyone who builds business apps with AI and has to answer for them later.</p>
+  </div>
+
   <!-- ── THREE FACETS ── -->
   <div class="section">
     <div class="section-label">Three facets</div>
@@ -90,7 +97,7 @@
         </div>
         <h3>Safe</h3>
         <p><strong>Trust code you didn't write.</strong></p>
-        <p style="margin-top:0.5rem;">The rules are enforced by the compiler, the database and <code>bloom check</code> — not by documentation. A contract without an auth decision is a type error. A tenant table without row-level security fails the check. A query with no tenant context gets no rows.</p>
+        <p style="margin-top:0.5rem;">The rules are enforced by the compiler, the database and <code>bloom check</code> — not by documentation. A contract without an auth decision is a type error. A tenant table without row-level security fails the check. A query with no tenant fails instead of showing everybody’s rows.</p>
       </div>
       <div class="card">
         <div class="card-icon">
@@ -98,7 +105,7 @@
         </div>
         <h3>Consistent</h3>
         <p><strong>One way to do each thing.</strong></p>
-        <p style="margin-top:0.5rem;">Proven patterns, chosen for you and enforced. There is no second way to send email, run a job or pick a colour. When there is only one way, every file reads like the last one — for the person reviewing it and for the agent writing the next.</p>
+        <p style="margin-top:0.5rem;">There is no second way to send email, run a job or pick a colour, so every file reads like the last one. That does not mean every app looks alike: the design is free, and each app’s own rules keep its pages together.</p>
       </div>
       <div class="card">
         <div class="card-icon">
@@ -111,57 +118,39 @@
     </div>
   </div>
 
-  <!-- ── THREE TIERS ── -->
-  <div class="section">
-    <div class="section-label">Three tiers</div>
-    <h2>Deep where the guarantees live. Thin everywhere else.</h2>
-    <div class="card-grid card-grid-3" style="margin-top:1.25rem;">
-      <div class="card">
-        <div class="card-tag">Tier 1</div>
-        <h3>Guarantees</h3>
-        <p>The reason Bloomneo exists. Owned, deep and checked.</p>
-        <ul style="margin-top:0.75rem; padding-left:1.1rem; font-size:0.875rem; color:var(--muted); line-height:1.7;">
-          <li>Route contracts and a typed client, declared once</li>
-          <li>An auth decision on every route</li>
-          <li>Postgres row-level security with automatic tenant context</li>
-          <li>One error format</li>
-          <li>An audit log; every tenant bypass named and logged</li>
-          <li><code>bloom check</code>, with JSON for CI and agents</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-tag">Tier 2</div>
-        <h3>Sanctioned capabilities</h3>
-        <p>Complete but thin. One way each, the same <code>get()</code> pattern. Jobs and cache keys carry the tenant automatically.</p>
-        <ul style="margin-top:0.75rem; padding-left:1.1rem; font-size:0.875rem; color:var(--muted); line-height:1.7;">
-          <li>Auth</li>
-          <li>Jobs — memory in development, Postgres in production</li>
-          <li>Email — console, SMTP or Resend</li>
-          <li>Storage — local or any S3-compatible service</li>
-          <li>Cache — memory, Redis optional</li>
-          <li>Logging — structured JSON with request IDs</li>
-          <li>Rate limiting</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-tag">Tier 3</div>
-        <h3>What people see</h3>
-        <p>The parts you start from and look at every day.</p>
-        <ul style="margin-top:0.75rem; padding-left:1.1rem; font-size:0.875rem; color:var(--muted); line-height:1.7;">
-          <li>One starter: sign-in, admin console, audit log, <code>AppShell</code></li>
-          <li>Curated UIKit components for business apps</li>
-          <li><code>AGENTS.md</code> and <code>llms.txt</code> generated from your contracts by <code>bloom manifest</code></li>
-        </ul>
-      </div>
-    </div>
-    <p style="margin-top:1.25rem;">Postgres is the only service production needs. Redis and S3 are optional upgrades.</p>
-  </div>
-
   <!-- ── PRINCIPLES ── -->
   <div class="section">
     <div class="section-label">Principles</div>
     <h2>How we make decisions</h2>
     <div class="card-grid" style="margin-top:1.25rem;">
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.4.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg>
+        </div>
+        <h3>Design is free, the rules are not</h3>
+        <p>Every client should look different. Colours, spacing and type come from one place, difficult controls are built once, and a check fails when a page breaks the rules.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 10c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.500-5-6-5 0 3 2.500 5 6 5z"/></svg>
+        </div>
+        <h3>Own what lasts, borrow the rest</h3>
+        <p>Tools underneath will change. Your app’s code shouldn’t have to. So apps talk to our small, steady layer, and we change what is under it.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5"/></svg>
+        </div>
+        <h3>Keep the boundary real</h3>
+        <p>The frontend calls the backend over HTTP, like any other client. So a phone, a partner or an assistant can call it too, and where a file lives tells you where it runs.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><rect x="17" y="9" width="5" height="11" rx="1.2"/><path d="M6 18h7"/></svg>
+        </div>
+        <h3>One build, every screen</h3>
+        <p>Browser, desktop, iPhone and Android come from one source tree. Four projects that look alike on Monday have drifted by Friday.</p>
+      </div>
       <div class="card">
         <div class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -199,8 +188,8 @@
   <!-- ── WHAT WE LEFT OUT ── -->
   <div class="section">
     <div class="section-label">What we left out</div>
-    <h2>6.0 removed the second ways.</h2>
-    <p style="margin-top:0.5rem;">Every removal has a named replacement in each package's <code>MIGRATION-6.md</code>.</p>
+    <h2>6.0 got smaller on purpose.</h2>
+    <p style="margin-top:0.5rem;">Everything removed has a replacement in the upgrade guides: <a href="../bloom/MIGRATION-6.md">Bloom</a>, <a href="../appkit/MIGRATION-6.md">AppKit</a>, <a href="../uikit/MIGRATION-6.md">UIKit</a>.</p>
     <div class="avoids-grid" style="margin-top:1rem;">
       <div class="avoid-item">
         <span class="avoid-x">✕</span>
@@ -226,8 +215,8 @@
       <div class="avoid-item">
         <span class="avoid-x">✕</span>
         <div>
-          <strong>The long tail</strong>
-          <p>No utility grab-bag, no theme bundling, no components nobody used. What's left is what business apps actually use.</p>
+          <strong>Ready-made pages and themes</strong>
+          <p>No theme gallery, no page headers, tables or sidebars in the package. How they look is the design, and that belongs to each app.</p>
         </div>
       </div>
     </div>
@@ -238,6 +227,7 @@
     <div class="section-label">Where we are the wrong choice</div>
     <h2>This is not for everyone</h2>
     <p style="margin-top:1rem;">Bloomneo is for business apps: accounts, roles, customers whose data must stay apart. If you are building a content site or a small tool with one kind of user, most of these guarantees are weight you don't need.</p>
+    <p style="margin-top:1rem;">And if your team needs a decade of answers and a large hiring pool more than it needs this, use Laravel or NestJS. UIKit works with Laravel too.</p>
   </div>
 
   <div class="section">

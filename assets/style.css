@@ -1,66 +1,52 @@
+@font-face { font-family: 'Bricolage Grotesque'; src: url('fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-latin-wght-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
 /* ── Theme ────────────────────────────────────────────────────────────────
-   Light is the default; dark is opt-in via [data-theme="dark"], and also the
-   default for anyone whose OS asks for it (unless they have explicitly chosen
-   light). Every colour below is a token — the sheet previously carried twelve
-   hardcoded rgba(232,168,48, …) values, which is exactly the sort of thing that
-   survives a theme switch and then looks wrong in one mode only.
+   The look of a new Bloom app, resolved to sRGB: burnt orange and pine on warm
+   paper. The source is templates/app/src/web/styles/brand.css in the bloom repo.
 
-   Two accents, not one:
+   Light is the default; dark is opt-in via [data-theme="dark"]. Every colour is
+   a token.
 
-     --accent         interactive text and fills. It CHANGES per mode, because
-                      the brand gold is ~2:1 on white and unreadable as a link.
-     --accent-bright  the brand gold itself, for decoration where contrast does
-                      not apply — glows, dots, tinted rules. Same in both modes,
-                      so the identity does not shift.
-
-   --accent-rgb exists so alpha tints can be written rgba(var(--accent-rgb), .08)
-   instead of hardcoding the channels. */
+     --accent         interactive text and fills. It changes per mode, so text
+                      in it stays readable.
+     --accent-bright  the brighter orange, for decoration and the logo.
+     --accent-rgb     the channels, so tints can be written
+                      rgba(var(--accent-rgb), .08). */
 :root {
-  --bg: #fbfcfb;
+  --bg: #fbfaf6;
   --surface: #ffffff;
-  --border: #e3eae4;
-  --border-bright: #cbd9cd;
-  --text: #16241a;
-  --muted: #5b6d5f;
+  --border: #e2dfda;
+  --border-bright: #c1bdb5;
+  --text: #161d18;
+  --muted: #5a635c;
 
-  /* The product's primary, oklch(0.415 0.088 165), resolved to sRGB. Deep pine
-     green — the same colour bloomneo-cloud uses for its buttons and links, so
-     the docs and the product read as one brand rather than two. */
-  --accent: #005a40;
-  --accent-rgb: 0, 90, 64;
-  --accent-dim: #00472d;
-  /* The logo gold. Decoration and the flower mark — kept out of --accent
-     because it is ~2:1 on white and cannot carry text there. */
-  --accent-bright: #E8A830;
-  /* Text placed ON --accent. */
+  --accent: #b03900;
+  --accent-rgb: 176, 57, 0;
+  --accent-dim: #952c00;
+  --accent-bright: #d9541e;
+  /* Text placed on --accent. */
   --accent-contrast: #ffffff;
+  /* Pine: the wordmark, the package names and the logo's seed. */
+  --wordmark: #1f3d2b;
 
-  /* The "Bloom" wordmark.
-     Gold measured 2.03:1 on the light background — large text needs 3.0, so it
-     was failing legibility, not just looking pale. Green here, gold in dark
-     where gold reaches ~8:1. The flower mark beside it stays gold in both, so
-     the identity is carried by the icon rather than by unreadable text.
-     An outline was the alternative; a stroke on 22px text thickens the
-     letterforms and adds edges without making the fill any easier to read. */
-  --wordmark: #005a40;
-
-  --green: #17803d;
-  --green-rgb: 23, 128, 61;
-  --yellow: #a16207;
+  --green: #047745;
+  --green-rgb: 4, 119, 69;
+  --yellow: #b03900;
   --red: #b91c1c;
   --red-rgb: 185, 28, 28;
-  --shadow-rgb: 20, 40, 24;
-  --surface-rgb: 255, 255, 255;
+  --shadow-rgb: 29, 40, 32;
+  --surface-rgb: 251, 250, 246;
 
-  /* Code blocks stay dark in light mode too. The highlight.js palette in use is
-     tuned for a dark surface — recolouring the background without retuning
-     every token colour makes the syntax unreadable, which is a worse outcome
-     than a dark block on a light page. Named so the choice is visible rather
-     than looking like a value someone forgot to theme. */
-  --code-bg: #0d1a0e;
+  /* Code blocks stay dark in light mode too: the highlight.js palette in use is
+     tuned for a dark surface. */
+  --code-bg: #102016;
 
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
 }
 
 /* Light is the site's default, full stop — not "light unless your OS says
@@ -75,33 +61,33 @@
 
    Dark is therefore driven only by the attribute below. */
 :root[data-theme="dark"] {
-  --bg: #0f1f10;
-  --surface: #162518;
-  --border: #1e3320;
-  --border-bright: #284a2b;
-  --text: #e8e8e8;
-  --muted: #8a9e8b;
+  --bg: #0f1110;
+  --surface: #161917;
+  --border: #272b28;
+  --border-bright: #393f3b;
+  --text: #f2f2ef;
+  --muted: #98a29b;
 
-  /* oklch(0.70 0.0704 165) — the product's dark-mode primary. */
-  --accent: #74ad94;
-  --accent-rgb: 116, 173, 148;
-  --accent-dim: #5c947c;
-  --accent-bright: #E8A830;
-  --accent-contrast: #0f1f10;
-  --wordmark: #E8A830;
+  --accent: #e2805b;
+  --accent-rgb: 226, 128, 91;
+  --accent-dim: #ca6b47;
+  --accent-bright: #d9541e;
+  --accent-contrast: #170c09;
+  --wordmark: #f1f1f1;
 
-  --green: #4ade80;
-  --green-rgb: 74, 222, 128;
-  --yellow: #E8A830;
+  --green: #5cc790;
+  --green-rgb: 92, 199, 144;
+  --yellow: #e2805b;
   --red: #f87171;
   --red-rgb: 248, 113, 113;
-  --shadow-rgb: 8, 18, 9;
-  --surface-rgb: 8, 18, 9;
+  --shadow-rgb: 0, 0, 0;
+  --surface-rgb: 15, 17, 16;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; min-height: 100vh; }
+h1, h2, .nav-brand { font-family: var(--font-display); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
@@ -226,9 +212,6 @@ nav {
 }
 .hero-bloom-b {
   right: 8%; top: -4rem; width: 40rem; height: 40rem; opacity: 0.16;
-  /* --accent-bright, not --accent. This is the gold half of a green-and-gold
-     pair; when --accent moved to green it took this glow with it and both
-     blooms went the same colour. Decoration belongs on the decorative token. */
   background: radial-gradient(circle, var(--accent-bright), transparent 62%);
   animation: bloom-drift-b 34s ease-in-out infinite;
 }
@@ -300,7 +283,7 @@ nav {
 
 .hero h1 {
   font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800;
-  letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.25rem;
+  letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 1.25rem;
 }
 
 .hero p { font-size: 1.05rem; color: var(--muted); margin: 0 auto 2.5rem; line-height: 1.75; }
@@ -628,16 +611,7 @@ pre code.hljs {
 .modules-layout > .modules-main { min-width: 0; }
 
 /* offset anchor jumps so heading clears the sticky nav */
-[id^="mod-"],
-[id^="comp-"],
-#install, #setup, #import, #themes, #use-cases, #mistakes, #controlled-props,
-#hooks, #layouts, #form-components, #data-components, #cookbook,
-#cross-platform, #faq, #ai-docs,
-#quickstart, #after-create, #templates, #fbca,
-#web-structure, #userapp-structure, #desktop-structure, #mobile-structure,
-#add-feature, #ai-ready, #env,
-#pillars, #agentic, #compare, #pattern,
-#packages, #principles { scroll-margin-top: 80px; }
+[id] { scroll-margin-top: 80px; }
 
 /* ── Module affix (side TOC) ── */
 .module-affix {
@@ -872,3 +846,23 @@ footer a:hover { color: var(--text); }
 
   pre code.hljs { padding: 1rem !important; font-size: 0.78rem; }
 }
+
+/* ── Release-candidate note ── */
+.release-note {
+  margin: 0 0 3rem; padding: 0.9rem 1.25rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-bright); border-radius: 8px;
+  font-size: 0.92rem; color: var(--muted);
+}
+.release-note strong { color: var(--text); }
+
+/* ── Phone width: long names wrap, wide tables scroll on their own ── */
+:not(pre) > code { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .section table { display: block; max-width: 100%; overflow-x: auto; }
+}
+.section td code { overflow-wrap: normal; }
+.section td:first-child code { white-space: nowrap; }
+
+h1, h2 { line-height: 1.15; }
+.card-tag { align-self: flex-start; }

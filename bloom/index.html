@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bloom CLI — route contracts, bloom check and the Bloomneo 6 starter</title>
-  <meta name="description" content="@bloomneo/bloom is the Bloomneo CLI and contract library. Route contracts that do not compile without an auth decision, bloom check for auth, row-level security and version drift, bloom upgrade for 5 to 6, and one starter built on appkit and uikit." />
+  <title>@bloomneo/bloom 6 — one codebase for web, desktop and phone</title>
+  <meta name="description" content="Creates business apps on AppKit and UIKit, for web, desktop and phone from one codebase, and checks that they stay safe: every route has an auth decision and every customer’s data stays apart." />
   <meta name="author" content="Bloomneo" />
   <link rel="canonical" href="https://dev.bloomneo.com/bloom/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bloom Developer" />
-  <meta property="og:title" content="Bloom CLI — safe, consistent, maintainable business apps" />
-  <meta property="og:description" content="Route contracts, bloom check, bloom manifest and bloom upgrade. One starter on @bloomneo/appkit and @bloomneo/uikit, released in lockstep on 6.x." />
+  <meta property="og:title" content="@bloomneo/bloom 6 — one codebase for web, desktop and phone" />
+  <meta property="og:description" content="Creates business apps on AppKit and UIKit, for web, desktop and phone from one codebase, and checks that they stay safe: every route has an auth decision and every customer’s data stays apart." />
   <meta property="og:url" content="https://dev.bloomneo.com/bloom/" />
   <meta property="og:image" content="https://dev.bloomneo.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="@bloomneo/bloom — route contracts, bloom check and the Bloomneo starter" />
+  <meta property="og:image:alt" content="@bloomneo/bloom 6 — one codebase for web, desktop and phone" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bloom CLI — safe, consistent, maintainable business apps" />
-  <meta name="twitter:description" content="Route contracts that need an auth decision to compile. bloom check for auth, row-level security and drift. One starter on appkit and uikit 6." />
+  <meta name="twitter:title" content="@bloomneo/bloom 6 — one codebase for web, desktop and phone" />
+  <meta name="twitter:description" content="Creates business apps on AppKit and UIKit, for web, desktop and phone from one codebase, and checks that they stay safe: every route has an auth decision and every customer’s data stays apart." />
   <meta name="twitter:image" content="https://dev.bloomneo.com/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="@bloomneo/bloom — route contracts, bloom check and the Bloomneo starter" />
+  <meta name="twitter:image:alt" content="@bloomneo/bloom 6 — one codebase for web, desktop and phone" />
 
   <script type="application/ld+json">
   {
@@ -40,76 +40,76 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is Bloom?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "@bloomneo/bloom is the CLI and contract library of Bloomneo. It scaffolds one starter built on @bloomneo/appkit and @bloomneo/uikit, provides route contracts (defineRoute, createClient) shared by the API and the web, and verifies an app with bloom check. appkit, uikit and bloom release together on one version."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a route contract?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A contract declares an API route once: method, path, input and response schemas, and who may call it. The server serves it with route() from @bloomneo/appkit/server, which applies the auth decision, the tenant context and validation. The web calls it with a client typed from the same contract. A contract without auth does not compile; a public route says auth: 'public'."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What does bloom check verify?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Every route has an auth decision, every declared contract is served, every table with a tenant column has row-level security enabled, forced and a policy (with BLOOM_DB_TENANT=rls), the manifest matches the code, and appkit, uikit and bloom are on one version. With --probe it replays one tenant's ids as another tenant against a running local app. Every finding has a code, a location, the rule and the fix."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I move a Bloom 5 app to 6?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Run npx @bloomneo/bloom@6 upgrade in the app root for a dry run, then add --write to apply (it needs a clean git tree). It pins appkit, uikit and bloom to one 6.x version, moves server.ts onto createApiRouter from @bloomneo/appkit/server, adds a bloom check workflow, and lists everything left to do by hand with the file, the count and the fix."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I build desktop and mobile apps with Bloom?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. The desktop layer wraps the same web build and API in Electron. The mobile layer wraps the same web build with Capacitor 6 for iOS and Android; the API runs on a server the phone can reach. Both layers still ship and compile in 6.0. The 6.0 work went into the web starter."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Bloom require a database?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The base app runs without one. The auth layer uses Prisma with SQLite as the zero-setup default (DATABASE_URL=file:./dev.db). For production, and for every multi-tenant app, use Postgres with BLOOM_DB_TENANT=rls so appkit scopes every query to the caller's tenant with row-level security."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Which versions go together?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "appkit, uikit and bloom release in lockstep on one version (6.x). A new app pins all three to the same caret range, and bloom check reports VERSIONS_OUT_OF_STEP when they drift."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What license is Bloom under?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "MIT. The source lives on GitHub at github.com/bloomneo/bloom."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Bloom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "@bloomneo/bloom creates business apps on @bloomneo/appkit and @bloomneo/uikit, gives them route contracts, and checks them with bloom check. The three are released together on one version."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a route contract?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A contract declares an API route once: method, path, what goes in and out, and who may call it. The server enforces it, and the web client gets its types from it. A contract without auth does not compile; a public route says auth: 'public'."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does bloom check verify?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every route has an auth decision, every contract is served, every customer’s table has row-level security (with BLOOM_DB_TENANT=rls), the manifest matches the code, and the three packages are on one version. With --probe it also tries to read one customer’s data as another on the running app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I build desktop and phone apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, from the same pages. The desktop app installs with its own API and database. The phone app has tabs, sheets and a welcome screen of its own, and calls your API on a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my app look like every other Bloom app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only until you change it. The whole look is in one stylesheet and the logo, and the new app’s instructions tell coding agents to set the owner’s look first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I move a Bloom 5 app to 6?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run npx @bloomneo/bloom@next upgrade in the app for a dry run, then add --write to apply it. What it cannot decide is listed with the file and the fix. The upgrade guide has the rest. Apps made with Bloom 5 keep working until you do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Bloom require a database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The base app runs without one. Sign-in uses Prisma, with SQLite until you choose otherwise. Use Postgres for production, and for every app with several customers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What license is Bloom under?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MIT. The source is on GitHub at github.com/bloomneo/bloom."
+      }
+    }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="../assets/style.css" />
@@ -142,7 +142,7 @@
 
 <nav>
   <a href="../" class="nav-brand">
-    <svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="bloomneo"><g transform="translate(50,50)"><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(0)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(60)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(120)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(180)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(240)"/><path fill="var(--accent-bright)" d="M0,0C9,-12 11,-30 0,-40C-11,-30 -9,-12 0,0" transform="rotate(300)"/></g></svg>
+    <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloomneo"><g transform="translate(50,76)" fill="var(--accent-bright)"><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(-40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="rotate(40) scale(0.68)" fill-opacity="0.72"/><path d="M0,0 C12,-18 12,-50 0,-66 C-12,-50 -12,-18 0,0" transform="scale(0.94)"/></g><circle cx="50" cy="86" r="5.5" fill="var(--wordmark)"/></svg>
     Bloom Developer
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
@@ -176,10 +176,10 @@
   <div class="page-header">
     <div class="hero-package">
       <span class="pkg-name">Bloom</span>
-      <span class="pkg-version">v6.0</span>
+      <span class="pkg-version">6.0.0-rc.5</span>
     </div>
-    <h1>Business apps you can trust,<br/>however much of the code AI writes</h1>
-    <p><code>@bloomneo/bloom</code> is the CLI and contract library of Bloomneo. It scaffolds one starter on <strong>AppKit</strong> (Node backend) and <strong>UIKit</strong> (React frontend), declares every API route as a typed <strong>contract</strong>, and verifies the app with <code>bloom check</code>. The rules that matter are enforced by the compiler, the database and the check — not left in a document for someone to read.</p>
+    <h1>One codebase.<br/>Web, desktop and phone.</h1>
+    <p><code>@bloomneo/bloom</code> creates a business app on <strong>AppKit</strong> (the backend) and <strong>UIKit</strong> (the design), and then keeps it honest. You declare each API route once as a <strong>contract</strong>. <code>bloom check</code> fails when a route has no auth decision or a customer’s table is not protected.</p>
     <div class="btn-row" style="justify-content:flex-start; margin-top:1.5rem;">
       <a href="https://www.npmjs.com/package/@bloomneo/bloom" target="_blank" class="btn btn-primary">npm ↗</a>
       <a href="https://github.com/bloomneo/bloom" target="_blank" class="btn btn-outline">GitHub ↗</a>
@@ -187,20 +187,24 @@
     </div>
   </div>
 
+<!-- RELEASE NOTE -->
+  <div class="release-note" role="note">
+    <strong>Version 6 is a release candidate.</strong> This site describes 6.0.0-rc.5. Until 6.0.0 is out, keep <code>@next</code> in the commands: without it, npm installs the older stable version, which works differently.
+  </div>
+
   <!-- QUICK START -->
   <div class="section" id="quickstart">
     <div class="section-label">Install and create</div>
     <h2>One starter. Pick the layers you need.</h2>
-    <pre class="hljs-block"><code class="language-bash">npm install -g @bloomneo/bloom
+    <pre class="hljs-block"><code class="language-bash">npm install -g @bloomneo/bloom@next
 
-bloom create my-app                    # basicapp: web + API, pages, route contracts
+bloom create my-app                    # basicapp: web + API
 bloom create my-app userapp            # + sign-in, users, dashboard
-bloom create my-app adminapp           # + admin console: users, audit log, settings
+bloom create my-app adminapp           # + admin console
+bloom create my-app mobile-userapp     # iPhone + Android app with sign-in
+bloom create my-app desktop-userapp    # Mac, Windows and Linux app with sign-in
 
-bloom create my-app desktop-basicapp   # wrapped as an Electron desktop app
-bloom create my-app mobile-basicapp    # wrapped for iOS + Android with Capacitor
-
-bloom create my-app --auth --mobile    # any preset plus any layers
+bloom create my-app --admin --assistant   # any layers together
 
 cd my-app
 npx bloom check                        # verify the app</code></pre>
@@ -254,7 +258,7 @@ npx bloom check                        # verify the app</code></pre>
           </svg>
         </div>
         <h3>Consistent</h3>
-        <p>One way to do each thing. Routes are contracts, pages are files, the signed-in area is <code>AppShell</code>. People and agents find the same shape in every app.</p>
+        <p>One way to do each thing. Routes are contracts, pages are files, and the whole look is one stylesheet. <code>npm run lint</code> fails on a colour outside it.</p>
       </div>
       <div class="card">
         <div class="card-icon">
@@ -272,7 +276,7 @@ npx bloom check                        # verify the app</code></pre>
   <!-- WHAT BLOOM PROVIDES -->
   <div class="section" id="provides">
     <div class="section-label">What bloom provides</div>
-    <h2>Four commands and one import</h2>
+    <h2>Four commands, an import and an action</h2>
     <table>
       <thead><tr><th>Piece</th><th>What it does</th></tr></thead>
       <tbody>
@@ -297,6 +301,7 @@ npx bloom check                        # verify the app</code></pre>
       <li><span class="x" aria-hidden="true">✕</span><span><strong>Never import anything from <code>@bloomneo/bloom</code> except the contract API.</strong> <code>defineRoute</code>, <code>createClient</code>, <code>ApiError</code>, <code>validate</code>, <code>buildPath</code>, <code>isContract</code>, <code>isTenantScoped</code> and the contract types. A contract file imports only zod and <code>@bloomneo/bloom</code>, because both builds compile it.</span></li>
       <li><span class="x" aria-hidden="true">✕</span><span><strong>Never let appkit, uikit and bloom drift apart.</strong> They release on one version. Pin all three to the same caret range, never to <code>latest</code>; <code>bloom check</code> reports <code>VERSIONS_OUT_OF_STEP</code>.</span></li>
       <li><span class="x" aria-hidden="true">✕</span><span><strong>Never overwrite <code>docs/appkit.md</code> / <code>docs/uikit.md</code>.</strong> They are copied from <code>node_modules</code> on every <code>npm install</code>. Text outside the <code>bloom:manifest</code> markers in <code>AGENTS.md</code> is yours; text inside them is regenerated.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><span><strong>Never ship an app in the starter’s look.</strong> Set the owner’s colours, fonts, logo and first page before you build features.</span></li>
       <li><span class="x" aria-hidden="true">✕</span><span><strong>Never <code>bloom create</code> into a non-empty directory.</strong> It refuses and exits 1. Use <code>.</code> only for an empty current directory.</span></li>
     </ul>
   </div>
@@ -313,38 +318,53 @@ npx bloom check                        # verify the app</code></pre>
 cd my-app
 npx prisma db push      # create the database (SQLite by default)
 npm run db:seed         # one user per role
-npm run dev             # API on :3000, web on :5173</code></pre>
-    <p style="margin-top:1rem;"><code>bloom create</code> runs <code>npm install</code> (skip it with <code>--skip-install</code>) and prints the next steps for the layers it applied. The base app needs no database.</p>
-    <table style="margin-top:1rem;">
-      <thead><tr><th>Script</th><th>What it runs</th></tr></thead>
+npm run dev             # API on :3000, web on :5173</code></pre><p style="margin:1rem 0;"><code>bloom create</code> prints the next steps for the layers it applied. The base app needs no database.</p><table>
+      <thead><tr><th>Script</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><code>npm run dev</code></td><td>API (<code>http://localhost:3000</code>) and web (<code>http://localhost:5173</code>)</td></tr>
+        <tr><td><code>npm run dev</code></td><td>API and web, on your computer</td></tr>
+        <tr><td><code>npm test</code></td><td>Opens the app in Chrome and uses it, on a database of its own</td></tr>
+        <tr><td><code>npm run lint</code></td><td>The design check</td></tr>
         <tr><td><code>npm run typecheck</code></td><td>Web and API</td></tr>
-        <tr><td><code>npm run build</code></td><td>Web and API into <code>dist/</code></td></tr>
-        <tr><td><code>npm start</code></td><td>Production server; serves the web build too</td></tr>
+        <tr><td><code>npm run build</code>, <code>npm start</code></td><td>The production build, and the server that serves it</td></tr>
+        <tr><td><code>npm run dev:desktop</code>, <code>build:desktop</code></td><td>Desktop layer: a window, and an installer in <code>release/</code></td></tr>
+        <tr><td><code>npm run mobile:ios</code>, <code>mobile:android</code></td><td>Mobile layer: builds and opens the phone project</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <!-- LOOK -->
+  <div class="section" id="look">
+    <div class="section-label">The look</div>
+    <h2>One default look, made to be replaced</h2>
+    <p style="margin:1rem 0;">Every new app starts in Bloomneo’s own look, in light and in dark. There is one look and no choice of themes, because how an app looks is its own design. Give each app its owner’s before you build features. The app’s <code>AGENTS.md</code> tells coding agents to do this first.</p><table>
+      <thead><tr><th>To change</th><th>Edit</th></tr></thead>
+      <tbody>
+        <tr><td>Colours, corners, sizes, fonts</td><td><code>src/web/styles/brand.css</code>. Start with <code>--brand-h</code>: one number recolours every accent</td></tr>
+        <tr><td>The logo, everywhere it appears</td><td><code>public/logo.svg</code></td></tr>
+        <tr><td>Name, tagline, navigation</td><td><code>src/web/shared/brand.ts</code></td></tr>
+        <tr><td>The first page people see</td><td><code>features/main/pages/index.tsx</code></td></tr>
+      </tbody>
+    </table><p style="margin:1rem 0;">No other page needs an edit for a rebrand.</p>
   </div>
 
   <!-- TEMPLATES -->
   <div class="section" id="templates">
     <div class="section-label">Templates</div>
     <h2>One base. Layers on top.</h2>
-    <p style="margin-bottom:1.5rem;">Every preset is the <code>app</code> base plus layers. Each layer adds API features, pages, Prisma models, dependencies, scripts and <code>.env</code> entries. Flags add layers to any preset.</p>
-    <div class="template-list">
+    <p style="margin:1rem 0;">Every template is the same base with layers added. Each layer brings its own API features, pages, database tables, packages and settings.</p><div class="template-list">
       <div class="template-row">
         <div class="template-meta">
           <span class="badge badge-green">app</span>
           <span class="template-name">The base</span>
-          <span class="template-desc">React + Express, file-based pages, feature-discovered API, the welcome contract, public pages (about, contact, privacy, terms) and browser crash reports to the server log</span>
+          <span class="template-desc">React and Express, pages from files, a contract, and home, about, contact and legal pages</span>
         </div>
         <code class="template-cmd">bloom create my-app</code>
       </div>
       <div class="template-row">
         <div class="template-meta">
           <span class="badge badge-yellow">--auth</span>
-          <span class="template-name">Accounts</span>
-          <span class="template-desc">Login, register, password reset, email verification, <code>AuthGuard</code>, the Prisma User model, and a dashboard in uikit's <code>AppShell</code></span>
+          <span class="template-name">Sign-in</span>
+          <span class="template-desc">Passwords, authenticator codes, Google, Microsoft and Apple, password reset, users, profile and a dashboard</span>
         </div>
         <code class="template-cmd">bloom create my-app --auth</code>
       </div>
@@ -352,80 +372,67 @@ npm run dev             # API on :3000, web on :5173</code></pre>
         <div class="template-meta">
           <span class="badge badge-yellow">--admin</span>
           <span class="template-name">Admin console</span>
-          <span class="template-desc">User management, an append-only audit trail, and editable app settings (email settings stored encrypted, no <code>.env</code> rewriting) — all behind a role gate. Implies <code>--auth</code></span>
+          <span class="template-desc">Overview, users, demo clients, opening the app as somebody else, audit log, settings. Brings <code>--auth</code></span>
         </div>
         <code class="template-cmd">bloom create my-app --admin</code>
       </div>
       <div class="template-row">
         <div class="template-meta">
+          <span class="badge badge-yellow">--assistant</span>
+          <span class="template-name">Claude and ChatGPT</span>
+          <span class="template-desc">Lets people connect the assistant they use to their account. Brings <code>--auth</code></span>
+        </div>
+        <code class="template-cmd">bloom create my-app --assistant</code>
+      </div>
+      <div class="template-row">
+        <div class="template-meta">
           <span class="badge badge-yellow">--desktop</span>
           <span class="template-name">Desktop</span>
-          <span class="template-desc">Electron wrapper around the same web build and API. <code>npm run build:desktop</code> packages it with electron-builder</span>
+          <span class="template-desc">The same pages and API as an app to install, with Electron</span>
         </div>
         <code class="template-cmd">bloom create my-app --desktop</code>
       </div>
       <div class="template-row">
         <div class="template-meta">
-          <span class="badge badge-green">--mobile</span>
-          <span class="template-name">iOS + Android</span>
-          <span class="template-desc">Capacitor 6 wrapper around the same web build. The API runs on a server the phone can reach</span>
+          <span class="badge badge-yellow">--mobile</span>
+          <span class="template-name">iPhone and Android</span>
+          <span class="template-desc">The same pages as a phone app, with Capacitor 8</span>
         </div>
         <code class="template-cmd">bloom create my-app --mobile</code>
       </div>
     </div>
+    <div class="section-label" style="margin-top:2.5rem;">Names for the usual sets</div>
+    <table>
+      <thead><tr><th>Template</th><th>Layers</th></tr></thead>
+      <tbody>
+        <tr><td><code>basicapp</code> (default)</td><td>the base</td></tr>
+        <tr><td><code>userapp</code></td><td>auth</td></tr>
+        <tr><td><code>adminapp</code></td><td>auth, admin</td></tr>
+        <tr><td><code>desktop-basicapp</code></td><td>desktop</td></tr>
+        <tr><td><code>desktop-userapp</code></td><td>auth, desktop</td></tr>
+        <tr><td><code>mobile-basicapp</code></td><td>mobile</td></tr>
+        <tr><td><code>mobile-userapp</code></td><td>auth, mobile</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-    <div class="section-label" style="margin-top:2.5rem;">Presets are shorthand</div>
-    <div class="template-list">
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-green">basicapp</span>
-          <span class="template-name">= app</span>
-          <span class="template-desc">The base, no layers (default)</span>
-        </div>
-        <code class="template-cmd">bloom create my-app basicapp</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-yellow">userapp</span>
-          <span class="template-name">= app + auth</span>
-          <span class="template-desc">Accounts and a dashboard</span>
-        </div>
-        <code class="template-cmd">bloom create my-app userapp</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-yellow">adminapp</span>
-          <span class="template-name">= app + auth + admin</span>
-          <span class="template-desc">Accounts plus the admin console</span>
-        </div>
-        <code class="template-cmd">bloom create my-app adminapp</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-yellow">desktop-basicapp</span>
-          <span class="template-name">= app + desktop</span>
-          <span class="template-desc">basicapp as an Electron app</span>
-        </div>
-        <code class="template-cmd">bloom create my-app desktop-basicapp</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-yellow">desktop-userapp</span>
-          <span class="template-name">= app + auth + desktop</span>
-          <span class="template-desc">userapp as an Electron app</span>
-        </div>
-        <code class="template-cmd">bloom create my-app desktop-userapp</code>
-      </div>
-      <div class="template-row">
-        <div class="template-meta">
-          <span class="badge badge-green">mobile-basicapp</span>
-          <span class="template-name">= app + mobile</span>
-          <span class="template-desc">basicapp for iOS and Android</span>
-        </div>
-        <code class="template-cmd">bloom create my-app mobile-basicapp</code>
-      </div>
+  <!-- DESKTOP AND PHONES -->
+  <div class="section" id="platforms">
+    <div class="section-label">Desktop and phones</div>
+    <h2>Nothing is written twice</h2>
+    <p style="margin:1rem 0;">Both show the same <code>src/web</code> as the browser.</p><div class="card-grid card-grid-3">
+      <div class="card"><h3>Desktop</h3><p>The installed app carries the API with it. It keeps a SQLite database in the person’s own folder, and lets only that computer in. It fills the window up to the top edge, with tighter sizes for a mouse.</p></div>
+      <div class="card"><h3>Phone</h3><p>With sign-in, the app has a phone’s own frame: a welcome screen, tabs at the bottom and sheets that rise from below. See it in a browser at <code>/?phone</code> while developing.</p></div>
+      <div class="card"><h3>Before a release</h3><p>Set your own app id and sign with your certificates. Phone apps need <code>VITE_API_URL</code>, the address your API runs at. Desktop apps have no automatic update.</p></div>
     </div>
-    <p style="margin-top:1.5rem;">The desktop and mobile layers still ship and compile in 6.0; the 6.0 work went into the web starter. The pre-5.1 template directories and <code>--legacy</code> were removed. For an exact Bloom 5 tree, use <code>npx @bloomneo/bloom@5 create</code>.</p>
+    <p style="margin:1rem 0;">Phone builds need Node 22, with Xcode or Android Studio. The App Store takes only builds from Xcode 26 or later. So far the phone apps have been tried on simulators.</p>
+  </div>
+
+  <!-- ASSISTANT -->
+  <div class="section" id="assistant">
+    <div class="section-label">Claude and ChatGPT</div>
+    <h2>People can use the app from their assistant</h2>
+    <p style="margin:1rem 0;">With <code>--assistant</code>, a person pastes the address from the Assistants page into Claude or ChatGPT, signs in to the app and ticks what the assistant may do. The same page lists what is connected and ends it.</p><p style="margin:1rem 0;">What it can do is in <code>src/api/features/&lt;name&gt;/&lt;name&gt;.mcp.ts</code>, beside the route each tool calls. A tool uses the app’s own API as the person who connected it, so their role and customer hold. On a live server, <code>/.well-known/oauth-*</code> must reach the app, as <code>/api</code> does.</p>
   </div>
 
   <!-- PROJECT STRUCTURE -->
@@ -449,14 +456,18 @@ npm run dev             # API on :3000, web on :5173</code></pre>
 │       ├── shared/
 │       │   ├── client.ts            # typed contract client (createClient)
 │       │   ├── api.ts               # path-based client for plain routers
+│       │   ├── brand.ts             # name, tagline, navigation
 │       │   └── layouts.tsx          # layout registry
+│       ├── styles/brand.css         # the look: colours, corners, sizes, fonts
 │       └── main.tsx                 # &lt;PageRouter&gt; from @bloomneo/uikit/router
+├── public/logo.svg                  # the logo
+├── tests/                           # npm test
 ├── .github/workflows/bloom-check.yml
 ├── AGENTS.md                        # rules for agents + the generated API section
 ├── bloom.manifest.json              # written by bloom manifest
 ├── docs/                            # framework docs, copied on npm install
 └── .env                             # generated, with secrets unique to the app</code></pre>
-    <p style="margin-top:1rem;">The app keeps one line of routing: the glob in <code>src/web/pages.ts</code>. The routers themselves come from the packages, so a fix to either reaches every app on the next <code>npm install</code>.</p>
+    <p style="margin-top:1rem;">The app keeps one line of routing: the glob in <code>src/web/pages.ts</code>. The routers themselves come from the packages, so a fix to either reaches an app with a package update.</p>
 
     <div style="margin-top:1.25rem;">
       <div class="section-label">Pages — the file is the route</div>
@@ -535,6 +546,8 @@ BLOOM_CHECK_IDENTITIES='[{"label":"a","email":"a@x.test","password":"…"},{"lab
         <tr><td><code>ROUTE_NO_AUTH_DECISION</code></td><td>A route file has no auth guard and does not declare <code>export const isPublic = true</code></td></tr>
         <tr><td><code>CONTRACT_NOT_SERVED</code></td><td>A contract in <code>src/**/*.contract.ts</code> has no <code>route(contract, handler)</code> in <code>src/api</code></td></tr>
         <tr><td><code>RLS_TABLE_UNPROTECTED</code></td><td>With <code>BLOOM_DB_TENANT=rls</code>: a table with the tenant column lacks enabled and forced row-level security and a policy</td></tr>
+        <tr><td><code>RLS_CHILD_UNPROTECTED</code></td><td>The same, for a table that hangs from a tenant table, such as an invoice's lines</td></tr>
+        <tr><td><code>TENANT_COLUMN_NAME</code></td><td>A model has a <code>tenantId</code> whose column is not <code>tenant_id</code>, so nothing filters it</td></tr>
         <tr><td><code>RLS_NOT_CHECKED</code></td><td>The database check could not run (no <code>DATABASE_URL</code> or no Prisma client)</td></tr>
         <tr><td><code>MANIFEST_STALE</code></td><td><code>bloom.manifest.json</code> or the generated <code>AGENTS.md</code> section no longer matches the code</td></tr>
         <tr><td><code>VERSIONS_OUT_OF_STEP</code></td><td>appkit, uikit and bloom are not on one version</td></tr>
@@ -544,6 +557,7 @@ BLOOM_CHECK_IDENTITIES='[{"label":"a","email":"a@x.test","password":"…"},{"lab
         <tr><td><code>PROBE_INCONCLUSIVE</code></td><td>With <code>--probe</code>: the probe could not log in or found nothing to probe. Not a pass</td></tr>
       </tbody>
     </table>
+    <p style="margin-top:0.75rem;">These are the main ones. <a href="AGENTS.md">AGENTS.md</a> has them all, with how serious each is.</p>
     <p style="margin-top:0.75rem;"><code>--probe</code> logs in as each identity in <code>BLOOM_CHECK_IDENTITIES</code> (two users in different tenants) and replays every id one tenant sees as the other: a GET, and a PATCH that carries only a marker field. <code>--destructive</code> also replays DELETE. Use a disposable database.</p>
   </div>
 
@@ -572,39 +586,37 @@ npx bloom manifest --check   # exit 1 if either is out of date; writes nothing</
   <div class="section" id="upgrade">
     <div class="section-label">bloom upgrade</div>
     <h2>Move a Bloom 5 app to 6</h2>
-    <pre class="hljs-block"><code class="language-bash">npx @bloomneo/bloom@6 upgrade           # dry run: what it would change, what is left to you
-npx @bloomneo/bloom@6 upgrade --write   # apply (needs a clean git tree; --force overrides)
-npx @bloomneo/bloom@6 upgrade --json    # the plan as JSON, for agents</code></pre>
-    <p style="margin-top:1rem;">It pins appkit, uikit and bloom to one 6.x version (adding <code>zod</code>, <code>tsx</code> and <code>@types/express</code>), moves <code>server.ts</code> onto <code>createApiRouter</code> from <code>@bloomneo/appkit/server</code>, and adds a <code>bloom check</code> workflow. <code>--to &lt;version&gt;</code> picks the target version. Everything it cannot decide is listed with the file, the count and the fix: removed appkit and uikit APIs, <code>(req as any).user</code> casts, the old router copies and removed env vars. Rerunning after <code>--write</code> plans no edits. Bloom 5 apps do not depend on bloom at runtime, so nothing breaks until you choose to upgrade.</p>
+    <pre class="hljs-block"><code class="language-bash">npx @bloomneo/bloom@next upgrade           # dry run: what it would change, what is left to you
+npx @bloomneo/bloom@next upgrade --write   # apply (needs a clean git tree; --force overrides)
+npx @bloomneo/bloom@next upgrade --json    # the plan as JSON, for agents</code></pre>
+    <p style="margin-top:1rem;">It pins appkit, uikit and bloom to one 6.x version (adding <code>zod</code>, <code>tsx</code> and <code>@types/express</code>), moves <code>server.ts</code> onto <code>createApiRouter</code> from <code>@bloomneo/appkit/server</code>, and adds a <code>bloom check</code> workflow. <code>--to &lt;version&gt;</code> picks the target version. Everything it cannot decide is listed with the file, the count and the fix: removed appkit and uikit APIs, <code>(req as any).user</code> casts, the old router copies and removed env vars. Rerunning after <code>--write</code> plans no edits. Bloom 5 apps do not depend on bloom at runtime, so nothing breaks until you choose to upgrade. The <a href="MIGRATION-6.md">upgrade guide</a> has the details.</p>
   </div>
 
   <!-- ENV -->
   <div class="section" id="env">
     <div class="section-label">Environment</div>
     <h2>What <code>bloom create</code> writes to <code>.env</code></h2>
-    <p style="margin-bottom:1rem;">Secrets are generated per app. Each layer adds its own entries.</p>
-    <table>
-      <thead><tr><th>Layer</th><th>Env vars</th></tr></thead>
+    <p style="margin:1rem 0;">Secrets are made new for each app.</p><table>
+      <thead><tr><th>Setting</th><th>For</th></tr></thead>
       <tbody>
-        <tr>
-          <td>base</td>
-          <td><code>VITE_API_URL</code>, <code>BLOOM_SERVICE_NAME</code>, <code>BLOOM_FRONTEND_KEY</code> and <code>VITE_FRONTEND_KEY</code> (keep the two equal; production rejects <code>/api</code> calls without it)</td>
-        </tr>
-        <tr>
-          <td>auth</td>
-          <td><code>DATABASE_URL=file:./dev.db</code>, <code>BLOOM_AUTH_SECRET</code> (signs every JWT), <code>DEFAULT_USER_PASSWORD</code> (for the seed users)</td>
-        </tr>
-        <tr>
-          <td>admin</td>
-          <td><code>ADMIN_USER_ROLES</code>, <code>BLOOM_SECURITY_ENCRYPTION_KEY</code> (encrypts stored settings)</td>
-        </tr>
-        <tr>
-          <td>mobile</td>
-          <td>Point <code>VITE_API_URL</code> at an API the phone can reach</td>
-        </tr>
+        <tr><td><code>BLOOM_SERVICE_NAME</code></td><td>The app’s name</td></tr>
+        <tr><td><code>BLOOM_FRONTEND_KEY</code>, <code>VITE_FRONTEND_KEY</code></td><td>Production rejects <code>/api</code> calls without it. Keep the two equal</td></tr>
+        <tr><td><code>BLOOM_AUTH_SECRET</code></td><td>Sign-in: signs every session</td></tr>
+        <tr><td><code>DATABASE_URL</code></td><td>Sign-in: <code>file:./dev.db</code> until you set Postgres</td></tr>
+        <tr><td><code>BLOOM_SECURITY_ENCRYPTION_KEY</code></td><td>Sign-in: encrypts authenticator codes and email credentials. Keep it</td></tr>
+      </tbody>
+    </table><div class="section-label" style="margin-top:1.5rem;">On the live server, also</div><table>
+      <thead><tr><th>Setting</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td><code>NODE_ENV=production</code></td><td>Always</td></tr>
+        <tr><td><code>DATABASE_URL</code>, <code>BLOOM_DB_TENANT=rls</code></td><td>Postgres; the second for an app with several customers</td></tr>
+        <tr><td><code>APP_URL</code></td><td>With sign-in: the site’s address, for links in emails</td></tr>
+        <tr><td><code>TRUST_PROXY=1</code></td><td>Behind nginx or another proxy, or all visitors share one rate limit</td></tr>
+        <tr><td><code>RESEND_API_KEY</code>, or <code>SMTP_HOST</code> with its user and password</td><td>The app sends email</td></tr>
+        <tr><td><code>AWS_S3_BUCKET</code> with its keys, or <code>BLOOM_STORAGE_DIR</code></td><td>The app stores files. The folder must be one a deploy does not replace</td></tr>
+        <tr><td><code>REDIS_URL</code></td><td>More than one server shares the cache</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:1rem;"><strong>Databases.</strong> SQLite is the zero-setup default, so a new app runs with nothing installed. For production — and for any multi-tenant app — use Postgres with <code>BLOOM_DB_TENANT=rls</code>: appkit scopes every query to the caller's tenant with row-level security, and <code>bloom check</code> verifies that every table with a tenant column has it.</p>
   </div>
 
   <!-- FAQ -->
@@ -615,49 +627,49 @@ npx @bloomneo/bloom@6 upgrade --json    # the plan as JSON, for agents</code></p
       <details class="faq-item">
         <summary>What is Bloom?</summary>
         <div class="faq-item-body">
-          <code>@bloomneo/bloom</code> is the CLI and contract library of Bloomneo. It scaffolds one starter built on <code>@bloomneo/appkit</code> and <code>@bloomneo/uikit</code>, provides route contracts (<code>defineRoute</code>, <code>createClient</code>) shared by the API and the web, and verifies an app with <code>bloom check</code>. appkit, uikit and bloom release together on one version.
+          <code>@bloomneo/bloom</code> creates business apps on <code>@bloomneo/appkit</code> and <code>@bloomneo/uikit</code>, gives them route contracts, and checks them with <code>bloom check</code>. The three are released together on one version.
         </div>
       </details>
       <details class="faq-item">
         <summary>What is a route contract?</summary>
         <div class="faq-item-body">
-          A contract declares an API route once: method, path, input and response schemas, and who may call it. The server serves it with <code>route()</code> from <code>@bloomneo/appkit/server</code>, which applies the auth decision, the tenant context and validation. The web calls it with a client typed from the same contract. A contract without <code>auth</code> does not compile; a public route says <code>auth: 'public'</code>.
+          A contract declares an API route once: method, path, what goes in and out, and who may call it. The server enforces it, and the web client gets its types from it. A contract without <code>auth</code> does not compile; a public route says <code>auth: 'public'</code>.
         </div>
       </details>
       <details class="faq-item">
         <summary>What does bloom check verify?</summary>
         <div class="faq-item-body">
-          Every route has an auth decision, every declared contract is served, every table with a tenant column has row-level security enabled, forced and a policy (with <code>BLOOM_DB_TENANT=rls</code>), the manifest matches the code, and appkit, uikit and bloom are on one version. With <code>--probe</code> it replays one tenant's ids as another tenant against a running local app. Every finding has a code, a location, the rule and the fix.
+          Every route has an auth decision, every contract is served, every customer’s table has row-level security (with <code>BLOOM_DB_TENANT=rls</code>), the manifest matches the code, and the three packages are on one version. With <code>--probe</code> it also tries to read one customer’s data as another on the running app.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I build desktop and phone apps?</summary>
+        <div class="faq-item-body">
+          Yes, from the same pages. The desktop app installs with its own API and database. The phone app has tabs, sheets and a welcome screen of its own, and calls your API on a server.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Will my app look like every other Bloom app?</summary>
+        <div class="faq-item-body">
+          Only until you change it. The whole look is in one stylesheet and the logo, and the new app’s instructions tell coding agents to set the owner’s look first.
         </div>
       </details>
       <details class="faq-item">
         <summary>How do I move a Bloom 5 app to 6?</summary>
         <div class="faq-item-body">
-          Run <code>npx @bloomneo/bloom@6 upgrade</code> in the app root for a dry run, then add <code>--write</code> to apply (it needs a clean git tree). It pins appkit, uikit and bloom to one 6.x version, moves <code>server.ts</code> onto <code>createApiRouter</code> from <code>@bloomneo/appkit/server</code>, adds a <code>bloom check</code> workflow, and lists everything left to do by hand with the file, the count and the fix.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I build desktop and mobile apps with Bloom?</summary>
-        <div class="faq-item-body">
-          Yes. The desktop layer wraps the same web build and API in Electron. The mobile layer wraps the same web build with Capacitor 6 for iOS and Android; the API runs on a server the phone can reach. Both layers still ship and compile in 6.0. The 6.0 work went into the web starter.
+          Run <code>npx @bloomneo/bloom@next upgrade</code> in the app for a dry run, then add <code>--write</code> to apply it. What it cannot decide is listed with the file and the fix. <a href="MIGRATION-6.md">The upgrade guide</a> has the rest. Apps made with Bloom 5 keep working until you do.
         </div>
       </details>
       <details class="faq-item">
         <summary>Does Bloom require a database?</summary>
         <div class="faq-item-body">
-          The base app runs without one. The auth layer uses Prisma with SQLite as the zero-setup default (<code>DATABASE_URL=file:./dev.db</code>). For production, and for every multi-tenant app, use Postgres with <code>BLOOM_DB_TENANT=rls</code> so appkit scopes every query to the caller's tenant with row-level security.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Which versions go together?</summary>
-        <div class="faq-item-body">
-          appkit, uikit and bloom release in lockstep on one version (6.x). A new app pins all three to the same caret range, and <code>bloom check</code> reports <code>VERSIONS_OUT_OF_STEP</code> when they drift.
+          The base app runs without one. Sign-in uses Prisma, with SQLite until you choose otherwise. Use Postgres for production, and for every app with several customers.
         </div>
       </details>
       <details class="faq-item">
         <summary>What license is Bloom under?</summary>
         <div class="faq-item-body">
-          MIT. The source lives on GitHub at <a href="https://github.com/bloomneo/bloom" target="_blank">github.com/bloomneo/bloom</a>.
+          MIT. The source is on GitHub at <a href="https://github.com/bloomneo/bloom" target="_blank">github.com/bloomneo/bloom</a>.
         </div>
       </details>
     </div>
@@ -708,16 +720,19 @@ npx @bloomneo/bloom@6 upgrade --json    # the plan as JSON, for agents</code></p
       <div class="module-affix-label">On this page</div>
       <ol>
         <li><a href="#after-create"><span class="num">01</span>Run the app</a></li>
-        <li><a href="#templates"><span class="num">02</span>Templates</a></li>
-        <li><a href="#structure"><span class="num">03</span>Structure</a></li>
-        <li><a href="#contracts"><span class="num">04</span>Contracts</a></li>
-        <li><a href="#check"><span class="num">05</span>bloom check</a></li>
-        <li><a href="#manifest"><span class="num">06</span>bloom manifest</a></li>
-        <li><a href="#ci"><span class="num">07</span>CI</a></li>
-        <li><a href="#upgrade"><span class="num">08</span>Upgrade 5 → 6</a></li>
-        <li><a href="#env"><span class="num">09</span>Env and databases</a></li>
-        <li><a href="#faq"><span class="num">10</span>FAQ</a></li>
-        <li><a href="#ai-docs"><span class="num">11</span>AI reference</a></li>
+        <li><a href="#look"><span class="num">02</span>The look</a></li>
+        <li><a href="#templates"><span class="num">03</span>Templates</a></li>
+        <li><a href="#platforms"><span class="num">04</span>Desktop, phones</a></li>
+        <li><a href="#assistant"><span class="num">05</span>Claude, ChatGPT</a></li>
+        <li><a href="#structure"><span class="num">06</span>Structure</a></li>
+        <li><a href="#contracts"><span class="num">07</span>Contracts</a></li>
+        <li><a href="#check"><span class="num">08</span>bloom check</a></li>
+        <li><a href="#manifest"><span class="num">09</span>bloom manifest</a></li>
+        <li><a href="#ci"><span class="num">10</span>CI</a></li>
+        <li><a href="#upgrade"><span class="num">11</span>Upgrade 5 → 6</a></li>
+        <li><a href="#env"><span class="num">12</span>Settings</a></li>
+        <li><a href="#faq"><span class="num">13</span>FAQ</a></li>
+        <li><a href="#ai-docs"><span class="num">14</span>AI reference</a></li>
       </ol>
     </aside>
 
