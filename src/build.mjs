@@ -184,7 +184,7 @@ const org = { '@type': 'Organization', name: 'Bloomneo', url: 'https://dev.bloom
 
 const home = code(fill(read('home.html'), ''));
 save('', {
-  title: 'Bloomneo: designed for AI to write, built for you to control',
+  title: 'Bloomneo: the TypeScript framework for business apps built with AI',
   description: 'An open framework for business apps on web, desktop and phone, from one codebase. AI writes the features. You decide who can do what, and the framework enforces it.',
   body: home,
   ld: [{ '@context': 'https://schema.org', ...org }, faqLd(home)],
