@@ -65,4 +65,4 @@ In a Bloom app a contract does the first three: see `@bloomneo/appkit/server`.
 
 ## Release
 
-**Current release: 6.0.0-rc.5.** Coming from version 5: [`MIGRATION-6.md`](./MIGRATION-6.md).
+**Current release: 6.0.0-rc.6.** Coming from version 5: [`MIGRATION-6.md`](./MIGRATION-6.md).

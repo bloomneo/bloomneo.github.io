@@ -1,4 +1,4 @@
-# @bloomneo/uikit v6.0.0-rc.5
+# @bloomneo/uikit v6.0.0-rc.6
 
 Let AI design freely. Keep every app consistent. The look as named settings, a check that keeps every page on them, and accessible React controls that read them.
 

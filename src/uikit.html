@@ -236,7 +236,7 @@ const layouts: RouteLayout[] = [
         <tr><td><code>features/main/pages/about.tsx</code></td><td><code>/about</code> (<code>main</code> is <code>/</code>)</td></tr>
         <tr><td>Files and folders that start with <code>_</code></td><td>Not pages</td></tr>
       </tbody>
-    </table><p><code>preload(pages)</code> loads every page early, so opening one shows no loading state. It is for phone and desktop apps, whose files are on the device.</p>
+    </table><p><code>preload(pages)</code> loads every page early, so opening one shows no loading state. It is for phone and desktop apps, whose files are on the device. <code>await</code> it before hydrating a page that came as HTML.</p>
 </section>
 
 <section id="components" data-nav="Which control">

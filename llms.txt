@@ -10,7 +10,7 @@ Bloomneo makes business apps safe, consistent and maintainable, however much of
 the code AI writes, on web, desktop and phone from one codebase. The rules that
 matter are checked by the compiler, the database and `bloom check`.
 
-Version 6 is a release candidate (6.0.0-rc.5). Install it with `@next`; a plain
+Version 6 is a release candidate (6.0.0-rc.6). Install it with `@next`; a plain
 `npm install` still gives version 5 of bloom and appkit, and 4 of uikit.
 
 - **@bloomneo/appkit** — Express backend: `@bloomneo/appkit/server` (feature
@@ -25,6 +25,12 @@ Version 6 is a release candidate (6.0.0-rc.5). Install it with `@next`; a plain
 - **@bloomneo/bloom** — route contracts (`defineRoute`, `createClient`), the
   starter, and the CLI: `bloom create`, `bloom check`, `bloom manifest`,
   `bloom upgrade`.
+
+A new app's public pages are built as finished HTML, each with its own title,
+description and link preview. The app's server writes `robots.txt` and
+`sitemap.xml`, returns real 404s and sends security headers. With sign-in,
+people can download their data and delete their account. The legal pages are
+prompts: the app's owner writes them and has them reviewed.
 
 The three release together on one version. `bloom check` warns when an
 app's versions are out of step.

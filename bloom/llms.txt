@@ -1,4 +1,4 @@
-# @bloomneo/bloom v6.0.0-rc.5
+# @bloomneo/bloom v6.0.0-rc.6
 
 Scaffolding CLI for full-stack apps combining `@bloomneo/appkit` (Express
 backend) and `@bloomneo/uikit` (React frontend) with Feature-Based
@@ -266,5 +266,5 @@ Adding a new page = creating a file. Adding an API feature = creating
 
 ## Migration
 
-Current release: **6.0.0-rc.5** (pre-release of 6.0; stable is 5.3.3).
+Current release: **6.0.0-rc.6** (pre-release of 6.0; stable is 5.3.3).
 What changed in each release: `CHANGELOG.md`. Moving an app from 5: `MIGRATION-6.md`.

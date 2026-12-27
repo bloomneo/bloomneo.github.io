@@ -69,7 +69,8 @@ npm run dev             # API on :3000, web on :5173</code></pre><p><code>bloom 
         <tr><td><code>npm test</code></td><td>Opens the app in Chrome and uses it, on a database of its own</td></tr>
         <tr><td><code>npm run lint</code></td><td>The design check</td></tr>
         <tr><td><code>npm run typecheck</code></td><td>Web and API</td></tr>
-        <tr><td><code>npm run build</code>, <code>npm start</code></td><td>The production build, and the server that serves it</td></tr>
+        <tr><td><code>npm run build</code>, <code>npm start</code></td><td>The production build, with public pages as finished HTML, and the server that serves it</td></tr>
+        <tr><td><code>npm run icons</code></td><td>Makes every icon again from <code>public/logo.svg</code></td></tr>
         <tr><td><code>npm run dev:desktop</code>, <code>build:desktop</code></td><td>Desktop layer: a window, and an installer in <code>release/</code></td></tr>
         <tr><td><code>npm run mobile:ios</code>, <code>mobile:android</code></td><td>Mobile layer: builds and opens the phone project</td></tr>
       </tbody>
@@ -82,7 +83,7 @@ npm run dev             # API on :3000, web on :5173</code></pre><p><code>bloom 
 <thead><tr><th>To change</th><th>Edit</th></tr></thead>
 <tbody>
 <tr><td>Colours, corners, sizes, fonts</td><td><code>src/web/styles/brand.css</code>. Start with <code>--brand-h</code>: one number recolours every accent</td></tr>
-<tr><td>The logo, everywhere it appears</td><td><code>public/logo.svg</code></td></tr>
+<tr><td>The logo, everywhere it appears</td><td><code>public/logo.svg</code>, then <code>npm run icons</code></td></tr>
 <tr><td>Name, tagline, navigation</td><td><code>src/web/shared/brand.ts</code></td></tr>
 <tr><td>The first page people see</td><td><code>features/main/pages/index.tsx</code></td></tr>
 </tbody>
@@ -91,7 +92,7 @@ npm run dev             # API on :3000, web on :5173</code></pre><p><code>bloom 
 
 <section id="templates" data-nav="Templates">
 <h2>One base. Layers on top.</h2>
-<p>Every template is the same base with layers added. Each layer brings its own API features, pages, database tables, packages and settings.</p><table><thead><tr><th>Layer</th><th>What it adds</th><th>Add it with</th></tr></thead><tbody><tr><td><strong>The base</strong></td><td>React and Express, pages from files, a contract, and home, about, contact and legal pages</td><td>always there</td></tr><tr><td><strong>Sign-in</strong></td><td>Passwords, authenticator codes, Google, Microsoft and Apple, password reset, users, profile and a dashboard</td><td><code>--auth</code></td></tr><tr><td><strong>Admin console</strong></td><td>Overview, users, demo clients, opening the app as somebody else, audit log, settings. Brings <code>--auth</code></td><td><code>--admin</code></td></tr><tr><td><strong>Claude and ChatGPT</strong></td><td>Lets people connect the assistant they use to their account. Brings <code>--auth</code></td><td><code>--assistant</code></td></tr><tr><td><strong>Desktop</strong></td><td>The same pages and API as an app to install, with Electron</td><td><code>--desktop</code></td></tr><tr><td><strong>iPhone and Android</strong></td><td>The same pages as a phone app, with Capacitor 8</td><td><code>--mobile</code></td></tr></tbody></table>
+<p>Every template is the same base with layers added. Each layer brings its own API features, pages, database tables, packages and settings.</p><table><thead><tr><th>Layer</th><th>What it adds</th><th>Add it with</th></tr></thead><tbody><tr><td><strong>The base</strong></td><td>React and Express, pages from files, a contract, and home, about, contact and legal pages</td><td>always there</td></tr><tr><td><strong>Sign-in</strong></td><td>Passwords, authenticator codes, Google, Microsoft and Apple, password reset, users, a dashboard, and a profile where people can download their data or delete their account</td><td><code>--auth</code></td></tr><tr><td><strong>Admin console</strong></td><td>Overview, users, demo clients, opening the app as somebody else, audit log, settings. Brings <code>--auth</code></td><td><code>--admin</code></td></tr><tr><td><strong>Claude and ChatGPT</strong></td><td>Lets people connect the assistant they use to their account. Brings <code>--auth</code></td><td><code>--assistant</code></td></tr><tr><td><strong>Desktop</strong></td><td>The same pages and API as an app to install, with Electron</td><td><code>--desktop</code></td></tr><tr><td><strong>iPhone and Android</strong></td><td>The same pages as a phone app, with Capacitor 8</td><td><code>--mobile</code></td></tr></tbody></table>
 <h3>Names for the usual sets</h3>
 
 <table>
@@ -106,6 +107,29 @@ npm run dev             # API on :3000, web on :5173</code></pre><p><code>bloom 
 <tr><td><code>mobile-userapp</code></td><td>auth, mobile</td></tr>
 </tbody>
 </table>
+</section>
+
+<section id="visitors" data-nav="Search and safety">
+<h2>Ready for visitors and search engines</h2>
+<p>These come with every new app. You only write each page’s title and description.</p>
+<div class="facts">
+<div><h3>Found</h3><p>Public pages are built as finished HTML, each with its own title, description, address and link preview. The server writes <code>robots.txt</code> and <code>sitemap.xml</code>, and answers 404 for an address that does not exist.</p></div>
+<div><h3>Fast and protected</h3><p>Answers are compressed, and files with a hash in the name are cached for a year. Pages carry security headers and a content policy. Source maps are not served, and only the app’s own addresses may read the API from a browser.</p></div>
+<div><h3>Fair to people</h3><p>With sign-in, people download their data and delete their account from their profile. Sign-up links to the terms and the privacy policy.</p></div>
+</div>
+<pre><code class="language-tsx">&lt;SEO title="Pricing" description="What it costs, and what is in each plan." /&gt;</code></pre>
+<p>Give every public page one of these. A page is public when its layout says <code>site: true</code>. Pages with an id in the address, such as <code>/blog/:slug</code>, are not built ahead.</p>
+<table>
+<thead><tr><th>To change</th><th>Edit</th></tr></thead>
+<tbody>
+<tr><td>The icons and the link preview picture</td><td><code>public/logo.svg</code>, then <code>npm run icons</code></td></tr>
+<tr><td>Which outside scripts may run</td><td><code>SCRIPTS_FROM</code> in <code>src/api/headers.ts</code></td></tr>
+<tr><td>Which other sites may call the API</td><td><code>CORS_ORIGINS</code> in <code>.env</code></td></tr>
+<tr><td>What a download holds and a deletion removes</td><td><code>&lt;name&gt;.personal.ts</code>, beside each feature</td></tr>
+</tbody>
+</table>
+<p>Let the app’s own server send the pages. nginx or your host goes in front of it, not instead of it.</p>
+<p><strong>The legal pages are prompts, not policy.</strong> Write the privacy, terms, refund and cancellation pages for your business, and have a lawyer review them before the first visitor.</p>
 </section>
 
 <section id="platforms" data-nav="Desktop and phones">
@@ -137,7 +161,9 @@ npm run dev             # API on :3000, web on :5173</code></pre><p><code>bloom 
 │   │   │   │   ├── welcome.route.ts     # contractRouter([route(getWelcome, …)])
 │   │   │   │   └── welcome.service.ts
 │   │   │   └── client-error/            # browser crash reports → server log
-│   │   └── server.ts                # createApiRouter from @bloomneo/appkit/server
+│   │   ├── server.ts                # createApiRouter from @bloomneo/appkit/server
+│   │   ├── site.ts                  # sends the pages, robots.txt, sitemap.xml, 404
+│   │   └── headers.ts               # what a page may load, who may call the API
 │   └── web/                         # React + @bloomneo/uikit
 │       ├── features/main/pages/     # index.tsx → /, about.tsx → /about …
 │       ├── pages.ts                 # the page glob &lt;PageRouter&gt; routes from
@@ -147,8 +173,10 @@ npm run dev             # API on :3000, web on :5173</code></pre><p><code>bloom 
 │       │   ├── brand.ts             # name, tagline, navigation
 │       │   └── layouts.tsx          # layout registry
 │       ├── styles/brand.css         # the look: colours, corners, sizes, fonts
-│       └── main.tsx                 # &lt;PageRouter&gt; from @bloomneo/uikit/router
-├── public/logo.svg                  # the logo
+│       ├── App.tsx                  # &lt;PageRouter&gt; from @bloomneo/uikit/router
+│       ├── main.tsx                 # starts it in the browser
+│       └── prerender.tsx            # draws the public pages at build time
+├── public/                          # logo.svg, and the icons made from it
 ├── tests/                           # npm test
 ├── .github/workflows/bloom-check.yml
 ├── AGENTS.md                        # rules for agents + the generated API section
@@ -301,7 +329,8 @@ npx @bloomneo/bloom@next upgrade --json    # the plan as JSON, for agents</code>
 <tbody>
 <tr><td><code>NODE_ENV=production</code></td><td>Always</td></tr>
 <tr><td><code>DATABASE_URL</code>, <code>BLOOM_DB_TENANT=rls</code></td><td>Postgres; the second for an app with several customers</td></tr>
-<tr><td><code>APP_URL</code></td><td>With sign-in: the site’s address, for links in emails</td></tr>
+<tr><td><code>APP_URL</code></td><td>Always: the site’s address, for search engines, link previews and emails</td></tr>
+<tr><td><code>CORS_ORIGINS</code></td><td>Another site of yours calls the API from its pages</td></tr>
 <tr><td><code>TRUST_PROXY=1</code></td><td>Behind nginx or another proxy, or all visitors share one rate limit</td></tr>
 <tr><td><code>RESEND_API_KEY</code>, or <code>SMTP_HOST</code> with its user and password</td><td>The app sends email</td></tr>
 <tr><td><code>AWS_S3_BUCKET</code> with its keys, or <code>BLOOM_STORAGE_DIR</code></td><td>The app stores files. The folder must be one a deploy does not replace</td></tr>
@@ -329,6 +358,12 @@ npx @bloomneo/bloom@next upgrade --json    # the plan as JSON, for agents</code>
 <summary>What does bloom check verify?</summary>
 <div>
           Every route has an auth decision, every contract is served, every customer’s table has row-level security (with <code>BLOOM_DB_TENANT=rls</code>), the manifest matches the code, and the three packages are on one version. With <code>--probe</code> it also tries to read one customer’s data as another on the running app.
+</div>
+</details>
+<details>
+<summary>Does a new app use server-side rendering?</summary>
+<div>
+          No. Its public pages are drawn once, when you build the app, and sent as finished HTML. Search engines and link previews get the words, the title and the picture. Pages behind sign-in are drawn in the browser.
 </div>
 </details>
 <details>

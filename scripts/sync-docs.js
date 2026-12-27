@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const REF = process.argv[2] || 'v6.0.0-rc.5';
+const REF = process.argv[2] || 'v6.0.0-rc.6';
 // The GitHub branch that links to files not copied here should open.
 const BRANCH = /-(rc|beta|alpha)\b/.test(REF) ? 'next' : 'main';
 const ROOT = path.resolve(__dirname, '..');

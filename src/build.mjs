@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 /* At 6.0.0: set VERSION to '6.0.0' and TAG to ''. The notes go away by themselves. */
-const VERSION = '6.0.0-rc.5';
+const VERSION = '6.0.0-rc.6';
 const TAG = '@next';
 const RC = VERSION.includes('-');
 

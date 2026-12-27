@@ -1,11 +1,11 @@
 ---
 name: bloomneo-uikit
 description: Rules for generating React code with @bloomneo/uikit — design settings, the lint rules, accessible controls, forms and the /router page router. Applies when the project's package.json has "@bloomneo/uikit" as a dependency, or when the user mentions uikit, bloomneo, or files import from "@bloomneo/uikit".
-version: 6.0.0-rc.5
+version: 6.0.0-rc.6
 user-invocable: false
 ---
 
-# @bloomneo/uikit (v6.0.0-rc.5)
+# @bloomneo/uikit (v6.0.0-rc.6)
 
 The design of a page is yours. uikit holds the three things that are hard to keep
 right over forty pages:
@@ -159,7 +159,8 @@ const layouts: RouteLayout[] = [{ match: (path) => path.startsWith('/dashboard')
 - Loading, errors and "not found" are built in: `fallback`, `errorElement`,
   `notFound`. `routeBase={{ billing: '/account' }}` moves a feature.
 - `preload(pages)` loads every page early, so opening one shows no loading state. For
-  phone and desktop apps, whose files are on the device.
+  phone and desktop apps, whose files are on the device. `await` it before
+  hydrating a page that came as HTML.
 
 ## When something is wrong
 
